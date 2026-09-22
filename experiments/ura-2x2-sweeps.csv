@@ -1,0 +1,19 @@
+sweep,parameter,value,rmse_deg,fails_pct,n_trials,note
+angle,az_deg,-60,0.24,0,50,el fixed 20 deg 20dB SNR
+angle,az_deg,-45,0.07,0,50,
+angle,az_deg,-30,0.14,0,50,
+angle,az_deg,-15,0.00,0,50,grid floored
+angle,az_deg,0,0.00,0,50,grid floored
+angle,az_deg,15,0.00,0,50,grid floored
+angle,az_deg,30,0.10,0,50,
+angle,az_deg,45,0.07,0,50,
+angle,az_deg,60,0.23,0,50,
+snr,snr_db,-10,9.653,73,100,az 30 el 20
+snr,snr_db,-5,3.733,15,100,
+snr,snr_db,0,1.717,0,100,
+snr,snr_db,5,0.915,0,100,
+snr,snr_db,10,0.570,0,100,
+snr,snr_db,15,0.316,0,100,
+snr,snr_db,20,0.112,0,100,
+snr,snr_db,25,0.000,0,100,grid floored
+snr,snr_db,30,0.000,0,100,grid floored
