@@ -1,10 +1,8 @@
-# Angle sweep, SNR 20 dB
+# Angle sweep at 20 dB
 
-Nine source angles from -60 to +60 degrees in 15 degree steps, 200 independent
-noise trials each, 200 snapshots per trial. Four elements, half-wavelength
-spacing, 5.8 GHz. Numbers in `angle-sweep-snr20.csv`.
-
-## Result
+Nine source angles from -60 to +60 in 15 degree steps, 200 noise trials each,
+200 snapshots per trial. Four elements, half wavelength spacing, 5.8 GHz.
+Numbers are in `angle-sweep-snr20.csv`.
 
 ```
 RMSE at 0 deg    = 0.040 deg
@@ -13,27 +11,22 @@ ratio            = 2.12x
 overall MAE      = 0.045 deg
 ```
 
-## Two things this shows
+Error is smallest straight ahead and roughly doubles by the time you get out to
+60 degrees. That is not noise in the result, it is the geometry. Everything
+depends on sin(theta), and near 90 degrees sine barely changes, so a big swing in
+angle produces almost no change in the phase we measure. The array is least
+sensitive exactly where it is pointed worst. If we ever quote an accuracy figure
+it needs the angle attached to it.
 
-**Accuracy degrades toward endfire, and the factor is about 2.** Error is
-smallest at broadside and roughly doubles by 60 degrees. This is not a bug and
-not noise. Everything in the array depends on `sin(theta)`, and near plus or
-minus 90 degrees sine flattens out, so a large change in angle produces almost
-no change in measured phase. The array is least sensitive exactly where the
-geometry is worst. Any specification we write should quote accuracy with the
-angle it applies at.
+The other thing that came out of this is that beamscan, MVDR and MUSIC agree to
+three decimal places at every single angle. At 20 dB with one source there is
+nothing separating them and choosing MUSIC gains us nothing.
 
-**All three algorithms are identical here.** Beamscan, MVDR and MUSIC agree to
-three decimal places at every angle. At 20 dB with a single source there is
-nothing to choose between them, and picking MUSIC buys you nothing.
+That second point is easy to get wrong, because the instinct is that the more
+sophisticated algorithm must be better. It is not, at least not here. MUSIC earns
+its place when sources are close together or the SNR is bad, and neither is true
+in this test. The sweeps that should actually split them are the SNR sweep and
+the two source sweep.
 
-That second point is worth stating plainly because it is easy to assume the
-fancier algorithm is always better. It is not. MUSIC earns its keep when sources
-are close together or when SNR is low, and neither condition is present here.
-The sweeps that will actually separate the three are the SNR sweep and the
-two-source sweep.
-
-## Caveats
-
-Single source. Isotropic elements. No multipath. The 0.045 degree overall MAE is
-a best case and should not be quoted as system accuracy.
+One source, ideal elements, no multipath. 0.045 degrees is a best case and should
+not be quoted as system accuracy.

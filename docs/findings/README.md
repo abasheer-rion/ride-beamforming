@@ -1,14 +1,10 @@
 # Findings
 
-One file per finding. Name them `YYYY-MM-DD-short-title.md`.
+One file per finding, named `YYYY-MM-DD-title.md`.
 
-Each file should say:
+Say what you ran, paste the actual numbers, then say what it means in plain
+words. Add a line or two on what you assumed and what you did not test.
 
-- **What was run.** Parameters, enough that someone can repeat it.
-- **The output.** Actual numbers pasted in, not described.
-- **What it means.** In plain words.
-- **Caveats.** What was assumed, what was not tested, what might be wrong.
-
-A finding that disproves something is worth more than one that confirms
-something. Write those down too, and do not delete them later. The final report
-is much easier to write when the dead ends are on record.
+Write down the things that did not work as well. Those turn out to be more useful
+than the things that did when it comes time to write the final report, and nobody
+remembers them six weeks later.
