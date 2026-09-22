@@ -1,0 +1,13 @@
+# MATLAB
+*.asv
+*.autosave
+*.mex*
+slprj/
+codegen/
+
+# macOS
+.DS_Store
+
+# Large raw captures
+*.mat
+*.s2p.bak
