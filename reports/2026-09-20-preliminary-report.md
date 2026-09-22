@@ -1,6 +1,6 @@
 # ECS 1192: "Beamforming" Group
 
-**DATE:** September 27, 2026
+**DATE:** September 20, 2026
 **TO:** Nayan Sarker, Instructor
 **FROM:** Ayan Basheer, Dhruv Patel, Mamadou Balde
 **SUBJECT:** Preliminary Report, RF Direction Finder and Beam Steering at 5.8 GHz

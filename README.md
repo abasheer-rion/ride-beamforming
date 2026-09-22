@@ -40,6 +40,7 @@ with them.
 | Multipath (ULA) | MUSIC collapses to 4 percent. Both fixes restore it |
 | Angle and SNR sweeps on the 2x2 grid | Done. Grid costs about 5 dB of margin |
 | Multipath on the 2x2 grid | Done. MUSIC goes to zero, fwd-back averaging fixes it |
+| Two source resolution on the 2x2 | Done. Cannot separate sources sharing an elevation, at any separation |
 | Hardware | Parked. See `hardware/` |
 
 Everything marked ULA was measured on the linear array. Those numbers are the
