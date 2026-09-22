@@ -1,7 +1,7 @@
 # Beamforming and direction finding - research notes
 
 Compiled 22 Sept 2026. Sources at the bottom. Written for the 5.8 GHz,
-four-element, software-first version of the project.
+four element, software-first version of the project.
 
 ---
 
@@ -9,7 +9,7 @@ four-element, software-first version of the project.
 
 Almost every limitation below traces back to N = 4.
 
-**Beamwidth.** For a half-wavelength ULA the half-power beamwidth is roughly
+**Beamwidth.** For a half wavelength ULA the half-power beamwidth is roughly
 
 ```
 HPBW ~ 1.8 / (N * cos(theta))   radians
@@ -84,13 +84,13 @@ MVDR:          w = R^-1 a / (a^H R^-1 a)
 **Multipath makes signals coherent, and coherent signals break MUSIC.**
 
 A reflection is a delayed copy of the same source. Two coherent arrivals make
-the spatial covariance matrix rank-deficient, the signal subspace collapses,
+the spatial covariance matrix rank deficient, the signal subspace collapses,
 and every subspace method (MUSIC, root-MUSIC, ESPRIT) fails - not gracefully,
 it just returns wrong angles.
 
 The standard fixes:
 
-- **Forward-backward averaging** - in the toolbox, set
+- **Forward backward averaging** - in the toolbox, set
   `ForwardBackwardAveraging = true`. Cheap, handles one coherent pair.
 - **Spatial smoothing** - set the `SpatialSmoothing` property. Each increment
   handles one more coherent source **but costs one effective element**.
@@ -129,7 +129,7 @@ for pure simulation work.
 **Phase coherence is the single hardest hardware problem.** Four separate
 receivers are not a phased array. Each has its own oscillator and its own
 random phase offset at startup, so the phase differences we depend on are
-meaningless. This is precisely why the KrakenSDR - a purpose-built five-channel
+meaningless. This is precisely why the KrakenSDR - a purpose built five-channel
 direction-finding receiver - drives all five tuners from one clock and carries
 dedicated on-board calibration hardware. Its predecessor required physically
 disconnecting antennas to calibrate.
@@ -137,7 +137,7 @@ disconnecting antennas to calibrate.
 Practical consequence for us: **our original Butler-matrix plus power-detector
 approach sidesteps this entirely.** A Butler matrix forms fixed beams in
 passive analogue hardware and we only measure POWER on each beam port. No
-coherent multi-channel receiver, no shared clock, no phase calibration. For a
+coherent multi channel receiver, no shared clock, no phase calibration. For a
 $100 budget that is the right architecture, and now we can say why.
 
 Directly relevant existing work:
@@ -156,7 +156,7 @@ Directly relevant existing work:
   DOA anywhere. Python, but the equations are identical to ours.
 - **morriswmz/doa-tools** (GitHub): MATLAB DOA estimators - MVDR, MUSIC,
   root-MUSIC, ESPRIT - that do not need the Phased Array toolbox. Useful for
-  cross-checking our from-scratch implementations.
+  cross checking our from-scratch implementations.
 
 Published 4x4 Butler matrix designs exist at 2.4 GHz and 5.2 GHz on FR-4,
 which brackets our 5.8 GHz target - the geometry scales.
@@ -209,12 +209,12 @@ Also available and already on our licence:
 - Direction of Arrival Estimation with Beamscan, MVDR, and MUSIC - https://www.mathworks.com/help/phased/ug/direction-of-arrival-estimation-with-beamscan-mvdr-and-music.html
 - High Resolution Direction of Arrival Estimation - https://www.mathworks.com/help/phased/ug/high-resolution-direction-of-arrival-estimation.html
 - phased.MUSICEstimator - https://www.mathworks.com/help/phased/ref/phased.musicestimator-system-object.html
-- phased.RootMUSICEstimator (forward-backward averaging, spatial smoothing) - https://www.mathworks.com/help/phased/ref/phased.rootmusicestimator-system-object.html
-- Switched Beam Array with Butler Matrix - https://www.mathworks.com/help/antenna/ug/switched-beam-array-with-butler-matrix.html
+- phased.RootMUSICEstimator (forward backward averaging, spatial smoothing) - https://www.mathworks.com/help/phased/ref/phased.rootmusicestimator-system-object.html
+- Switched Beam Array with Butler Matrix - https://www.mathworks.com/help/antenna/ug/switched beam-array-with-butler-matrix.html
 - patchMicrostrip - https://www.mathworks.com/help/antenna/ref/patchmicrostrip.html
 - MATLAB MCP Server - https://github.com/matlab/matlab-mcp-server and https://www.mathworks.com/products/matlab-mcp-server.html
 - PySDR chapter 19, Beamforming and DOA - https://pysdr.org/content/doa.html
-- KrakenSDR, coherent multi-channel direction finding - https://www.krakenrf.com/about-krakensdr
+- KrakenSDR, coherent multi channel direction finding - https://www.krakenrf.com/about-krakensdr
 - morriswmz/doa-tools - https://github.com/morriswmz/doa-tools
 - FAU senior design, phased antenna array beamforming - https://www.fau.edu/engineering/senior-design/projects/spring2024/phased-antenna-array-beanforming/
 - Steer Beams to Reality, MathWorks Student Lounge - https://blogs.mathworks.com/student-lounge/2023/05/22/steer-beams-to-reality-from-phased-array-to-beamforming/

@@ -68,7 +68,7 @@
   deliberately and document why 25.844 mm is the correct choice.
 - Replace the isotropic elements with a real 5.8 GHz microstrip patch modelled in
   Antenna Toolbox, and quantify how mutual coupling degrades the angle estimates.
-- Reproduce the MathWorks switched-beam Butler matrix example at 5.8 GHz, which
+- Reproduce the MathWorks switched beam Butler matrix example at 5.8 GHz, which
   keeps the hardware architecture progressing in simulation.
 - Meet with the TA to confirm whether PCB fabrication comes out of the $100
   budget.
