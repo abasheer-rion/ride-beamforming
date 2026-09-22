@@ -18,7 +18,7 @@ and theory first, hardware second.
 | Direction of arrival: beamscan, MVDR, MUSIC | Working, all three within 0.07 deg |
 | Conventional beam steering | Working, main lobe lands on the source |
 | Phased Array System Toolbox version | Run, agrees with the from-scratch version to 3 decimals |
-| Angle sweep and error statistics | Not started |
+| Angle sweep and error statistics | Done. Error doubles broadside to 60 deg |
 | Multipath and coherent sources | Not started |
 | Hardware | Deferred. See `hardware/` |
 
