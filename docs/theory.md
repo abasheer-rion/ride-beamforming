@@ -1,10 +1,15 @@
 # The theory, derived
 
-Everything in this project comes from one idea: four antennas in a line are at
-four different distances from a distant source, so the same wave arrives at each
-one at a slightly different time, and therefore a slightly different phase.
-Measure those phase differences and you can work out where the source is.
-Impose them deliberately and you can point the array wherever you like.
+Everything in this project comes from one idea: antennas at different positions
+are at different distances from a distant source, so the same wave arrives at
+each one at a slightly different time, and therefore a slightly different phase.
+Measure those phase differences and you can work out where the source is. Impose
+them deliberately and you can point the array wherever you like.
+
+Sections 1 to 7 work it through for a line of four elements, because the algebra
+is easier to follow in one dimension. Section 9 extends it to the 2x2 grid we are
+actually building. Nothing changes conceptually, the phase just runs along two
+axes instead of one.
 
 ---
 
@@ -236,3 +241,50 @@ physics, not a bug, and the sweep should show it.
 - Data orientation flips. Hand-written array maths uses N elements by K
   snapshots. Toolbox system objects want K snapshots by N elements. Getting
   this backwards is the classic first bug.
+
+## 9. Going from a line to a grid
+
+A line of elements only ever recovers one angle. Rotate a source around the axis
+of the array and every element sees exactly the same phase, so the array cannot
+tell a source above it from one below it. That is why we moved to a grid.
+
+Put elements at positions `(y_m, z_n)` in a plane, with broadside along x. A
+source at azimuth `az` and elevation `el` arrives along the unit vector
+
+```
+u = [ cos(el)*cos(az) ; cos(el)*sin(az) ; sin(el) ]
+```
+
+Only the components lying in the plane of the array matter, so the phase at
+element `(m,n)` is
+
+```
+dphi_mn = (2*pi/lambda) * ( y_m*cos(el)*sin(az) + z_n*sin(el) )
+```
+
+Compare that to the one dimensional case. It is the same expression twice, once
+per axis, added together. The steering vector is still a column of complex
+numbers, one per element, it just depends on two angles now instead of one.
+Beamscan, MVDR and MUSIC all carry over unchanged, because none of them care what
+shape the array is, only what the steering vector looks like.
+
+### What the 2x2 costs
+
+Four elements in a line put all four along one axis. A 2x2 grid puts two on each.
+Resolution along an axis depends on how far apart the outermost elements on that
+axis are, so halving the count per axis roughly doubles the beamwidth.
+
+```
+2x2 URA  ( 4 elements): azimuth 3dB beamwidth 60.0 deg, no sidelobes
+4x4 URA  (16 elements): azimuth 3dB beamwidth 26.3 deg, first sidelobe -11.30 dB
+4 element ULA         : azimuth 3dB beamwidth   26 deg, first sidelobe -11.30 dB
+```
+
+So the 2x2 buys elevation and pays for it with about half the azimuth resolution.
+A 4x4 gets that resolution back and gives the same in elevation, which is the
+reason to scale up.
+
+The 2x2 does have one property neither of the others has. With two elements per
+axis there are no sidelobes at all, only the main lobe and nulls. Sidelobes are
+how a signal from completely the wrong direction gets into the array, so at this
+size we are immune to that in exchange for the wider beam.
