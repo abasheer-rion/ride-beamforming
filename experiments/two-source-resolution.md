@@ -1,51 +1,43 @@
-# Two-source resolution: the experiment that separates the algorithms
+# Two sources, walked apart
 
-Two equal-power independent sources centred on 30 degrees, walked apart from 5
-to 40 degrees. 100 trials per separation, 200 snapshots, 20 dB SNR, four
-elements at half-wavelength spacing.
+Two equal power independent sources centred on 30 degrees, separation swept from
+5 to 40 degrees. 100 trials each, 200 snapshots, 20 dB SNR, four elements at half
+wavelength spacing. Numbers in `two-source-resolution.csv`.
 
-A trial counts as resolved only if the spectrum shows two distinct peaks **and**
-both land within one third of the true separation. That is a strict criterion,
-deliberately, so a single broad blob does not score as a success.
+A trial only counts as resolved if the spectrum shows two separate peaks and both
+land within a third of the true separation. That is strict on purpose so a single
+fat blob does not get scored as a success.
 
-Numbers in `two-source-resolution.csv`.
-
-## Result
-
-| Algorithm | Reliably resolves down to |
+| Algorithm | Resolves reliably down to |
 |---|---|
-| MUSIC | **5 degrees** |
-| MVDR / Capon | **12 degrees** |
-| Conventional beamscan | **40 degrees** |
+| MUSIC | 5 degrees |
+| MVDR | 12 degrees |
+| Beamscan | 40 degrees |
 
-MUSIC is eight times better than conventional beamforming on the same four
-elements and the same data.
+MUSIC is eight times better than plain beamforming on the same four elements and
+the same data.
 
-## Why this matters more than the other two sweeps
+This is the sweep that matters. The angle sweep and the SNR sweep both had all
+three algorithms tied to three decimals, and from those alone you would have
+concluded the algorithm does not matter and just used the simplest one. That
+conclusion is wrong and this is why.
 
-The angle sweep and the SNR sweep both showed all three algorithms tied to three
-decimal places. It would have been reasonable to conclude that the algorithm
-choice is irrelevant and to use the simplest one.
+Accuracy and resolution are two different problems. Finding one source is easy
+and every method does it equally well. Telling two apart is hard, and it is the
+only place where the maths actually differs.
 
-That conclusion would have been wrong, and this sweep is why. Accuracy and
-resolution are different things. Locating one source is easy and every method
-does it equally well. Separating two is hard, and it is the only place the
-mathematics actually differs.
+MUSIC beats the array's natural 26 degree beamwidth by a factor of five, which is
+not a trick. Beamwidth limits how finely a beam can discriminate, and MUSIC does
+not form a beam at all. It checks how perpendicular each candidate steering
+vector is to the noise subspace, and that check stays sharp long after two beams
+would have merged into one lump.
 
-MUSIC beats the array's natural 26 degree beamwidth by a factor of five. That is
-not a trick: beamwidth limits how finely a *beam* can discriminate, and MUSIC
-does not form a beam. It tests how perpendicular each candidate steering vector
-is to the noise subspace, and that test stays sharp well past the point where
-two beams would overlap into one bump.
+Worth being honest about beamscan needing 40 degrees, which is worse than the 26
+degree beamwidth figure suggests. That is the strict criterion doing its job. At
+30 degrees separation beamscan resolved 42 percent of trials, so it is already
+partly working, just not reliably. Quote 26 degrees as the theoretical limit and
+40 as where beamscan works every time.
 
-## The honest caveat
-
-Beamscan needing 40 degrees is worse than the 26 degree beamwidth figure would
-suggest. That is the strict criterion doing its job. At 30 degrees separation
-beamscan resolved 42 percent of trials, so it is already partially working
-around the beamwidth, it just is not reliable there. Quote 26 degrees as the
-theoretical limit and 40 as the separation at which beamscan works every time.
-
-Also: these two sources are independent. Real multipath produces *coherent*
-sources, which breaks MUSIC outright. That is the next experiment, and it is
-the one likeliest to overturn this result.
+These two sources are independent. Real multipath gives coherent sources, which
+should break MUSIC completely. That is the next test and it is the one most
+likely to overturn this.
