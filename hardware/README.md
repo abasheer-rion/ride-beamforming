@@ -6,14 +6,14 @@ is where the hardware track waits.
 ## Why the original plan was sound
 
 Four separate receivers are not a phased array. Each has its own oscillator and
-its own random phase offset at power-up, so the phase differences the whole
+its own random phase offset at power up, so the phase differences the whole
 method depends on are meaningless. Purpose-built direction finding receivers
 solve this with a single shared clock and dedicated on-board calibration
 hardware.
 
 Our original approach sidesteps the problem completely. A Butler matrix forms
 fixed beams in passive analogue hardware, and a power detector only measures
-**power** on each beam port. No coherent multi-channel receiver, no shared clock,
+**power** on each beam port. No coherent multi channel receiver, no shared clock,
 no phase calibration. For a $100 budget that is the right architecture.
 
 ## Approach A: 4x4 Butler matrix

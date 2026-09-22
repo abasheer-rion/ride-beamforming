@@ -22,7 +22,7 @@ An antenna array is several antennas spaced a fixed distance apart, usually half
 
 Δφ = 360° × (d / λ) × sin θ
 
-With d = λ/2, this becomes sin θ = Δφ / 180°. Beam steering runs this in reverse: if the network adds a phase of n × Δφ to element n before combining, signals from angle θ add up in phase while signals from other directions partly cancel, so the array's response points toward θ. For four elements at half-wavelength spacing, a progressive phase of 45° points the beam about 14.5° off broadside and 135° points it about 48.6° off broadside. The main beam of a four-element array is about 26° wide at broadside.
+With d = λ/2, this becomes sin θ = Δφ / 180°. Beam steering runs this in reverse: if the network adds a phase of n × Δφ to element n before combining, signals from angle θ add up in phase while signals from other directions partly cancel, so the array's response points toward θ. For four elements at half wavelength spacing, a progressive phase of 45° points the beam about 14.5° off broadside and 135° points it about 48.6° off broadside. The main beam of a four element array is about 26° wide at broadside.
 
 Because the phase shifts come from transmission lines rather than from moving the antenna, the beam moves with no mechanical motion.
 
@@ -32,7 +32,7 @@ At GHz frequencies a PCB trace behaves as a transmission line, and its length se
 
 We describe each part of the network with S-parameters: S11 (input match and return loss), |S21| (insertion loss and amplitude balance between paths), the phase of S21 (relative phase between paths), and isolation between ports. For a beamforming network the most important result is accurate relative phase between the paths to the antennas.
 
-## 4. Our design: a 4x4 Butler matrix feeding a four-element patch array
+## 4. Our design: a 4x4 Butler matrix feeding a four element patch array
 
 We have $100 for parts, so we chose a beamforming network that needs no switches in the RF path. A 4x4 Butler matrix is built entirely from microstrip lines:
 
@@ -52,7 +52,7 @@ We will print four patch antennas on FR-4, spaced 61 mm (half a wavelength at 2.
 
 ## 6. Plan and methods
 
-1. Model the four-element array and the ideal Butler matrix in MATLAB (Phased Array System Toolbox) and simulate signals from different angles with noise and phase errors.
+1. Model the four element array and the ideal Butler matrix in MATLAB (Phased Array System Toolbox) and simulate signals from different angles with noise and phase errors.
 2. Design the hybrid, crossover, and 45° lines in AWR or ADS, check the full layout with EM simulation, and design the patch antenna.
 3. Order boards by about October 23 so they arrive for the Week 10 fabrication target.
 4. Measure the coupons and the full matrix on the VNA, and load the measured S-parameters into the MATLAB model.

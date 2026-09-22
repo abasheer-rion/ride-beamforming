@@ -177,7 +177,7 @@ A reflection is a delayed copy of the same signal, not an independent one. Two
 coherent arrivals make R rank deficient, the signal subspace collapses, and the
 method returns wrong angles rather than failing loudly.
 
-Fixes: **forward-backward averaging**, cheap, handles one coherent pair; and
+Fixes: **forward backward averaging**, cheap, handles one coherent pair; and
 **spatial smoothing**, which handles more but costs one effective element per
 step. With only four elements that is expensive, and quantifying exactly how
 expensive is a real result for this project.
@@ -205,7 +205,7 @@ finding reads the phases off the incoming wave; beamforming writes them back in.
 
 ## 7. What four elements costs you
 
-**Beamwidth.** For a half-wavelength ULA:
+**Beamwidth.** For a half wavelength ULA:
 
 ```
 HPBW ~ 1.8 / (N * cos(theta))   radians

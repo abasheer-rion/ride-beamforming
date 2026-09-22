@@ -84,5 +84,5 @@ Notes:
 | 70.7 ohm | Wilkinson arms | 1.62 mm | 17.2 mm |
 
 - Branch-line hybrid: square of quarter-wave lines; outputs equal in power and 90 degrees apart; the fourth port is isolated.
-- 4x4 Butler matrix: 4 hybrids, 2 crossovers, 2 fixed 45 degree lines. Output progressive phases +/-45 and +/-135 degrees, giving beams at +/-14.5 and +/-48.6 degrees with half-wavelength spacing. Neighboring beams cross about 4 dB below peak.
+- 4x4 Butler matrix: 4 hybrids, 2 crossovers, 2 fixed 45 degree lines. Output progressive phases +/-45 and +/-135 degrees, giving beams at +/-14.5 and +/-48.6 degrees with half wavelength spacing. Neighboring beams cross about 4 dB below peak.
 - Half wavelength at 2.45 GHz: 61.2 mm. Free-space path loss at 2 m: about 46 dB.

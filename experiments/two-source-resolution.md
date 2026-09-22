@@ -2,7 +2,7 @@
 
 Two equal power independent sources centred on 30 degrees, separation swept from
 5 to 40 degrees. 100 trials each, 200 snapshots, 20 dB SNR, four elements at half
-wavelength spacing. Numbers in `two-source-resolution.csv`.
+wavelength spacing. Numbers in `two source-resolution.csv`.
 
 A trial only counts as resolved if the spectrum shows two separate peaks and both
 land within a third of the true separation. That is strict on purpose so a single
