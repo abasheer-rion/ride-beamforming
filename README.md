@@ -133,3 +133,16 @@ Numbers from parameter sweeps go in `experiments/`, plots in `results/`.
 | Weekly reports | Every Friday | 20% |
 | Final presentation | 7 Dec 2026 | 40% |
 | Final report, individual | 11 Dec 2026 | 25% |
+
+---
+
+## Course material and team documents
+
+```
+course/          documents provided for the class, credited in course/README.md
+proposal/        how we picked this project, and the team proposal as submitted
+presentations/   intro deck
+reports/         understanding summary and the weekly report template
+docs/project-status.md    dates, grading, meeting times, where things stand
+docs/rf-quick-reference.md  formulas and precomputed line lengths
+```
