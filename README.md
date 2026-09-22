@@ -38,7 +38,7 @@ with them.
 | SNR sweep (ULA) | Array breaks between -5 and -10 dB |
 | Two source resolution (ULA) | MUSIC 5 deg, MVDR 12 deg, beamscan 40 deg |
 | Multipath (ULA) | MUSIC collapses to 4 percent. Both fixes restore it |
-| Sweeps rerun on the 2x2 grid | Not done |
+| Angle and SNR sweeps on the 2x2 grid | Done. Grid costs about 5 dB of margin |
 | Hardware | Parked. See `hardware/` |
 
 Everything marked ULA was measured on the linear array. Those numbers are the
