@@ -8,26 +8,26 @@
 ## ACTIONS TAKEN
 
 - Changed the operating frequency from 2.45 GHz to **5.8 GHz**. Wavelength is
-  51.688 mm, so half-wavelength element spacing is **25.844 mm**. The 61 mm
+  51.688 mm, so half wavelength element spacing is **25.844 mm**. The 61 mm
   spacing in our earlier material was designed around 2.45 GHz and is retired.
 - Refocused the project on software, theory and simulation per instructor
   direction. Hardware is now a secondary track.
 - Installed MATLAB R2026a with Phased Array System Toolbox, Antenna Toolbox,
   Signal Processing Toolbox, DSP System Toolbox, Communications Toolbox and RF
-  Toolbox, all available free on the UTD campus-wide licence.
+  Toolbox, all available free on the UTD campus wide licence.
 - Created a GitHub repository: <https://github.com/abasheer-rion/ride-beamforming>
 - Literature review on direction finding and beamforming algorithms:
   conventional beamscan (Bartlett), MVDR/Capon, and MUSIC. Derived the steering
   vector from path difference and wrote up the full derivation.
-- Built a four-element uniform linear array model at 5.8 GHz from first
+- Built a four element uniform linear array model at 5.8 GHz from first
   principles, with no toolbox dependencies, and verified the hand calculation:
   a source at 30 degrees produces a **90.00 degree** progressive phase shift
   between adjacent elements, exactly as `dphi = pi*sin(theta)` predicts for
-  half-wavelength spacing.
-- Implemented beamscan, MVDR and MUSIC direction-of-arrival estimators and
+  half wavelength spacing.
+- Implemented beamscan, MVDR and MUSIC direction of arrival estimators and
   conventional beam steering. All three locate a source at 30 degrees to within
   0.07 degrees, and the computed weights steer the main lobe onto it.
-- Cross-checked our from-scratch implementation against the Phased Array System
+- Checked our written from scratch implementation against the Phased Array System
   Toolbox on identical data. Phase step, beamscan and MUSIC agree to three
   decimal places, confirming the model is correct.
 - Ran three parameter sweeps:
@@ -36,7 +36,7 @@
   - **SNR sweep**, -10 to +30 dB, 300 trials per point. Error doubles for every
     5 dB lost. The array hits a threshold between -5 and -10 dB, where roughly
     10 percent of trials miss by more than 5 degrees.
-  - **Two-source resolution**, separations of 5 to 40 degrees, 100 trials each.
+  - **Two source resolution**, separations of 5 to 40 degrees, 100 trials each.
     MUSIC reliably resolves down to **5 degrees**, MVDR to **12 degrees**, and
     conventional beamscan needs **40 degrees**.
 
@@ -75,19 +75,26 @@
 
 ## COMMENTS
 
-The most useful result this week was not the one we expected. The angle sweep and
-the SNR sweep showed beamscan, MVDR and MUSIC agreeing to three decimal places at
-every operating point, which would have supported the conclusion that the choice
-of algorithm does not matter. The two-source sweep showed that conclusion is
-wrong. Accuracy and resolution are different problems: locating one source is
-easy and every method does it equally well, while separating two is where the
-mathematics actually differs. MUSIC resolves eight times finer than conventional
-beamforming on the same four elements and the same data.
+The most useful thing we learned this week was not what we set out to check. On a
+single source, and again across the whole SNR range, beamscan, MVDR and MUSIC
+agreed to three decimal places. From that alone you would conclude the algorithm
+does not matter and just use the simplest one. Two later tests showed that is
+wrong in both directions. With two independent sources MUSIC resolves eight times
+finer than beamscan. With a coherent reflection, which is what multipath actually
+is, MUSIC falls apart while beamscan does not notice. So the ranking flips
+depending on which test you run, and we will need to say which conditions any
+accuracy figure applies to.
 
-Our main constraint is that four elements gives a natural beamwidth of roughly 26
-degrees, which bounds what conventional processing can separate and limits us to
-one or two sources in practice. We expect the multipath test to be the hardest
-result to take, since coherent arrivals break the subspace assumption MUSIC
-depends on, and the standard fix costs us one of only four elements.
+Our main constraint is element count. Four elements in a line gave a beamwidth of
+about 26 degrees. Splitting the same four across a 2x2 grid widens that to 60
+degrees in azimuth, which is the price of getting elevation at all. Going to 4x4
+would put azimuth back at 26 degrees and give the same in elevation, which is why
+we want to scale up once the 2x2 is proven.
+
+The multipath fix worries us. Spatial smoothing restores MUSIC completely, but it
+works by splitting the array into overlapping subarrays, and on four elements
+there is barely anything to split. On a 2x2 grid there may be nothing usable at
+all. Forward backward averaging also worked and does not cost an element, so that
+is where we will start.
 
 All code, derivations, sweep data and figures are in the repository.
