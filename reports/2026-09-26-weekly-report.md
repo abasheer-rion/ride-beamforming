@@ -40,12 +40,30 @@
     MUSIC reliably resolves down to **5 degrees**, MVDR to **12 degrees**, and
     conventional beamscan needs **40 degrees**.
 
+- Moved the design from a four element linear array to a **2x2 uniform
+  rectangular array**. A linear array is symmetric about its own axis so it can
+  only ever recover one angle. The grid measures phase along two axes and returns
+  azimuth and elevation. Verified: a source at azimuth 30, elevation 20 is
+  estimated at azimuth 30.0, elevation 20.0. 2x2 is the proof of concept and we
+  scale to 4x4 when time and budget allow.
+- Measured what the grid costs. The 2x2 has a 60 degree azimuth beamwidth against
+  26 degrees for the linear array, because the same four elements are now split
+  across two axes. A 4x4 recovers that 26 degrees and gives it in elevation too.
+  The 2x2 does have one advantage: with two elements per axis it produces no
+  sidelobes at all, where the 4x4 and the linear array both leak at 11.3 dB.
+- Ran the multipath test. With a coherent reflection MUSIC drops from resolving
+  both arrivals every time to 4 times in 100, and MVDR drops to 55 percent. Plain
+  beamscan is unaffected. Forward backward averaging and spatial smoothing both
+  restore MUSIC to 100 percent.
+- Confirmed 5.8 GHz is consistent with the other groups in the class.
+
 ## ACTIONS TO TAKE
 
-- Multipath test. A reflection is a coherent copy of the source, which makes the
-  covariance matrix rank deficient and is expected to break MUSIC outright. Then
-  test forward-backward averaging and spatial smoothing as remedies and measure
-  what the loss of an effective element costs us at only four elements.
+- Rerun the angle, SNR and resolution sweeps on the 2x2 grid. The linear array
+  numbers are a baseline and the physics carries over, but the numbers do not.
+- Work out how badly spatial smoothing hurts on a 2x2. On four elements in a line
+  it already costs an effective element. On a 2x2 there is almost nothing left to
+  smooth over, so the multipath fix may not be available to us at this size.
 - Spacing sweep with `d` set to a full wavelength, to produce grating lobes
   deliberately and document why 25.844 mm is the correct choice.
 - Replace the isotropic elements with a real 5.8 GHz microstrip patch modelled in
