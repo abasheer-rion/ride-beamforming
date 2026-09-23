@@ -128,6 +128,10 @@ Toolbox, all free on the UTD licence.
 
 `ula_5p8GHz_first_principles.m` needs no toolboxes at all. Read that one first.
 
+For the 2x2 grid, `ura_2x2_single_source.m` is the walkthrough, and `run_all_2x2`
+regenerates every 2x2 number and plot in about three minutes. What each file
+does, in plain words: [`matlab/README.md`](matlab/README.md).
+
 ## Keeping records
 
 Every finding gets a file in `docs/findings/` named `YYYY-MM-DD-title.md`. Say
@@ -139,8 +143,9 @@ in `results/`. Weekly reports go in `reports/`.
 
 ## What is next
 
-1. Rerun the sweeps on the 2x2 grid. The linear array numbers are a baseline, not
-   a description of what we are building now.
+1. ~~Rerun the sweeps on the 2x2 grid.~~ Done Sept 23, code in `matlab/`,
+   `run_all_2x2` regenerates everything. Rerun results are in the
+   `experiments/ura-2x2-*.csv` files and the plots in `results/`.
 2. Spatial smoothing on a 2x2 is going to be a problem. On four elements in a line
    it already costs an element. On a 2x2 there is almost nothing to smooth over.
    Find out how bad it is.
