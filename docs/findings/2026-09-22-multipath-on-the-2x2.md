@@ -38,3 +38,8 @@ Also worth remembering that beamscan never breaks under multipath, because it
 never assumed the sources were independent in the first place. If forward
 backward averaging ever lets us down, dropping back to plain beamscan and
 accepting the wider beam is a real option rather than a failure.
+
+**Update, Sept 23:** the beamscan fallback does not hold on the 2x2. With these
+two arrivals, 57 degrees apart, beamscan misses the second one even when the
+sources are independent, because its 60 degree beam is too wide. Numbers in
+`experiments/ura-2x2-multipath.csv`, rerun with `matlab/ura_2x2_multipath.m`.

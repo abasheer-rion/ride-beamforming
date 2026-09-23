@@ -8,6 +8,13 @@ codegen/
 # macOS
 .DS_Store
 
+# Secrets
+.env
+*.env
+
+# Local Claude Code MCP config (machine-specific paths)
+.mcp.json
+
 # Large raw captures
 *.mat
 *.s2p.bak

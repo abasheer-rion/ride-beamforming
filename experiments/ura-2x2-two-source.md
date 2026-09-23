@@ -61,3 +61,12 @@ a single axis, which is exactly what the linear array demonstrated.
 
 The 0.02 at 20 degrees separation is one trial out of fifty, which is noise, not a
 narrow window where it works.
+
+## Update, Sept 23
+
+The rule above is not quite exact. Sources must differ along both **axes of
+the grid**, meaning different `sin(el)` and different `cos(el)*sin(az)`. Two
+sources can differ in azimuth and elevation and still fail, for example
+(20, 0) and (26.5, 40), which share `cos(el)*sin(az)`. When sources do differ
+on both axes, MUSIC separates them from 14 degrees apart. Numbers in
+`ura-2x2-two-source.csv`, rerun with `matlab/ura_2x2_two_source.m`.
