@@ -107,6 +107,7 @@ Full working: [`docs/theory.md`](docs/theory.md)
 matlab/          simulation code
 docs/            theory, research notes, findings
 docs/notes/      handwritten notes, scanned and typed up
+docs/explainer/  the whole project explained, open index.html in a browser
 experiments/     sweeps and the numbers they gave
 results/         plots
 reports/         weekly reports and the understanding summary

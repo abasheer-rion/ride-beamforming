@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>The Phase Step</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{
+  --ground:#edf1ef; --surface:#fafcfb; --surface-2:#e3eae7;
+  --ink:#111a17; --ink-2:#44534d; --muted:#6f7e78;
+  --rule:#d0dad5; --grid:#e1e8e4;
+  --accent:#0a6b55; --accent-ink:#ffffff; --accent-soft:#d6ebe3;
+  --copper:#ad5d27; --copper-fill:rgba(173,93,39,.14);
+  --s-bs:#2a78d6; --s-mvdr:#eb6834; --s-music:#1baf7a;
+  --shadow:0 8px 24px rgba(17,26,23,.12);
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#0b1210; --surface:#111916; --surface-2:#18231f;
+    --ink:#e2eae6; --ink-2:#a7b6af; --muted:#7f8f88;
+    --rule:#26332e; --grid:#1c2723;
+    --accent:#4cc4a0; --accent-ink:#04201a; --accent-soft:#15352c;
+    --copper:#e5955c; --copper-fill:rgba(229,149,92,.17);
+    --s-bs:#3987e5; --s-mvdr:#d95926; --s-music:#199e70;
+    --shadow:0 8px 24px rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#0b1210; --surface:#111916; --surface-2:#18231f;
+  --ink:#e2eae6; --ink-2:#a7b6af; --muted:#7f8f88;
+  --rule:#26332e; --grid:#1c2723;
+  --accent:#4cc4a0; --accent-ink:#04201a; --accent-soft:#15352c;
+  --copper:#e5955c; --copper-fill:rgba(229,149,92,.17);
+  --s-bs:#3987e5; --s-mvdr:#d95926; --s-music:#199e70;
+  --shadow:0 8px 24px rgba(0,0,0,.45);
+}
+
+html{background:var(--ground)}
+body{background:var(--ground);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:20px;padding-block:44px 88px}
+.prose{max-width:680px}
+p{margin:0 0 1em}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+b,strong{font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+h1,h2,h3{font-family:var(--f-display);font-stretch:115%;text-wrap:balance;margin:0;line-height:1.12;letter-spacing:-.01em}
+h1{font-size:clamp(2.6rem,7vw,4.4rem);font-weight:750;letter-spacing:-.025em}
+h2{font-size:clamp(1.5rem,3.2vw,2rem);font-weight:680}
+h3{font-size:1.12rem;font-weight:650;margin:1.6em 0 .5em}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+
+/* hero */
+header.hero{display:grid;gap:18px;padding-bottom:30px;border-bottom:1px solid var(--rule)}
+.dek{font-size:clamp(1.1rem,2.2vw,1.3rem);line-height:1.5;color:var(--ink-2);max-width:700px;margin:0}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:6px 0 0}
+.spec div{background:var(--surface);padding:12px 14px}
+.spec dt{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.spec dd{margin:2px 0 0;font-family:var(--f-display);font-stretch:108%;font-size:1.2rem;font-weight:600;font-variant-numeric:tabular-nums}
+.spec dd small{font-family:var(--f-mono);font-size:11.5px;font-weight:400;color:var(--muted);margin-left:4px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:8px}
+.three div{border-top:2px solid var(--accent);padding-top:10px}
+.three b{display:block;font-family:var(--f-display);font-stretch:110%;font-size:1.02rem;margin-bottom:2px}
+.three p{font-size:15.5px;line-height:1.5;color:var(--ink-2);margin:0}
+nav.toc{margin-top:8px}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 20px;counter-reset:toc}
+nav.toc li{counter-increment:toc;font-family:var(--f-display);font-size:15px}
+nav.toc li::before{content:counter(toc);font-family:var(--f-mono);font-size:12px;color:var(--accent);display:inline-block;width:24px}
+nav.toc a{color:var(--ink);text-decoration:none}
+nav.toc a:hover{color:var(--accent);text-decoration:underline}
+
+/* sections */
+section{padding-top:56px}
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.pad{flex:none;display:inline-grid;place-items:center;width:36px;height:36px;border:2px solid var(--accent);border-radius:7px;font-family:var(--f-mono);font-weight:500;font-size:15px;color:var(--accent);position:relative}
+.pad::after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:var(--accent);right:-5px;top:50%;margin-top:-3px}
+.eq{font-family:var(--f-mono);font-size:14.5px;line-height:1.75;background:var(--surface-2);border-radius:8px;padding:12px 16px;overflow-x:auto;white-space:pre;margin:0 0 1.1em;max-width:680px}
+.eq .c{color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 22px;margin:4px 0 8px}
+.facts div{border-left:2px solid var(--rule);padding-left:12px}
+.facts b{display:block;font-family:var(--f-display);font-stretch:110%;font-size:15px}
+.facts p{font-size:15px;line-height:1.5;color:var(--ink-2);margin:2px 0 0}
+
+/* plain-words dropdown */
+details.plain{margin:20px 0 4px;max-width:680px;border:1px solid var(--accent);border-radius:10px;background:var(--surface)}
+details.plain>summary{list-style:none;cursor:pointer;padding:10px 14px;font-family:var(--f-display);font-stretch:108%;font-weight:600;font-size:15px;color:var(--accent);display:flex;align-items:center;gap:10px}
+details.plain>summary::-webkit-details-marker{display:none}
+details.plain>summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s ease}
+details.plain[open]>summary::before{transform:rotate(45deg)}
+details.plain>summary span{font-family:var(--f-mono);font-weight:400;font-size:12px;color:var(--muted);margin-left:auto}
+details.plain .body{padding:2px 16px 12px;font-family:var(--f-display);font-size:16px;line-height:1.6;color:var(--ink)}
+details.plain[open]{background:var(--accent-soft)}
+
+/* figures */
+.fig{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px;margin:24px 0}
+.fig-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin-bottom:10px}
+.fig-t{font-family:var(--f-display);font-stretch:108%;font-weight:650;font-size:15.5px}
+.fig-s{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.cap{font-family:var(--f-display);font-size:14px;line-height:1.5;color:var(--ink-2);margin:10px 0 0}
+.chart-box{position:relative}
+.chart{width:100%;height:auto;display:block;font-family:var(--f-mono);overflow:visible}
+.chart text{font-family:var(--f-mono)}
+#wf.chart{overflow:hidden}
+.chart .grid{stroke:var(--grid);stroke-width:1}
+.chart .axis{stroke:var(--rule);stroke-width:1.2}
+.chart .tick{fill:var(--muted);font-size:11px}
+.chart .axlabel{fill:var(--ink-2);font-size:11.5px}
+.chart .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .dot{stroke:var(--surface);stroke-width:2}
+.chart .dot.on{r:6px}
+.chart .cross{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;pointer-events:none}
+.chart .dlabel{fill:var(--ink-2);font-size:11.5px}
+.chart .note{fill:var(--ink-2);font-size:11px}
+.line.s-bs{stroke:var(--s-bs)} .dot.s-bs,.bar.s-bs{fill:var(--s-bs)}
+.line.s-mvdr{stroke:var(--s-mvdr)} .dot.s-mvdr,.bar.s-mvdr{fill:var(--s-mvdr)}
+.line.s-music{stroke:var(--s-music)} .dot.s-music,.bar.s-music{fill:var(--s-music)}
+.line.s-grid{stroke:var(--ink)} .dot.s-grid{fill:var(--ink)}
+.line.s-line{stroke:var(--ink-2);stroke-dasharray:6 5} .dot.s-line{fill:var(--ink-2)}
+.line.s-beam{stroke:var(--copper)}
+.line.s-4x4{stroke:var(--accent)} .dot.s-4x4{fill:var(--accent)}
+.bar{transition:opacity .12s}
+.bars.hovering .bar:not(.on){opacity:.35}
+.chart .zero{fill:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--f-display);font-size:13.5px;color:var(--ink-2);margin:0 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{display:inline-block;width:18px;height:3px;border-radius:2px;flex:none}
+.sw.s-bs{background:var(--s-bs)} .sw.s-mvdr{background:var(--s-mvdr)} .sw.s-music{background:var(--s-music)}
+.sw.s-grid{background:var(--ink)} .sw.s-beam{background:var(--copper)} .sw.s-4x4{background:var(--accent)}
+.sw.s-line{background:repeating-linear-gradient(90deg,var(--ink-2) 0 6px,transparent 6px 10px)}
+.sw.box{height:10px;width:10px;border-radius:2px}
+.tip{position:absolute;z-index:3;pointer-events:none;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-family:var(--f-mono);font-size:12px;line-height:1.5;box-shadow:var(--shadow);min-width:160px;max-width:260px;color:var(--ink)}
+.tip .h{color:var(--muted);margin-bottom:3px}
+.tip .r{display:flex;align-items:center;gap:8px}
+.tip .r b{margin-left:auto;font-weight:500;font-variant-numeric:tabular-nums}
+.tip .x{color:var(--ink-2);margin-top:4px;border-top:1px solid var(--rule);padding-top:4px;font-size:11.5px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.duo .fig-s{display:block;margin-bottom:4px}
+.img-fig img{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
+.scroll{overflow-x:auto}
+
+/* controls */
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 24px;margin:4px 0 14px}
+.ctl-l{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ctl-l output{font-family:var(--f-display);font-stretch:108%;font-size:15px;font-weight:650;letter-spacing:0;text-transform:none;color:var(--copper);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent);margin:4px 0 0}
+fieldset.seg{border:0;padding:0;margin:0;min-width:0}
+fieldset.seg legend{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;padding:0}
+.seg-row{display:flex;flex-wrap:wrap}
+.seg-row input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.seg-row label{font-family:var(--f-display);font-size:13.5px;padding:6px 11px;border:1px solid var(--rule);background:var(--surface);cursor:pointer;margin-left:-1px;line-height:1.3}
+.seg-row label:first-of-type{border-radius:7px 0 0 7px;margin-left:0}
+.seg-row label:last-of-type{border-radius:0 7px 7px 0}
+.seg-row input:checked+label{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);position:relative}
+.seg-row input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 18px;margin-top:12px}
+.readout div{border-top:2px solid var(--rule);padding-top:6px}
+.readout span{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.readout b{font-family:var(--f-display);font-stretch:108%;font-size:1.15rem;font-weight:650;font-variant-numeric:tabular-nums}
+.readout b.warn{color:var(--copper)}
+
+/* numbers tables */
+details.numbers{margin-top:12px}
+details.numbers>summary{cursor:pointer;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+table.data{border-collapse:collapse;font-family:var(--f-mono);font-size:12.5px;font-variant-numeric:tabular-nums;margin-top:8px;white-space:nowrap}
+table.data th,table.data td{padding:4px 12px 4px 0;border-bottom:1px solid var(--rule);text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data th{color:var(--muted);font-weight:500}
+
+/* status list, flow, glossary */
+.asks{list-style:none;padding:0;margin:8px 0 18px;display:grid;gap:10px;max-width:760px}
+.asks li{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:start;padding:10px 0;border-bottom:1px solid var(--rule)}
+.asks li b{font-family:var(--f-display);font-stretch:108%;font-size:15.5px}
+.asks li p{grid-column:1/-1;margin:0;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.chip{font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;padding:3px 8px;border-radius:99px;border:1px solid var(--rule);white-space:nowrap;color:var(--ink-2)}
+.chip.done{border-color:var(--accent);color:var(--accent)}
+.chip.next{border-color:var(--copper);color:var(--copper)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.flow .blk{flex:1 1 150px;border:1px solid var(--rule);border-radius:8px;padding:10px 12px;background:var(--surface);font-family:var(--f-display);font-size:14px;line-height:1.4}
+.flow .blk b{display:block;font-stretch:108%}
+.flow .blk small{display:block;font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:3px}
+.flow .arr{align-self:center;font-family:var(--f-mono);color:var(--muted)}
+.flow .arr::before{content:"\2192"}
+.ctrl-blk{margin-top:10px;border:2px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:10px 12px;font-family:var(--f-display);font-size:14px;line-height:1.45}
+.ctrl-blk b{font-stretch:108%}
+dl.gloss{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:8px 20px;max-width:800px;margin:0}
+dl.gloss dt{font-family:var(--f-display);font-stretch:108%;font-weight:650;font-size:15px}
+dl.gloss dd{margin:0;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--rule);font-family:var(--f-display);font-size:13.5px;color:var(--muted);line-height:1.55;max-width:760px}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .fig{padding:14px}
+  .flow{flex-direction:column}
+  .flow .arr{align-self:flex-start;padding-left:14px}
+  .flow .arr::before{content:"\2193"}
+  dl.gloss{grid-template-columns:1fr;gap:2px}
+  dl.gloss dd{margin-bottom:10px}
+}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">RIDE Fall 2026 &middot; ECS 1192 &middot; Ayan Basheer, Dhruv Patel, Mamadou Balde</div>
+  <h1>The Phase Step</h1>
+  <p class="dek">How four antennas can work out which direction a 5.8 GHz signal is coming from, then point themselves at it. Start to finish: the physics, what our simulations showed, what Nayan is asking for, and the Butler matrix side project.</p>
+  <dl class="spec">
+    <div><dt>Carrier</dt><dd>5.8 GHz</dd></div>
+    <div><dt>Wavelength</dt><dd>51.688 <small>mm</small></dd></div>
+    <div><dt>Spacing</dt><dd>25.844 <small>mm, &lambda;/2</small></dd></div>
+    <div><dt>Array</dt><dd>2x2 grid <small>4x4 later</small></dd></div>
+    <div><dt>Phase step at 30&deg;</dt><dd>90.00&deg; <small>checked</small></dd></div>
+  </dl>
+  <div class="three">
+    <div><b>A wave reaches each antenna at a slightly different moment.</b><p>That shows up as a fixed phase step between neighbouring antennas, set by the angle it came from.</p></div>
+    <div><b>Read the steps and you know the direction.</b><p>That is direction finding. It is what most of our simulations test.</p></div>
+    <div><b>Write the steps back and you choose the direction.</b><p>That is beam steering. Same equation, run backwards, nothing physically moves.</p></div>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <ol>
+      <li><a href="#s1">Distance becomes phase</a></li>
+      <li><a href="#s2">Read it, or write it</a></li>
+      <li><a href="#s3">What a beam looks like</a></li>
+      <li><a href="#s4">Why a grid, not a line</a></li>
+      <li><a href="#s5">Three ways to find the direction</a></li>
+      <li><a href="#s6">What the simulations showed</a></li>
+      <li><a href="#s7">What Nayan wants from us</a></li>
+      <li><a href="#s8">Side project: the Butler matrix</a></li>
+      <li><a href="#s9">Where this goes next</a></li>
+    </ol>
+  </nav>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <div class="sh"><span class="pad">1</span><h2>Distance becomes phase</h2></div>
+  <div class="prose">
+    <p>A transmitter far away sends out a flat wavefront. If it arrives at an angle &theta; from straight ahead (we call straight ahead <em>broadside</em>), the wave has to travel a little further to reach each antenna along the row. With neighbours a distance <i>d</i> apart, that extra distance is <i>d</i>&nbsp;sin&thinsp;&theta;.</p>
+    <p>Every wavelength of extra travel is one full 360&deg; cycle, so extra distance turns straight into a phase difference:</p>
+  </div>
+  <div class="eq">&Delta;&phi; = (2&pi; d / &lambda;) &middot; sin &theta;        <span class="c">phase step between neighbours</span>
+&Delta;&phi; = 180&deg; &middot; sin &theta;             <span class="c">with our spacing, d = &lambda;/2 = 25.844 mm</span>
+&Delta;&phi;(30&deg;) = 180&deg; &times; 0.5 = 90&deg;     <span class="c">simulation printed 90.00&deg;</span></div>
+  <div class="prose">
+    <p>That 90&deg; was the first thing we checked in MATLAB, and the rest of the project is built on it. Drag the angle below and watch the step change.</p>
+  </div>
+
+  <figure class="fig" id="wf-fig">
+    <div class="fig-h"><span class="fig-t">A wavefront arriving at four antennas</span><span class="fig-s">spacing drawn to scale, d = &lambda;/2</span></div>
+    <div class="controls" style="grid-template-columns:1fr">
+      <div>
+        <div class="ctl-l"><label for="wf-angle">Signal arrives from</label><output id="wf-angle-out" for="wf-angle">30&deg;</output></div>
+        <input type="range" id="wf-angle" min="-75" max="75" step="1" value="30">
+      </div>
+    </div>
+    <svg id="wf" class="chart" viewBox="0 0 640 300" role="img" aria-label="Wavefront hitting four antennas, showing the extra path to each"></svg>
+    <div class="readout">
+      <div><span>Phase step</span><b id="wf-dphi">90.0&deg;</b></div>
+      <div><span>Extra path per antenna</span><b id="wf-dl">12.92 mm</b></div>
+      <div><span>Time gap per antenna</span><b id="wf-dt">43.1 ps</b></div>
+    </div>
+    <p class="cap">Copper segments are the extra distance each antenna waits for the wave. Labels under the antennas are that wait in degrees of phase, counted from the antenna the wave reaches first. The time gaps are picoseconds, far too short to time directly, which is why we measure phase instead.</p>
+  </figure>
+
+  <details class="plain">
+    <summary>In plain words <span>no maths</span></summary>
+    <div class="body">
+      <p>Picture four people standing in a row at the beach while a wave rolls in at a slant. The person nearest the wave gets wet first, the next one a moment later, and so on down the line. If you know how big those gaps are, you can work out which way the wave came from.</p>
+      <p>Radio waves do the same thing, only far too fast to time with a stopwatch. So instead of timing the gap, each antenna notes where it is in the wave's up and down rhythm. That offset is called <b>phase</b>. A signal coming from 30&deg; to the side puts each antenna a quarter of a rhythm (90&deg;) behind its neighbour.</p>
+    </div>
+  </details>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <div class="sh"><span class="pad">2</span><h2>Read it, or write it</h2></div>
+  <div class="prose">
+    <p>Collect the phase at every antenna into one list of complex numbers and you get the <b>steering vector</b>, the fingerprint a source at &theta; leaves on the array:</p>
+  </div>
+  <div class="eq">a(&theta;) = exp( j &middot; (2&pi;/&lambda;) &middot; p &middot; sin &theta; )   <span class="c">p = antenna positions</span>
+x(t) = a(&theta;) &middot; s(t) + noise(t)            <span class="c">what the antennas actually receive</span>
+w    = a(&theta;&#8320;) / N                          <span class="c">weights that point the beam at &theta;&#8320;</span></div>
+  <div class="prose">
+    <p><b>Direction finding</b> reads the fingerprint. Compare what the antennas measured against a(&theta;) for every possible &theta; and pick the best match.</p>
+    <p><b>Beam steering</b> writes it. Apply the opposite phases, w, to the antennas. A signal from &theta;&#8320; then lines up perfectly and adds at full strength, while signals from anywhere else partly cancel. The same weights work for transmitting: feed the antennas with those phases and the energy leaves in that direction.</p>
+    <p>It is one equation doing both jobs. That is why a single simulation answers both halves of the project, and why our first check also showed the steering weights coming back with the same 90&deg; step the source created.</p>
+  </div>
+  <details class="plain">
+    <summary>In plain words <span>no maths</span></summary>
+    <div class="body">
+      <p>It is one key that opens two doors. <b>Listening:</b> we hear the pattern of delays across the antennas and look it up to find where the signal came from. <b>Pointing:</b> we add delays on purpose so the antennas act as a team and "look" in the direction we choose.</p>
+      <p>Nothing turns or moves. Only the timing changes, which is why this is called electronic steering.</p>
+    </div>
+  </details>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <div class="sh"><span class="pad">3</span><h2>What a beam looks like</h2></div>
+  <div class="prose">
+    <p>Add up the weighted antenna signals for every direction and you get the array's <b>beam pattern</b>. Where the phases line up you get the <b>main lobe</b>. Where they partly cancel you get <b>sidelobes</b>. Where they cancel exactly you get <b>nulls</b>. The plot below is computed live from the equations above, with ideal antennas.</p>
+  </div>
+
+  <figure class="fig" id="bp-fig">
+    <div class="fig-h"><span class="fig-t">Beam pattern, seen from above</span><span class="fig-s">rings every 10 dB &middot; broadside is straight up</span></div>
+    <div class="controls">
+      <div>
+        <div class="ctl-l"><label for="bp-steer">Steer to</label><output id="bp-steer-out" for="bp-steer">30&deg;</output></div>
+        <input type="range" id="bp-steer" min="-60" max="60" step="1" value="30">
+      </div>
+      <fieldset class="seg"><legend>Antennas along this axis</legend>
+        <div class="seg-row">
+          <input type="radio" name="bp-n" id="bp-n2" value="2"><label for="bp-n2">2, our 2x2</label>
+          <input type="radio" name="bp-n" id="bp-n4" value="4" checked><label for="bp-n4">4, line or 4x4</label>
+        </div>
+      </fieldset>
+      <fieldset class="seg"><legend>Spacing</legend>
+        <div class="seg-row">
+          <input type="radio" name="bp-d" id="bp-d05" value="0.5" checked><label for="bp-d05">&lambda;/2, 25.8 mm</label>
+          <input type="radio" name="bp-d" id="bp-d1" value="1"><label for="bp-d1">&lambda;, 51.7 mm</label>
+        </div>
+      </fieldset>
+      <fieldset class="seg"><legend>Phase control</legend>
+        <div class="seg-row">
+          <input type="radio" name="bp-q" id="bp-q0" value="0" checked><label for="bp-q0">Exact</label>
+          <input type="radio" name="bp-q" id="bp-q1" value="1"><label for="bp-q1">22.5&deg; steps</label>
+        </div>
+      </fieldset>
+    </div>
+    <svg id="bp" class="chart" viewBox="0 0 640 360" role="img" aria-label="Polar beam pattern of the array"></svg>
+    <div class="readout">
+      <div><span>Beam points at</span><b id="bp-peak">30.0&deg;</b></div>
+      <div><span>Beam width, &minus;3 dB</span><b id="bp-bw">30&deg;</b></div>
+      <div><span>Strongest sidelobe</span><b id="bp-sl">&minus;11.3 dB</b></div>
+      <div><span>Grating lobe</span><b id="bp-gl">none</b></div>
+    </div>
+    <p class="cap">Try three things. Switch to 2 antennas: the beam widens to 60&deg; and the sidelobes vanish. Set spacing to &lambda; and steer to 30&deg;: a second full-strength beam appears at &minus;30&deg;. Switch phase control to 22.5&deg; steps and steer to 20&deg;: the beam lands off target, which is what the course's phase states do (section 7).</p>
+  </figure>
+
+  <div class="facts">
+    <div><b>Beam width</b><p>Four in a line: about 26&deg;. Two per axis (our 2x2): 60&deg;. More antennas along an axis, narrower beam.</p></div>
+    <div><b>Sidelobes</b><p>Four in a line leak at &minus;11.3 dB, not the textbook &minus;13 dB, which only holds for large arrays. Two antennas cannot make sidelobes at all.</p></div>
+    <div><b>Why 25.844 mm</b><p>Spacing is sampling in space. Keeping the phase step inside &plusmn;180&deg; for every angle gives each direction a unique fingerprint. Any wider and grating lobes appear.</p></div>
+    <div><b>Why 5.8 GHz</b><p>Every group in the class is on it, so our numbers match the antenna and network groups. The short wavelength also keeps the whole 2x2 about 5 cm across.</p></div>
+  </div>
+
+  <figure class="fig img-fig">
+    <div class="fig-h"><span class="fig-t">Our 2x2, steered to 30&deg;, as the spacing grows</span><span class="fig-s">simulated in MATLAB &middot; azimuth cut</span></div>
+    <img src="images/ura2x2_grating_lobes_pattern_cut.png" alt="Beam patterns for spacings of 0.5, 0.6, 0.75 and 1.0 wavelengths. Only the half-wavelength case keeps a single full-height peak; at a full wavelength a second full-height peak sits at minus 30 degrees." width="1484" height="992" loading="lazy">
+    <p class="cap">At &lambda;/2 (blue) the only full-height peak is the one we asked for. At 0.75&lambda; a second one sits at &minus;56&deg;, and at a full wavelength (purple) it has moved to &minus;30&deg;, exactly as tall as the real beam. Steering to 30&deg;, the copy appears once spacing passes &lambda;/(1 + sin 30&deg;) = 0.667&lambda;. Plot from Dhruv's <code>ura_2x2_grating_lobes.m</code>.</p>
+  </figure>
+
+  <details class="plain">
+    <summary>In plain words <span>no maths</span></summary>
+    <div class="body">
+      <p>Think of the beam as a flashlight. Four antennas working together make a tighter beam than two. The dim glow off to the sides is the sidelobes, light leaking where you did not aim.</p>
+      <p>If the antennas are too far apart, the flashlight grows a second, equally bright beam pointing the wrong way, and you can no longer tell which one a signal came through. Half a wavelength apart, about 2.6 cm at 5.8 GHz, is the widest you can go before that happens.</p>
+    </div>
+  </details>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <div class="sh"><span class="pad">4</span><h2>Why a grid, not a line</h2></div>
+  <div class="prose">
+    <p>A line of antennas only measures one number: the phase step along its own axis. Rotate a source around that axis and every antenna sees the same phases, so a source above the line, below it or level with it all look identical. A line can find left and right, never up and down.</p>
+    <p>A 2x2 grid measures the phase step along two axes at once, and each axis reads a different mix of the two angles:</p>
+  </div>
+  <div class="eq">&Delta;&phi;<sub>horizontal</sub> = 180&deg; &middot; cos(el) &middot; sin(az)
+&Delta;&phi;<sub>vertical</sub>   = 180&deg; &middot; sin(el)
+<span class="c">two measurements, two unknowns: azimuth (az) and elevation (el)</span></div>
+
+  <figure class="fig">
+    <div class="fig-h"><span class="fig-t">Same four antennas, arranged two ways</span><span class="fig-s">front view of the array</span></div>
+    <div class="scroll"><svg id="geo" class="chart" viewBox="0 0 640 210" role="img" aria-label="A line of four antennas compared with a 2x2 grid"></svg></div>
+  </figure>
+
+  <div class="prose">
+    <p>We moved the design to the grid for exactly this reason. Simulated with a source at azimuth 30&deg;, elevation 20&deg;, it returned 30.0&deg; and 20.0&deg;. The line could never have produced that second number.</p>
+    <p><b>The cost.</b> The same four antennas are now split two per axis, so each direction gets half the aperture. The beam widens from 26&deg; to 60&deg;, angle error is about 2.4 times larger, and the array needs roughly 5 dB more signal before it breaks (section 6). A 4x4 grid, sixteen antennas, gets the 26&deg; back in both directions. Dhruv has since simulated it: angle error 4.5 times smaller than the 2x2, and about 10 dB more signal margin. That is why the plan is to prove the idea on the 2x2 and then scale.</p>
+  </div>
+  <details class="plain">
+    <summary>In plain words <span>no maths</span></summary>
+    <div class="body">
+      <p>A line of antennas is like having ears only on the left and right of your head. You can tell left from right, but not whether a sound is above or below you.</p>
+      <p>The square adds a top and bottom pair, so now we get both. The price is that each pair is smaller than the old row of four, so the picture is blurrier. More antennas later fixes that.</p>
+    </div>
+  </details>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <div class="sh"><span class="pad">5</span><h2>Three ways to find the direction</h2></div>
+  <div class="prose">
+    <p>All three methods start from the same place. We record 200 snapshots of the four antenna signals and average them into a 4&times;4 <b>covariance matrix</b>, R, a table of how strongly every pair of antennas moves together. The direction is hidden in that table. The methods differ in how they dig it out.</p>
+  </div>
+  <div class="eq">R = X X<sup>H</sup> / K                 <span class="c">K = 200 snapshots</span>
+Beamscan   P(&theta;) = a<sup>H</sup> R a / a<sup>H</sup> a
+MVDR       P(&theta;) = 1 / (a<sup>H</sup> R<sup>&minus;1</sup> a)
+MUSIC      P(&theta;) = 1 / &Vert;E<sub>n</sub><sup>H</sup> a&Vert;&sup2;      <span class="c">E<sub>n</sub> = noise part of R</span></div>
+  <div class="facts">
+    <div><b>Beamscan (Bartlett)</b><p>Steer the beam to every direction and measure the power. Assumes nothing and never breaks, but its peak is as wide as the beam.</p></div>
+    <div><b>MVDR (Capon)</b><p>Keep full gain toward &theta; and push everything else as low as possible. Sharper peaks, cancels interference on its own, needs a matrix inverse.</p></div>
+    <div><b>MUSIC</b><p>Split R into a signal part and a noise part. The true direction is the one whose fingerprint sits at right angles to the noise part. Needle sharp, but it must be told how many sources exist, and it assumes they are independent.</p></div>
+  </div>
+
+  <figure class="fig img-fig">
+    <div class="fig-h"><span class="fig-t">One transmitter, two methods, on our 2x2 grid</span><span class="fig-s">azimuth 30&deg;, elevation 20&deg;, SNR 20 dB</span></div>
+    <img src="images/ura2x2_spectra_az30_el20_snr20.png" alt="Two direction maps. Beamscan shows a wide bright blob around the source; MUSIC shows one sharp spike on it." width="1870" height="827" loading="lazy">
+    <p class="cap">Beamscan (left) lights up a wide region around the source. MUSIC (right) collapses to a single point. Both are centred on the right answer; MUSIC just commits harder. Plot from Dhruv's <code>ura_2x2_single_source.m</code>.</p>
+  </figure>
+
+  <details class="plain">
+    <summary>In plain words <span>no maths</span></summary>
+    <div class="body">
+      <p><b>Beamscan</b> is sweeping a flashlight around a dark room and noting where it looks brightest. <b>MVDR</b> is the same sweep, but it dims everything except exactly where it is pointing, so the bright spot is smaller. <b>MUSIC</b> works backwards: it learns what "just background noise" looks like, then finds the one direction that is definitely not noise.</p>
+      <p>MUSIC is the sharpest, but it can be fooled, as section 6 shows.</p>
+    </div>
+  </details>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <div class="sh"><span class="pad">6</span><h2>What the simulations showed</h2></div>
+  <div class="prose">
+    <p>Before trusting any of this we wrote the maths ourselves, then ran MathWorks' Phased Array Toolbox on the same data. The two agreed to three decimal places. After that we ran four tests, each hundreds of times with fresh random noise. The 2x2 numbers below come from Dhruv's rerun, which anyone can reproduce with <code>run_all_2x2</code>.</p>
+  </div>
+
+  <h3>Accuracy depends on where the source is</h3>
+  <figure class="fig">
+    <div class="fig-h"><span class="fig-t">Angle error as the source moves across the front</span><span class="fig-s">MUSIC &middot; SNR 20 dB &middot; 200 to 300 trials per point</span></div>
+    <div class="legend"><span><i class="sw s-grid"></i>2x2 grid, azimuth error</span><span><i class="sw s-line"></i>Line of 4 (old baseline)</span><span><i class="sw s-4x4"></i>4x4 grid (the scale-up)</span></div>
+    <div class="chart-box" id="c-angle"></div>
+    <details class="numbers"><summary>Show the numbers</summary><div class="scroll" id="t-angle"></div></details>
+  </figure>
+  <div class="prose">
+    <p>Error roughly doubles between straight ahead and 60&deg; off, on both arrays. Everything depends on sin&thinsp;&theta;, and sine flattens out toward the edges, so near 60&deg; a big change in angle barely changes the phase. Any accuracy figure we quote needs its angle attached.</p>
+    <p>Note the scale: a tenth of a degree, on a 60&deg; wide beam. Pinning down <em>one</em> source (accuracy) is a very different problem from separating <em>two</em> (resolution), which comes next.</p>
+  </div>
+
+  <h3>Accuracy depends on signal strength, until it collapses</h3>
+  <figure class="fig">
+    <div class="fig-h"><span class="fig-t">Angle error against signal to noise ratio</span><span class="fig-s">MUSIC &middot; source at 30&deg; &middot; 300 trials per point &middot; log scale</span></div>
+    <div class="legend"><span><i class="sw s-grid"></i>2x2 grid, azimuth error</span><span><i class="sw s-line"></i>Line of 4 (old baseline)</span><span><i class="sw s-4x4"></i>4x4 grid (the scale-up)</span></div>
+    <div class="chart-box" id="c-snr"></div>
+    <details class="numbers"><summary>Show the numbers</summary><div class="scroll" id="t-snr"></div></details>
+  </figure>
+  <div class="prose">
+    <p>With plenty of signal, error falls smoothly, almost halving for every 5 dB added. Then there is a cliff. Below a threshold, noise throws up a false peak taller than the real one and the estimate lands somewhere else entirely. The line of 4 holds out to about &minus;5 dB. The 2x2 already misses by more than 5&deg; in 12% of trials at &minus;5 dB, and 73% at &minus;10 dB. So the grid needs roughly 5 dB more signal to stay reliable, and that goes straight into the link budget for our test transmitter. The 4x4 pushes the cliff out to about &minus;15 dB, roughly 10 dB better than the 2x2.</p>
+  </div>
+
+  <h3>Two transmitters at once</h3>
+  <figure class="fig">
+    <div class="fig-h"><span class="fig-t">How often both sources are found, by separation</span><span class="fig-s">two independent sources &middot; SNR 20 dB &middot; 100 trials per point</span></div>
+    <div class="legend"><span><i class="sw s-bs"></i>Beamscan</span><span><i class="sw s-mvdr"></i>MVDR</span><span><i class="sw s-music"></i>MUSIC</span></div>
+    <div class="duo">
+      <div><span class="fig-s">Line of 4</span><div class="chart-box" id="c-two-line"></div></div>
+      <div><span class="fig-s">2x2 grid, sources on a diagonal</span><div class="chart-box" id="c-two-grid"></div></div>
+    </div>
+    <details class="numbers"><summary>Show the numbers</summary><div class="scroll" id="t-two"></div></details>
+  </figure>
+  <div class="prose">
+    <p>This is where the three methods finally differ. On the line, MUSIC separates two transmitters just 5&deg; apart, MVDR needs 12&deg;, and beamscan needs 40&deg; because its peak is as wide as its 26&deg; beam.</p>
+    <p>The 2x2 adds a hard rule. Two antennas along an axis can pin down one source on that axis, not two. So two sources can only be separated if they differ along <b>both</b> grid axes, meaning different sin(el) <em>and</em> different cos(el)&middot;sin(az). Put them at the same elevation and MUSIC sees a ridge instead of two peaks, at any separation (it never beat 2%). The subtle case, found in Dhruv's rerun: two sources can differ in both azimuth and elevation and still fail if they share cos(el)&middot;sin(az). When they do differ on both axes, MUSIC separates them from 14&deg; apart. The 4x4 removes the rule entirely: with four antennas per axis, MUSIC separates two sources about 4&deg; apart in every layout, same elevation included.</p>
+  </div>
+  <figure class="fig img-fig">
+    <div class="fig-h"><span class="fig-t">What the failure looks like</span><span class="fig-s">MUSIC maps, true sources circled</span></div>
+    <img src="images/ura2x2_two_source_music_maps.png" alt="Three MUSIC maps. Same elevation gives a flat horizontal ridge; diagonal gives two clean spots; same grid column gives a curved ridge through both sources." width="2336" height="786" loading="lazy">
+    <p class="cap">A: same elevation, a flat ridge. B: diagonal, two clean spots. C: different azimuth and elevation but the same grid column, a curved ridge. Anywhere on a ridge looks equally likely, so the two cannot be told apart. Plot from Dhruv's <code>ura_2x2_two_source.m</code>.</p>
+  </figure>
+
+  <h3>Reflections break the clever methods</h3>
+  <figure class="fig">
+    <div class="fig-h"><span class="fig-t">Both arrivals found, 2x2 grid</span><span class="fig-s">direct path at (30&deg;, 20&deg;) &middot; reflection at (&minus;20&deg;, &minus;10&deg;), 0.8 amplitude &middot; 200 trials</span></div>
+    <div class="legend"><span><i class="sw box s-bs"></i>Beamscan</span><span><i class="sw box s-mvdr"></i>MVDR</span><span><i class="sw box s-music"></i>MUSIC</span></div>
+    <div class="chart-box" id="c-mp"></div>
+    <details class="numbers"><summary>Show the numbers</summary><div class="scroll" id="t-mp"></div></details>
+  </figure>
+  <div class="prose">
+    <p>A reflection is not a second transmitter. It is a delayed copy of the same signal, perfectly in step with the original. That collapses the signal part of R from two dimensions to one, and both MUSIC and MVDR depend on counting those dimensions. One reflection drops MUSIC from 100% to 13.5%.</p>
+    <p>The fix is <b>forward backward averaging</b>. Our square is symmetric through its centre (antenna 1 mirrors antenna 4, antenna 2 mirrors 3), and averaging R with its mirror image breaks the lock between the two copies:</p>
+  </div>
+  <div class="eq">R<sub>fb</sub> = ( R + J R<sup>*</sup> J ) / 2       <span class="c">J = the exchange (flip) matrix</span></div>
+  <div class="prose">
+    <p>That brings MUSIC back to 98.5%. The other standard fix, spatial smoothing, needs overlapping sub-arrays, and a 2x2 has none to spare, so on this array we have exactly one repair. Beamscan is not a fallback here either. On the line of 4 it shrugged reflections off, but the 2x2's 60&deg; beam cannot separate these two arrivals, 57&deg; apart, even when they are independent (11.5%). On the 4x4 the same reflection barely matters: every method finds both arrivals, MUSIC 96% with no fix, and both fixes work, spatial smoothing included (100%).</p>
+  </div>
+
+  <details class="plain">
+    <summary>In plain words <span>no maths</span></summary>
+    <div class="body">
+      <p><b>Where the source is matters.</b> Straight ahead is the sweet spot. Off to the sides the timing differences change very little, so small measurement errors become bigger angle errors.</p>
+      <p><b>Loudness matters.</b> The quieter the signal, the shakier the answer, until at some point it is not just shaky but completely wrong. Our square hits that point sooner than the old row did, so the transmitter we test with needs to be louder or closer.</p>
+      <p><b>Two radios are harder than one.</b> On our square it only works if the two radios differ both left-right and up-down. Same height and the square sees one smear, no matter how far apart they are.</p>
+      <p><b>Echoes are the real enemy.</b> Radio bounces off walls and the ground, and the echo carries the exact same signal from a different direction. That tricks the clever methods into thinking there is only one thing out there. A maths trick that uses the square's symmetry undoes most of the confusion.</p>
+    </div>
+  </details>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <div class="sh"><span class="pad">7</span><h2>What Nayan wants from us</h2></div>
+  <div class="prose">
+    <p>The class is building one Sub-6 GHz beamforming system in pieces, one section per piece, all at 5.8 GHz. Ours is ECS 1192, <b>phase control and software</b>: the part that chooses the phase states that aim the beam.</p>
+  </div>
+  <figure class="fig">
+    <div class="fig-h"><span class="fig-t">The whole class system, and where we sit</span><span class="fig-s">from the course document</span></div>
+    <div class="flow">
+      <div class="blk"><b>Signal source</b><small>signal generator</small></div><span class="arr" aria-hidden="true"></span>
+      <div class="blk"><b>RF amplifier</b><small>about 15 dB gain</small></div><span class="arr" aria-hidden="true"></span>
+      <div class="blk"><b>Beamforming network</b><small>splitters + phase delay lines, ECS 2192</small></div><span class="arr" aria-hidden="true"></span>
+      <div class="blk"><b>Antennas</b><small>patch or Vivaldi, ECS 3192</small></div><span class="arr" aria-hidden="true"></span>
+      <div class="blk"><b>Measurement</b><small>VNA + anechoic chamber, everyone</small></div>
+    </div>
+    <div class="ctrl-blk"><b>Control software, ECS 1192 (us):</b> picks which phase state each path in the beamforming network uses, from a microcontroller such as an STM32. ECS 4192 models the whole chain in simulation.</div>
+  </figure>
+
+  <div class="prose"><p>The course document lists five objectives for our section. Where each one stands:</p></div>
+  <ul class="asks">
+    <li><b>Understand how phase shift steers a beam</b><span class="chip done">done in simulation</span><p>Sections 1 to 6. This is what the MATLAB work has been for.</p></li>
+    <li><b>Implement basic phase-state selection: 22.5&deg;, 45&deg;, 90&deg;, 180&deg;</b><span class="chip next">next</span><p>Simulate steering with only those states available, and measure how far off the beam lands. The toggle in section 3 is a first look.</p></li>
+    <li><b>Write software that controls RF hardware</b><span class="chip">later, hardware</span><p>Microcontroller switching phase lines or Butler matrix ports.</p></li>
+    <li><b>Check the phase states are repeatable</b><span class="chip">later, hardware</span><p>Switch to the same state many times and measure it on the VNA.</p></li>
+    <li><b>Demonstrate dynamic control of the signal path</b><span class="chip">later, hardware</span><p>Steer on command, ideally toward a moving beacon.</p></li>
+  </ul>
+  <div class="prose">
+    <p>He also told us hardware is secondary this semester: theory and simulation first. That is why everything so far lives in MATLAB. The document's one line on reports is worth keeping in mind: students should <em>explain differences between theoretical, simulated and experimental results rather than simply reporting numerical values</em>. Hence this page.</p>
+    <h3>Why those four phase states</h3>
+    <p>22.5&deg;, 45&deg;, 90&deg; and 180&deg; are the four bits of a <b>4-bit phase shifter</b>. Switch any combination in and you get 16 phases in 22.5&deg; steps. With half wavelength spacing, a step &Delta;&phi; between neighbours points the beam at &theta; = asin(&Delta;&phi; / 180&deg;), so the states we can build decide the directions we can point at exactly:</p>
+  </div>
+  <figure class="fig">
+    <div class="fig-h"><span class="fig-t">Directions reachable with 22.5&deg; phase steps</span><span class="fig-s">line of 4, &lambda;/2 spacing &middot; copper = the Butler matrix's four beams</span></div>
+    <div class="scroll"><svg id="fan" class="chart" viewBox="0 0 640 330" role="img" aria-label="Fan of exact steering angles from 22.5 degree phase steps"></svg></div>
+    <details class="numbers" open><summary>Show the numbers</summary><div class="scroll" id="t-fan"></div></details>
+  </figure>
+  <div class="prose">
+    <p>Anything in between means rounding each antenna's phase to the nearest 22.5&deg;, which nudges the beam off target and lifts the sidelobes a little. Measuring that error is the natural next simulation.</p>
+    <p>On a circuit board, each state is just extra trace length: phase = 360&deg; &times; L / &lambda;<sub>g</sub>. On 1.6 mm FR-4 at 5.8 GHz the wavelength along a 50 &Omega; trace is roughly 28 mm, so 22.5&deg; &asymp; 1.8 mm, 45&deg; &asymp; 3.5 mm, 90&deg; &asymp; 7.1 mm and 180&deg; &asymp; 14.2 mm of extra copper. These are closed-form estimates; the network group confirms them in AWR.</p>
+  </div>
+
+  <details class="plain">
+    <summary>In plain words <span>no maths</span></summary>
+    <div class="body">
+      <p>Nayan's class is building one radio system in pieces. Our piece is the steering wheel: the part that picks the timing settings that aim the beam.</p>
+      <p>The catch is that the hardware only offers a few fixed timing settings, like a gearbox rather than a dial. He wants us to understand why timing aims a beam, write software that switches between those fixed settings, and show it working, in simulation first. The fixed settings mean we can aim at some directions exactly and have to round for the rest.</p>
+    </div>
+  </details>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <div class="sh"><span class="pad">8</span><h2>Side project: the Butler matrix</h2></div>
+  <div class="prose">
+    <p>Everything so far assumes we can measure the phase at each antenna. In hardware that is hard. Four separate receivers each have their own oscillator with its own random phase at power-up, so the phase differences the whole method depends on are meaningless unless everything shares one clock and gets calibrated. That costs far more than our $100.</p>
+    <p>A <b>Butler matrix</b> sidesteps the problem. It is a passive copper network, four 90&deg; hybrid couplers, two crossovers and two fixed 45&deg; lines, that connects each of four ports to all four antennas with a different built-in phase step: &plusmn;45&deg; or &plusmn;135&deg;. So each port <em>is</em> a fixed beam.</p>
+  </div>
+
+  <figure class="fig">
+    <div class="fig-h"><span class="fig-t">Inside a 4x4 Butler matrix</span><span class="fig-s">all microstrip copper, no switches in the RF path</span></div>
+    <div class="scroll"><svg id="butler-sch" class="chart" viewBox="0 0 600 450" role="img" aria-label="Block diagram of a 4x4 Butler matrix: four ports, four hybrids, two crossovers, two 45 degree lines, four antennas"></svg></div>
+    <p class="cap">Received signals flow down. Each port collects all four antennas, each through a different path, and the paths are arranged so one direction adds up in phase at each port.</p>
+  </figure>
+
+  <figure class="fig">
+    <div class="fig-h"><span class="fig-t">The four fixed beams</span><span class="fig-s">line of 4, &lambda;/2 spacing, ideal antennas &middot; hover to compare beams</span></div>
+    <div class="chart-box" id="c-butler"></div>
+  </figure>
+
+  <div class="prose">
+    <p>With half wavelength spacing the beams point at &plusmn;14.5&deg; and &plusmn;48.6&deg; (the same angles the phase fan in section 7 marks in copper). Neighbouring beams cross 3.7 dB below their peaks, so together they cover the front half.</p>
+    <p><b>Finding direction needs no phase measurement at all.</b> An RF switch picks each port in turn, a power detector (AD8318) reads it, the two strongest neighbouring beams bracket the source, and the ratio of their powers maps to an angle. This is amplitude comparison, the idea behind radar monopulse. Hover the chart above to see the ratio change with angle. <b>Steering</b> is simply choosing a port.</p>
+    <p><b>How it fits the course:</b> power division (the hybrids), electrical length (the 45&deg; lines), phase states (the four port phases), S-parameters (a VNA on every path), and our software choosing the port. Estimated parts come to about $85. The open question for the TA is whether circuit board fabrication comes out of the $100.</p>
+    <p><b>One thing to settle.</b> A 4x4 Butler matrix feeds four antennas in a <em>line</em>, but our simulated design is a 2x2 <em>grid</em>. The grid version is a different, smaller network: one 90&deg; hybrid per pair along each axis, four hybrids in all, with no 45&deg; lines. It gives four diagonal beams at roughly azimuth &plusmn;35&deg;, elevation &plusmn;30&deg;. We either build the line for the Butler demo, or design the grid version. Worth deciding before any board layout.</p>
+  </div>
+
+  <details class="plain">
+    <summary>In plain words <span>no maths</span></summary>
+    <div class="body">
+      <p>Measuring timing across antennas needs expensive matched receivers. The Butler matrix avoids that: it is a clever fixed maze of copper traces that bakes four timing patterns in. Each of its four inputs is a beam already pointed a different way.</p>
+      <p>To find a signal, we check which input hears it loudest and compare it with its neighbour. To point, we pick an input. It is cheap, has no moving parts, and needs no receiver calibration. The trade is that it only points four ways.</p>
+    </div>
+  </details>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <div class="sh"><span class="pad">9</span><h2>Where this goes next</h2></div>
+  <div class="facts">
+    <div><b>Grating lobes on purpose: done</b><p>Dhruv, Sept 24. At a full wavelength one source shows up as four equally tall MUSIC peaks, and a beam steered to 30&deg; gets a full-height copy at &minus;30&deg;. That is the argument for 25.844 mm (section 3).</p></div>
+    <div><b>Real antennas</b><p>Swap the ideal elements for a 5.8 GHz patch in Antenna Toolbox and measure what coupling between neighbours does to the angles.</p></div>
+    <div><b>Phase-state steering</b><p>Steer using only 22.5&deg; states and measure the pointing error. This is Nayan's objective list, in simulation.</p></div>
+    <div><b>Tapering</b><p>From Dhruv's notes: feed the middle antennas harder to cut sidelobes, at the cost of a wider beam. Matters at 4x4, not 2x2.</p></div>
+    <div><b>Butler matrix in simulation</b><p>Reproduce MathWorks' switched-beam example at 5.8 GHz, and decide line or grid.</p></div>
+    <div><b>Scale to 4x4: simulated</b><p>Dhruv, Sept 24: 4.5 times better accuracy, breaks at about &minus;15 dB instead of &minus;5 dB, separates two sources 4&deg; apart in any layout, and handles the reflection with every method. In simulation it fixes every 2x2 limit. Next is whether we can afford to build it.</p></div>
+  </div>
+  <details class="plain">
+    <summary>In plain words <span>no maths</span></summary>
+    <div class="body">
+      <p>Next we test with more realistic antennas, try steering using only the fixed settings the hardware will have, and simulate the copper maze before anyone builds one. Once the small square works, we grow it to a 4 by 4 square for a sharper picture.</p>
+    </div>
+  </details>
+</section>
+
+<section id="words">
+  <div class="sh"><span class="pad">A</span><h2>Words we use</h2></div>
+  <dl class="gloss">
+    <dt>Broadside</dt><dd>Straight out from the face of the array. Angle 0&deg;.</dd>
+    <dt>Phase</dt><dd>Where a wave is in its cycle, in degrees. 360&deg; is one full wavelength.</dd>
+    <dt>Wavelength, &lambda;</dt><dd>Distance a wave travels in one cycle. 51.688 mm at 5.8 GHz.</dd>
+    <dt>Azimuth, elevation</dt><dd>Left-right angle and up-down angle, both 0&deg; at broadside.</dd>
+    <dt>Main lobe, sidelobe, null</dt><dd>The beam itself, the weaker leaks beside it, and the directions of complete cancellation.</dd>
+    <dt>Grating lobe</dt><dd>A second full-strength beam in the wrong direction, caused by spacing antennas too far apart.</dd>
+    <dt>dB</dt><dd>A ratio on a log scale. &minus;3 dB is half the power, &minus;10 dB a tenth.</dd>
+    <dt>SNR</dt><dd>Signal to noise ratio, how far the signal stands above background noise, in dB.</dd>
+    <dt>RMSE</dt><dd>Typical size of the angle error across many trials.</dd>
+    <dt>Covariance matrix, R</dt><dd>A 4&times;4 table of how strongly each pair of antennas moves together. Every method reads it.</dd>
+    <dt>Coherent</dt><dd>Two arrivals carrying the same signal, like a direct path and its reflection.</dd>
+    <dt>Hybrid coupler</dt><dd>A four-port copper circuit that splits a signal into two equal halves 90&deg; apart.</dd>
+  </dl>
+</section>
+
+<footer>
+  As of 24 Sep 2026. Measured numbers come from <code>experiments/</code> in the ride-beamforming repo, the 2x2 results rerun with <code>matlab/run_all_2x2.m</code>. Interactive plots are computed in the page from the same equations with ideal antennas. Images are listed with their source and settings in <code>images/catalog.md</code>.
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg", R2D=180/Math.PI, D2R=Math.PI/180;
+function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);if(attrs)for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function txt(parent,x,y,s,cls,anchor){var t=el("text",{x:x,y:y,class:cls||"tick","text-anchor":anchor||"start"},parent);t.textContent=s;return t;}
+function H(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function f(v,d){return (v<0?"−":"")+Math.abs(v).toFixed(d);}
+function dbOf(v){return 20*Math.log10(Math.max(v,1e-9));}
+
+/* ---------- tooltip helpers (DOM only) ---------- */
+function makeTip(host){var t=H("div","tip");t.hidden=true;host.appendChild(t);return t;}
+function tHead(s){return H("div","h",s);}
+function tNote(s){return H("div","x",s);}
+function row(cls,name,val){var d=H("div","r");d.appendChild(H("i","sw "+cls));d.appendChild(H("span",null,name));d.appendChild(H("b",null,val));return d;}
+function setTip(tip,nodes){while(tip.firstChild)tip.removeChild(tip.firstChild);nodes.forEach(function(n){tip.appendChild(n);});}
+function placeTip(tip,host,px,py){tip.hidden=false;var hw=host.clientWidth,tw=tip.offsetWidth,th=tip.offsetHeight;var left=px+16;if(left+tw>hw)left=px-tw-16;if(left<0)left=Math.max(0,hw-tw);var top=py-th/2;top=Math.max(-10,Math.min(top,host.clientHeight-th+10));tip.style.left=left+"px";tip.style.top=top+"px";}
+
+/* ---------- table helper ---------- */
+function table(host,head,rows){
+  var t=H("table","data"),th=H("thead"),tr=H("tr");
+  head.forEach(function(c){tr.appendChild(H("th",null,c));});th.appendChild(tr);t.appendChild(th);
+  var tb=H("tbody");rows.forEach(function(r){var x=H("tr");r.forEach(function(c){x.appendChild(H("td",null,c));});tb.appendChild(x);});t.appendChild(tb);
+  while(host.firstChild)host.removeChild(host.firstChild);host.appendChild(t);
+}
+
+/* ---------- line chart ---------- */
+function lineChart(host,cfg){
+  var W=cfg.w||720,Ht=cfg.h||330,m={t:30,r:cfg.r!=null?cfg.r:110,b:44,l:52};
+  var svg=el("svg",{viewBox:"0 0 "+W+" "+Ht,class:"chart",role:"img","aria-label":cfg.aria},host);
+  var lg=!!cfg.y.log;
+  function T(v){return lg?Math.log10(v):v;}
+  function X(v){return m.l+(v-cfg.x.min)/(cfg.x.max-cfg.x.min)*(W-m.l-m.r);}
+  function Y(v){var a=T(cfg.y.min),b=T(cfg.y.max);return Ht-m.b-(T(Math.max(v,cfg.y.min))-a)/(b-a)*(Ht-m.t-m.b);}
+  cfg.y.ticks.forEach(function(t){el("line",{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),class:"grid"},svg);txt(svg,m.l-8,Y(t)+4,cfg.y.fmt(t),"tick","end");});
+  el("line",{x1:m.l,x2:W-m.r,y1:Ht-m.b,y2:Ht-m.b,class:"axis"},svg);
+  cfg.x.ticks.forEach(function(t){txt(svg,X(t),Ht-m.b+18,cfg.x.fmt(t),"tick","middle");});
+  txt(svg,m.l+(W-m.l-m.r)/2,Ht-6,cfg.x.label,"axlabel","middle");
+  txt(svg,m.l-8,m.t-14,cfg.y.label,"axlabel","start");
+  var g=el("g",{},svg);
+  cfg.series.forEach(function(s){
+    var d=s.pts.map(function(p,i){return (i?"L":"M")+X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1);}).join("");
+    el("path",{d:d,class:"line "+s.cls},g);
+    s.dots=s.pts.map(function(p){return el("circle",{cx:X(p[0]),cy:Y(p[1]),r:4,class:"dot "+s.cls},g);});
+    if(cfg.endLabels){var p=s.pts[s.pts.length-1];txt(svg,X(p[0])+10,Y(p[1])+4+(s.ldy||0),s.short||s.name,"dlabel","start");}
+  });
+  (cfg.notes||[]).forEach(function(n){txt(svg,X(n.x)+(n.dx||0),Y(n.y)+(n.dy||0),n.t,"note",n.a||"start");});
+  var xs=[];cfg.series.forEach(function(s){s.pts.forEach(function(p){if(xs.indexOf(p[0])<0)xs.push(p[0]);});});xs.sort(function(a,b){return a-b;});
+  var cross=el("line",{y1:m.t,y2:Ht-m.b,class:"cross",visibility:"hidden"},svg);
+  var hit=el("rect",{x:m.l-10,y:m.t,width:W-m.l-m.r+20,height:Ht-m.t-m.b,fill:"transparent"},svg);
+  var tip=makeTip(host);
+  function move(e){
+    var r=svg.getBoundingClientRect(),sc=r.width/W,sx=(e.clientX-r.left)/sc,best=xs[0];
+    xs.forEach(function(v){if(Math.abs(X(v)-sx)<Math.abs(X(best)-sx))best=v;});
+    cross.setAttribute("x1",X(best));cross.setAttribute("x2",X(best));cross.setAttribute("visibility","visible");
+    cfg.series.forEach(function(s){s.dots.forEach(function(c,i){c.classList.toggle("on",s.pts[i][0]===best);});});
+    var rows=cfg.series.map(function(s){var p=null;s.pts.forEach(function(q){if(q[0]===best)p=q;});return {s:s,p:p};});
+    setTip(tip,cfg.tip(best,rows));
+    var hr=host.getBoundingClientRect();placeTip(tip,host,r.left-hr.left+X(best)*sc,e.clientY-hr.top);
+  }
+  function leave(){cross.setAttribute("visibility","hidden");tip.hidden=true;cfg.series.forEach(function(s){s.dots.forEach(function(c){c.classList.remove("on");});});}
+  hit.addEventListener("pointermove",move);hit.addEventListener("pointerdown",move);hit.addEventListener("pointerleave",leave);
+}
+
+/* ---------- data (experiments/*.csv) ---------- */
+var ANG=[-60,-45,-30,-15,0,15,30,45,60];
+var ANG_LINE=[0.086,0.062,0.050,0.044,0.040,0.044,0.049,0.058,0.086];
+var ANG_GRID=[0.198,0.148,0.112,0.107,0.0995,0.0999,0.119,0.141,0.207];
+var ANG_GRID_EL=[0.096,0.095,0.104,0.102,0.101,0.092,0.097,0.093,0.088];
+var SNR=[-10,-5,0,5,10,15,20,25,30];
+var SNR_LINE=[4.450,1.106,0.525,0.272,0.147,0.089,0.051,0.029,0.015];
+var SNR_LINE_F=[10.3,0,0,0,0,0,0,0,0];
+var SNR_GRID=[9.586,2.877,1.267,0.650,0.356,0.198,0.123,0.063,0.034];
+var SNR_GRID_F=[73.3,11.7,0,0,0,0,0,0,0];
+var ANG_44=[0.0465,0.0325,0.0262,0.0212,0.0223,0.0208,0.0240,0.0319,0.0439];
+var SNR44=[-25,-20,-15,-10,-5,0,5,10,15,20,25,30];
+var SNR44_V=[55.97,47.14,4.526,1.053,0.510,0.239,0.152,0.0847,0.0446,0.0243,0.0133,0.00855];
+var SNR44_F=[98.7,87.3,22,0,0,0,0,0,0,0,0,0];
+var TWO_LINE={x:[5,8,10,12,15,20,25,30,40],bs:[0,0,0,0,0,0,0,42,100],mvdr:[0,0,78,100,100,100,100,100,100],music:[98,100,100,100,100,100,100,100,100]};
+var TWO_GRID={x:[14.1,28.2,42.2,56.0,69.6,82.8,108.1,131.2],bs:[0,0,0,6,100,100,100,82],mvdr:[0,100,100,100,100,100,100,97],music:[100,100,100,100,100,100,100,99]};
+var MP={groups:["Two independent|sources","Source plus|its reflection","Reflection, with|FB averaging"],bs:[11.5,0,0],mvdr:[100,0,89],music:[100,13.5,98.5]};
+function zipPts(xs,ys){return xs.map(function(x,i){return [x,ys[i]];});}
+
+/* accuracy vs angle */
+lineChart(document.getElementById("c-angle"),{
+  aria:"Angle error against source angle for the 2x2 grid and the line of 4",
+  x:{min:-60,max:60,ticks:[-60,-30,0,30,60],fmt:function(v){return f(v,0)+"°";},label:"source azimuth (degrees from broadside)"},
+  y:{min:0,max:0.25,ticks:[0,0.05,0.1,0.15,0.2,0.25],fmt:function(v){return v.toFixed(2)+"°";},label:"angle error, RMSE"},
+  endLabels:true,
+  series:[{name:"2x2 grid, azimuth",short:"2x2 grid",cls:"s-grid",pts:zipPts(ANG,ANG_GRID)},{name:"Line of 4",short:"line of 4",cls:"s-line",pts:zipPts(ANG,ANG_LINE)},{name:"4x4 grid, azimuth",short:"4x4 grid",cls:"s-4x4",pts:zipPts(ANG,ANG_44)}],
+  tip:function(x,rows){return [tHead("source at "+f(x,0)+"°")].concat(rows.map(function(r){return row(r.s.cls,r.s.name,r.p[1].toFixed(3)+"°");})).concat([tNote("2x2 elevation error "+ANG_GRID_EL[ANG.indexOf(x)].toFixed(3)+"°")]);}
+});
+table(document.getElementById("t-angle"),["azimuth","2x2 az RMSE","2x2 el RMSE","line of 4 RMSE","4x4 az RMSE"],ANG.map(function(a,i){return [f(a,0)+"°",ANG_GRID[i].toFixed(3),ANG_GRID_EL[i].toFixed(3),ANG_LINE[i].toFixed(3),ANG_44[i].toFixed(3)];}));
+
+/* accuracy vs SNR */
+lineChart(document.getElementById("c-snr"),{
+  aria:"Angle error against signal to noise ratio, log scale",
+  x:{min:-15,max:30,ticks:[-15,-10,-5,0,5,10,15,20,25,30],fmt:function(v){return f(v,0);},label:"signal to noise ratio (dB)"},
+  y:{min:0.005,max:20,log:true,ticks:[0.01,0.03,0.1,0.3,1,3,10],fmt:function(v){return v<0.1?v.toFixed(2)+"°":v<1?v.toFixed(1)+"°":v.toFixed(0)+"°";},label:"angle error, RMSE (log scale)"},
+  endLabels:true,
+  series:[{name:"2x2 grid, azimuth",short:"2x2 grid",cls:"s-grid",pts:zipPts(SNR,SNR_GRID)},{name:"Line of 4",short:"line of 4",cls:"s-line",pts:zipPts(SNR,SNR_LINE)},{name:"4x4 grid, azimuth",short:"4x4 grid",cls:"s-4x4",pts:zipPts(SNR44.slice(2),SNR44_V.slice(2))}],
+  notes:[{x:-10,y:SNR_GRID[0],t:"73% miss by >5°",dx:10,dy:-8},{x:-5,y:SNR_GRID[1],t:"12% miss",dx:10,dy:-8},{x:-15,y:SNR44_V[2],t:"22% miss",dx:8,dy:18}],
+  tip:function(x,rows){
+    var fails=[],i=SNR.indexOf(x),j=SNR44.indexOf(x);
+    if(i>=0)fails.push("2x2 "+SNR_GRID_F[i]+"%","line "+SNR_LINE_F[i]+"%");
+    if(j>=0)fails.push("4x4 "+SNR44_F[j]+"%");
+    return [tHead("SNR "+f(x,0)+" dB")].concat(rows.filter(function(r){return r.p;}).map(function(r){return row(r.s.cls,r.s.short,r.p[1].toFixed(3)+"°");})).concat([tNote("missed by >5°: "+fails.join(", "))]);
+  }
+});
+table(document.getElementById("t-snr"),["SNR (dB)","2x2 az RMSE","2x2 misses","line of 4 RMSE","line misses","4x4 az RMSE","4x4 misses"],SNR44.map(function(s,j){var i=SNR.indexOf(s);return [f(s,0),i>=0?SNR_GRID[i].toFixed(3):"",i>=0?SNR_GRID_F[i]+"%":"",i>=0?SNR_LINE[i].toFixed(3):"",i>=0?SNR_LINE_F[i]+"%":"",SNR44_V[j]<1?SNR44_V[j].toFixed(3):SNR44_V[j].toFixed(2),SNR44_F[j]+"%"];}));
+
+/* two sources */
+function twoTip(x,rows){return [tHead(x+"° apart")].concat(rows.map(function(r){return row(r.s.cls,r.s.name,r.p[1]+"%");}));}
+function twoSeries(d){return [{name:"Beamscan",cls:"s-bs",pts:zipPts(d.x,d.bs)},{name:"MVDR",cls:"s-mvdr",pts:zipPts(d.x,d.mvdr)},{name:"MUSIC",cls:"s-music",pts:zipPts(d.x,d.music)}];}
+var pct={min:0,max:100,ticks:[0,25,50,75,100],fmt:function(v){return v+"%";},label:"trials with both found"};
+lineChart(document.getElementById("c-two-line"),{w:420,h:300,r:18,aria:"Two source resolution on the line of 4",x:{min:0,max:40,ticks:[0,10,20,30,40],fmt:function(v){return v+"°";},label:"separation"},y:pct,series:twoSeries(TWO_LINE),tip:twoTip});
+lineChart(document.getElementById("c-two-grid"),{w:420,h:300,r:18,aria:"Two source resolution on the 2x2 grid, diagonal layout",x:{min:0,max:140,ticks:[0,35,70,105,140],fmt:function(v){return v+"°";},label:"true separation"},y:pct,series:twoSeries(TWO_GRID),tip:twoTip});
+(function(){var rows=[];TWO_LINE.x.forEach(function(x,i){rows.push(["line of 4",x+"°",TWO_LINE.bs[i]+"%",TWO_LINE.mvdr[i]+"%",TWO_LINE.music[i]+"%"]);});TWO_GRID.x.forEach(function(x,i){rows.push(["2x2 diagonal",x+"°",TWO_GRID.bs[i]+"%",TWO_GRID.mvdr[i]+"%",TWO_GRID.music[i]+"%"]);});rows.push(["2x2 same elevation","10° to 100°","0%","0%","0 to 2%"]);table(document.getElementById("t-two"),["array","separation","beamscan","MVDR","MUSIC"],rows);})();
+
+/* multipath bars */
+(function(){
+  var host=document.getElementById("c-mp"),W=720,Ht=320,m={t:30,r:12,b:62,l:52};
+  var svg=el("svg",{viewBox:"0 0 "+W+" "+Ht,class:"chart bars",role:"img","aria-label":"Share of trials finding both arrivals, by method and condition"},host);
+  function Y(v){return Ht-m.b-v/100*(Ht-m.t-m.b);}
+  [0,25,50,75,100].forEach(function(t){el("line",{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),class:"grid"},svg);txt(svg,m.l-8,Y(t)+4,t+"%","tick","end");});
+  el("line",{x1:m.l,x2:W-m.r,y1:Y(0),y2:Y(0),class:"axis"},svg);
+  txt(svg,m.l-8,m.t-14,"trials with both arrivals found","axlabel","start");
+  var ser=[{k:"bs",name:"Beamscan",cls:"s-bs"},{k:"mvdr",name:"MVDR",cls:"s-mvdr"},{k:"music",name:"MUSIC",cls:"s-music"}];
+  var gw=(W-m.l-m.r)/MP.groups.length,bw=46,gap=2,tip=makeTip(host);
+  MP.groups.forEach(function(gname,gi){
+    var gx=m.l+gi*gw+(gw-(ser.length*bw+(ser.length-1)*gap))/2;
+    gname.split("|").forEach(function(line,li){txt(svg,m.l+gi*gw+gw/2,Ht-m.b+20+li*15,line,"axlabel","middle");});
+    ser.forEach(function(s,si){
+      var v=MP[s.k][gi],x=gx+si*(bw+gap),y=Y(v),base=Y(0),h=base-y,bar,label=(v%1?v.toFixed(1):v)+"%";
+      if(h<1){bar=el("rect",{x:x,y:base-2,width:bw,height:2,class:"bar zero"},svg);}
+      else{var rr=Math.min(4,h);bar=el("path",{d:"M"+x+","+base+"V"+(y+rr)+"Q"+x+","+y+" "+(x+rr)+","+y+"H"+(x+bw-rr)+"Q"+(x+bw)+","+y+" "+(x+bw)+","+(y+rr)+"V"+base+"Z",class:"bar "+s.cls},svg);}
+      txt(svg,x+bw/2,(h<1?base-2:y)-6,label,"note","middle");
+      var hit=el("rect",{x:x-1,y:m.t,width:bw+2,height:Ht-m.t-m.b,fill:"transparent"},svg);
+      function show(e){svg.classList.add("hovering");bar.classList.add("on");setTip(tip,[tHead(gname.replace("|"," ")),row("box "+s.cls,s.name,label)]);var r=svg.getBoundingClientRect(),hr=host.getBoundingClientRect(),sc=r.width/W;placeTip(tip,host,r.left-hr.left+(x+bw/2)*sc,e.clientY-hr.top);}
+      function hide(){svg.classList.remove("hovering");bar.classList.remove("on");tip.hidden=true;}
+      hit.addEventListener("pointermove",show);hit.addEventListener("pointerdown",show);hit.addEventListener("pointerleave",hide);
+    });
+  });
+  table(document.getElementById("t-mp"),["condition","beamscan","MVDR","MUSIC"],MP.groups.map(function(g,i){return [g.replace("|"," "),MP.bs[i]+"%",MP.mvdr[i]+"%",MP.music[i]+"%"];}));
+})();
+
+/* ---------- 1: wavefront ---------- */
+(function(){
+  var svg=document.getElementById("wf"),inp=document.getElementById("wf-angle");
+  var cx=320,y0=236,dpx=110,lam=220,N=4;
+  function draw(){
+    var th=+inp.value,s=Math.sin(th*D2R),c=Math.cos(th*D2R);
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    var xs=[];for(var n=0;n<N;n++)xs.push((n-(N-1)/2)*dpx);
+    var c0=Math.max.apply(null,xs.map(function(x){return x*s;}));
+    function P(x,y){return [cx+x,y0-y];}
+    var b0=P(0,0),b1=P(0,215);el("line",{x1:b0[0],y1:b0[1],x2:b1[0],y2:b1[1],class:"cross"},svg);
+    txt(svg,b1[0]+6,b1[1]+10,"broadside, 0°","tick","start");
+    for(var k=0;k<5;k++){
+      var cc=c0+k*lam/2,px=cc*s,py=cc*c,a=P(px-600*c,py+600*s),b=P(px+600*c,py-600*s);
+      el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"var(--accent)","stroke-width":k===0?2:1.2,"stroke-opacity":k===0?0.95:(k%2?0.25:0.5),"stroke-dasharray":k%2?"4 5":"none"},svg);
+    }
+    var a1=P(150*s,150*c),a0=P(262*s,262*c),ang=Math.atan2(a1[1]-a0[1],a1[0]-a0[0]);
+    el("line",{x1:a0[0],y1:a0[1],x2:a1[0],y2:a1[1],stroke:"var(--copper)","stroke-width":2.5},svg);
+    el("path",{d:"M"+a1[0]+","+a1[1]+"L"+(a1[0]-11*Math.cos(ang-0.45))+","+(a1[1]-11*Math.sin(ang-0.45))+"L"+(a1[0]-11*Math.cos(ang+0.45))+","+(a1[1]-11*Math.sin(ang+0.45))+"Z",fill:"var(--copper)"},svg);
+    var lp=P(276*s,276*c);txt(svg,lp[0],Math.max(14,lp[1]),"signal from "+f(th,0)+"°","dlabel",s>0.15?"end":(s<-0.15?"start":"middle"));
+    var l0=P(xs[0]-40,0),l1=P(xs[N-1]+40,0);el("line",{x1:l0[0],y1:l0[1],x2:l1[0],y2:l1[1],class:"axis"},svg);
+    xs.forEach(function(x,n){
+      var dl=c0-x*s,p=P(x,0),q=P(x+dl*s,dl*c);
+      if(dl>0.5)el("line",{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:"var(--copper)","stroke-width":3.5,"stroke-linecap":"round"},svg);
+      el("rect",{x:p[0]-8,y:p[1]-8,width:16,height:16,rx:2,fill:"var(--ink)"},svg);
+      txt(svg,p[0],p[1]+30,f(dl/lam*360,0)+"°","dlabel","middle");
+      txt(svg,p[0],p[1]+46,"antenna "+(n+1),"tick","middle");
+    });
+    document.getElementById("wf-angle-out").textContent=f(th,0)+"°";
+    document.getElementById("wf-dphi").textContent=f(180*s,1)+"°";
+    document.getElementById("wf-dl").textContent=f(25.844*s,2)+" mm";
+    document.getElementById("wf-dt").textContent=f(25.844e-3*s/299792458*1e12,1)+" ps";
+  }
+  inp.addEventListener("input",draw);draw();
+})();
+
+/* ---------- 3: beam pattern ---------- */
+function afMag(N,dl,steer,quant,th){
+  var k=2*Math.PI*dl,psi0=k*Math.sin(steer*D2R),st=22.5*D2R,re=0,im=0;
+  for(var n=0;n<N;n++){var w=-n*psi0;if(quant)w=Math.round(w/st)*st;var ph=n*k*Math.sin(th*D2R)+w;re+=Math.cos(ph);im+=Math.sin(ph);}
+  return Math.sqrt(re*re+im*im)/N;
+}
+(function(){
+  var svg=document.getElementById("bp"),cx=320,cy=320,R=268,FL=-40;
+  var steer=document.getElementById("bp-steer");
+  function val(name){return +document.querySelector('input[name="'+name+'"]:checked').value;}
+  function P(th,r){return [cx+r*Math.sin(th*D2R),cy-r*Math.cos(th*D2R)];}
+  function rOf(db){return R*Math.max(0,(db-FL)/(-FL));}
+  function draw(){
+    var N=val("bp-n"),dl=val("bp-d"),q=val("bp-q")===1,s0=+steer.value,i;
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    [0,-10,-20,-30].forEach(function(db){var r=rOf(db),a=P(-90,r),b=P(90,r);el("path",{d:"M"+a[0]+","+a[1]+"A"+r+","+r+" 0 0 1 "+b[0]+","+b[1],fill:"none",class:"grid"},svg);var t=P(0,r);txt(svg,t[0]+5,t[1]+12,db===0?"0 dB":f(db,0),"tick","start");});
+    [-90,-60,-30,0,30,60,90].forEach(function(a){var p=P(a,R),l=P(a,R+16);el("line",{x1:cx,y1:cy,x2:p[0],y2:p[1],class:"grid"},svg);txt(svg,l[0],l[1]+4,f(a,0)+"°","tick",a<0?"end":(a>0?"start":"middle"));});
+    var sp=P(s0,R);el("line",{x1:cx,y1:cy,x2:sp[0],y2:sp[1],class:"cross"},svg);
+    var ths=[],dbs=[];for(i=0;i<=1800;i++){var th=-90+i*0.1;ths.push(th);dbs.push(dbOf(afMag(N,dl,s0,q,th)));}
+    var d="M"+cx+","+cy;ths.forEach(function(th,j){var p=P(th,rOf(dbs[j]));d+="L"+p[0].toFixed(1)+","+p[1].toFixed(1);});d+="Z";
+    el("path",{d:d,fill:"var(--copper-fill)",stroke:"var(--copper)","stroke-width":2,"stroke-linejoin":"round"},svg);
+    for(var n=0;n<N;n++){var ex=cx+(n-(N-1)/2)*14;el("rect",{x:ex-4,y:cy+8,width:8,height:8,rx:1.5,fill:"var(--ink)"},svg);}
+    txt(svg,cx,cy+32,N+" antennas, "+(dl===0.5?"λ/2":"λ")+" apart","tick","middle");
+    var pk=0;dbs.forEach(function(v,j){if(v>dbs[pk])pk=j;});
+    var lo=pk,hi=pk;while(lo>0&&dbs[lo]>=-3)lo--;while(hi<dbs.length-1&&dbs[hi]>=-3)hi++;
+    var bwEdge=(lo===0&&dbs[0]>=-3)||(hi===dbs.length-1&&dbs[hi]>=-3),bw=ths[hi]-ths[lo];
+    var mins=[];for(i=1;i<dbs.length-1;i++){if(dbs[i]<dbs[i-1]&&dbs[i]<=dbs[i+1])mins.push(i);}
+    var ml=0,mr=dbs.length-1;mins.forEach(function(j){if(j<pk)ml=j;});for(i=mins.length-1;i>=0;i--){if(mins[i]>pk)mr=mins[i];}
+    var maxs=[];for(i=0;i<dbs.length;i++){var l=i>0?dbs[i-1]:-999,r2=i<dbs.length-1?dbs[i+1]:-999;if(dbs[i]>l&&dbs[i]>=r2&&(i<ml||i>mr))maxs.push(i);}
+    var gl=maxs.filter(function(j){return dbs[j]>-1;}),sl=maxs.filter(function(j){return dbs[j]<=-1;});
+    var slv=sl.length?Math.max.apply(null,sl.map(function(j){return dbs[j];})):null;
+    document.getElementById("bp-steer-out").textContent=f(s0,0)+"°";
+    document.getElementById("bp-peak").textContent=f(ths[pk],1)+"°";
+    document.getElementById("bp-bw").textContent=(bwEdge?"> ":"")+Math.round(bw)+"°";
+    document.getElementById("bp-sl").textContent=slv===null?"none":f(slv,1)+" dB";
+    var glEl=document.getElementById("bp-gl");glEl.textContent=gl.length?gl.map(function(j){return f(ths[j],0)+"°";}).join(", "):"none";glEl.classList.toggle("warn",gl.length>0);
+    gl.forEach(function(j){var p=P(ths[j],Math.min(R,rOf(dbs[j]))+12);txt(svg,p[0],p[1],"grating lobe","note",ths[j]<0?"end":"start");});
+  }
+  steer.addEventListener("input",draw);
+  Array.prototype.forEach.call(document.querySelectorAll('#bp-fig input[type=radio]'),function(r){r.addEventListener("change",draw);});
+  draw();
+})();
+
+/* ---------- 4: geometry ---------- */
+(function(){
+  var svg=document.getElementById("geo");
+  function ant(x,y){el("rect",{x:x-9,y:y-9,width:18,height:18,rx:2,fill:"var(--ink)"},svg);}
+  function arrow(x1,y1,x2,y2){el("line",{x1:x1,y1:y1,x2:x2,y2:y2,stroke:"var(--copper)","stroke-width":2},svg);[[x1,y1,x2,y2],[x2,y2,x1,y1]].forEach(function(a){var an=Math.atan2(a[3]-a[1],a[2]-a[0]);el("path",{d:"M"+a[2]+","+a[3]+"L"+(a[2]-9*Math.cos(an-0.5))+","+(a[3]-9*Math.sin(an-0.5))+"L"+(a[2]-9*Math.cos(an+0.5))+","+(a[3]-9*Math.sin(an+0.5))+"Z",fill:"var(--copper)"},svg);});}
+  txt(svg,40,26,"Line of 4","dlabel","start");
+  [70,130,190,250].forEach(function(x){ant(x,92);});
+  arrow(62,132,258,132);txt(svg,160,154,"measures left-right (azimuth)","note","middle");
+  txt(svg,160,176,"cannot tell up from down","tick","middle");
+  el("line",{x1:320,y1:20,x2:320,y2:190,class:"grid"},svg);
+  txt(svg,380,26,"2x2 grid","dlabel","start");
+  [[440,70],[500,70],[440,130],[500,130]].forEach(function(p){ant(p[0],p[1]);});
+  arrow(432,162,508,162);txt(svg,470,184,"left-right (azimuth)","note","middle");
+  arrow(540,62,540,138);txt(svg,554,96,"up-down","note","start");txt(svg,554,110,"(elevation)","note","start");
+  txt(svg,470,52,"25.8 mm","tick","middle");
+})();
+
+/* ---------- 7: phase fan ---------- */
+(function(){
+  var svg=document.getElementById("fan"),cx=320,cy=300,R=240;
+  function P(th,r){return [cx+r*Math.sin(th*D2R),cy-r*Math.cos(th*D2R)];}
+  var a=P(-90,R),b=P(90,R);el("path",{d:"M"+a[0]+","+a[1]+"A"+R+","+R+" 0 0 1 "+b[0]+","+b[1],fill:"none",class:"grid"},svg);
+  el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:"axis"},svg);
+  var rows=[];
+  for(var k=-7;k<=7;k++){
+    var th=Math.asin(k/8)*R2D,butler=Math.abs(k)===2||Math.abs(k)===6,p=P(th,R),l=P(th,R+18);
+    el("line",{x1:cx,y1:cy,x2:p[0],y2:p[1],stroke:butler?"var(--copper)":"var(--ink-2)","stroke-width":butler?3:1.3,"stroke-opacity":butler?1:0.7},svg);
+    el("circle",{cx:p[0],cy:p[1],r:butler?5:3,fill:butler?"var(--copper)":"var(--ink-2)"},svg);
+    txt(svg,l[0],l[1]+4,f(th,1)+"°",butler?"dlabel":"tick",th<-1?"end":(th>1?"start":"middle"));
+    if(k>=0)rows.push([(k*22.5).toFixed(1)+"°",th.toFixed(1)+"°",butler?"yes":""]);
+  }
+  el("rect",{x:cx-22,y:cy+6,width:44,height:8,rx:2,fill:"var(--ink)"},svg);
+  txt(svg,cx,cy+28,"array","tick","middle");
+  table(document.getElementById("t-fan"),["phase step Δφ","beam angle (and its mirror)","Butler beam"],rows);
+})();
+
+/* ---------- 8: Butler schematic ---------- */
+(function(){
+  var svg=document.getElementById("butler-sch"),L=[105,235,365,495];
+  function ln(x1,y1,x2,y2){el("line",{x1:x1,y1:y1,x2:x2,y2:y2,stroke:"var(--ink-2)","stroke-width":2},svg);}
+  function box(x,y,w,h,label,cls){el("rect",{x:x,y:y,width:w,height:h,rx:6,fill:cls==="phase"?"var(--copper-fill)":"var(--surface-2)",stroke:cls==="phase"?"var(--copper)":"var(--ink-2)","stroke-width":1.5},svg);txt(svg,x+w/2,y+h/2+4,label,"dlabel","middle");}
+  function xover(y1,y2){ln(L[1],y1,L[2],y2);ln(L[2],y1,L[1],y2);var my=(y1+y2)/2;el("circle",{cx:300,cy:my,r:10,fill:"var(--surface)",stroke:"var(--ink-2)","stroke-width":1.5},svg);txt(svg,300,my+4,"X","tick","middle");}
+  L.forEach(function(x,i){el("rect",{x:x-15,y:22,width:30,height:24,rx:3,fill:"var(--ink)"},svg);txt(svg,x,16,"antenna "+(i+1),"tick","middle");});
+  ln(L[0],46,L[0],140);ln(L[3],46,L[3],140);
+  ln(L[1],46,L[1],70);ln(L[2],46,L[2],70);xover(70,120);ln(L[1],120,L[1],140);ln(L[2],120,L[2],140);
+  box(70,140,200,40,"90° hybrid");box(330,140,200,40,"90° hybrid");
+  ln(L[0],180,L[0],212);ln(L[3],180,L[3],212);box(L[0]-32,212,64,32,"45°","phase");box(L[3]-32,212,64,32,"45°","phase");ln(L[0],244,L[0],290);ln(L[3],244,L[3],290);
+  ln(L[1],180,L[1],200);ln(L[2],180,L[2],200);xover(200,270);ln(L[1],270,L[1],290);ln(L[2],270,L[2],290);
+  box(70,290,200,40,"90° hybrid");box(330,290,200,40,"90° hybrid");
+  L.forEach(function(x,i){ln(x,330,x,378);el("circle",{cx:x,cy:390,r:12,fill:"var(--surface)",stroke:"var(--accent)","stroke-width":2.5},svg);txt(svg,x,418,"port "+(i+1),"dlabel","middle");});
+  txt(svg,300,442,"X = crossover  ·  each port gives one of ±45° or ±135° between neighbouring antennas","tick","middle");
+})();
+
+/* ---------- 8: Butler beams ---------- */
+(function(){
+  var host=document.getElementById("c-butler"),W=720,Ht=320,m={t:30,r:16,b:44,l:52};
+  var svg=el("svg",{viewBox:"0 0 "+W+" "+Ht,class:"chart",role:"img","aria-label":"Four fixed Butler matrix beams across the front of the array"},host);
+  var betas=[-135,-45,45,135],FL=-30;
+  function X(v){return m.l+(v+90)/180*(W-m.l-m.r);}
+  function Y(v){return m.t+(0-Math.max(v,FL))/(-FL)*(Ht-m.t-m.b);}
+  function beam(b,th){var psi=Math.PI*Math.sin(th*D2R)-b*D2R,re=0,im=0;for(var n=0;n<4;n++){re+=Math.cos(n*psi);im+=Math.sin(n*psi);}return dbOf(Math.sqrt(re*re+im*im)/4);}
+  [0,-10,-20,-30].forEach(function(t){el("line",{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),class:"grid"},svg);txt(svg,m.l-8,Y(t)+4,t===0?"0 dB":f(t,0),"tick","end");});
+  el("line",{x1:m.l,x2:W-m.r,y1:Y(-3.7),y2:Y(-3.7),class:"cross"},svg);txt(svg,W-m.r,Y(-3.7)+14,"beams cross at −3.7 dB","note","end");
+  el("line",{x1:m.l,x2:W-m.r,y1:Ht-m.b,y2:Ht-m.b,class:"axis"},svg);
+  [-90,-60,-30,0,30,60,90].forEach(function(t){txt(svg,X(t),Ht-m.b+18,f(t,0)+"°","tick","middle");});
+  txt(svg,m.l+(W-m.l-m.r)/2,Ht-6,"direction (degrees from broadside)","axlabel","middle");
+  txt(svg,m.l-8,m.t-14,"received level per port","axlabel","start");
+  var peaks=betas.map(function(b){return Math.asin(b/180)*R2D;});
+  var paths=betas.map(function(b,bi){var d="";for(var th=-90;th<=90.001;th+=0.5){d+=(d?"L":"M")+X(th).toFixed(1)+","+Y(beam(b,th)).toFixed(1);}var p=el("path",{d:d,class:"line s-beam"},svg);txt(svg,X(peaks[bi]),Y(0)-8,f(peaks[bi],1)+"°","dlabel","middle");return p;});
+  var cross=el("line",{y1:m.t,y2:Ht-m.b,class:"cross",visibility:"hidden"},svg);
+  var hit=el("rect",{x:m.l,y:m.t,width:W-m.l-m.r,height:Ht-m.t-m.b,fill:"transparent"},svg),tip=makeTip(host);
+  function move(e){
+    var r=svg.getBoundingClientRect(),sc=r.width/W,sx=(e.clientX-r.left)/sc,th=Math.round(((sx-m.l)/(W-m.l-m.r)*180-90)*2)/2;th=Math.max(-90,Math.min(90,th));
+    cross.setAttribute("x1",X(th));cross.setAttribute("x2",X(th));cross.setAttribute("visibility","visible");
+    var lv=betas.map(function(b,i){return {i:i,a:peaks[i],v:beam(b,th)};}),srt=lv.slice().sort(function(a,b){return b.v-a.v;});
+    paths.forEach(function(p,i){var top=(i===srt[0].i||i===srt[1].i);p.style.strokeWidth=top?"3":"1.5";p.style.opacity=top?"1":"0.45";});
+    setTip(tip,[tHead("signal at "+f(th,1)+"°")].concat(lv.map(function(o){return row("s-beam","beam "+f(o.a,1)+"°",f(o.v,1)+" dB");})).concat([tNote("loudest two: "+f(srt[0].a,1)+"° and "+f(srt[1].a,1)+"°, "+(srt[0].v-srt[1].v).toFixed(1)+" dB apart")]));
+    var hr=host.getBoundingClientRect();placeTip(tip,host,r.left-hr.left+X(th)*sc,e.clientY-hr.top);
+  }
+  function leave(){cross.setAttribute("visibility","hidden");tip.hidden=true;paths.forEach(function(p){p.style.strokeWidth="";p.style.opacity="";});}
+  hit.addEventListener("pointermove",move);hit.addEventListener("pointerdown",move);hit.addEventListener("pointerleave",leave);
+})();
+
+})();
+</script>
+</body>
+</html>
