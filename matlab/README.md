@@ -40,6 +40,11 @@ antennas instead of 4.
 |---|---|---|---|
 | `ura_4x4_angle_sweep.m` | Accuracy from -60 to +60 deg, vs the 2x2 | `ura-4x4-angle-sweep.csv`, plots | ~2 min |
 | `ura_4x4_snr_sweep.m` | Where does it break, vs the 2x2 and the line of 4? | `ura-4x4-snr-sweep.csv`, plot | ~4 min |
+| `ura_4x4_two_source.m` | Can it separate two sources, even on one axis? vs the 2x2 | `ura-4x4-two-source.csv`, two plots | **~65 min** |
+| `ura_4x4_multipath.m` | Echoes, with FB averaging **and** spatial smoothing, vs the 2x2 | `ura-4x4-multipath.csv`, plot | ~15 min |
+
+The two-source run is long because it searches the whole sky about 8,700
+times with 16 antennas. Lower `n_trials` in its Settings block for a quick look.
 
 Every script has a **Settings** block near the top: SNR, number of trials,
 angles. Change one thing, rerun, compare. That is how every experiment in

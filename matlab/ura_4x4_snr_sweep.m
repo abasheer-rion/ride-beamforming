@@ -5,7 +5,10 @@
 % Same test as ura_2x2_snr_sweep.m, on a 4x4 grid (16 elements, same
 % 25.844 mm spacing). Compared against the 2x2 and the 4-element line.
 %
-% Predictions before running (see the accuracy formula in the worklog):
+% Predictions before running. At good SNR the error goes as
+%     1 / ( sqrt(elements x snapshots x SNR) x spread x cos(angle) )
+% where spread is the RMS distance of the elements from the centre along
+% the axis (2x2: 0.5 d, 4x4: sqrt(1.25) d = 1.12 d). So:
 %   - above breakdown, error = 2x2 error / 4.47 (sqrt(16/4) x spread 2.24)
 %   - breakdown (gross failures) moves to a much lower SNR than the 2x2,
 %     because 16 elements collect 4x the signal (+6 dB), and the wider

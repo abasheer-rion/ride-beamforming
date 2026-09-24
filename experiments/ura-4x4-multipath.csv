@@ -1,0 +1,5 @@
+Row,resolved_beamscan,resolved_mvdr,resolved_music,n_trials
+independent,1,1,1,200
+coherent,1,1,0.96,200
+coherent+FB,1,1,0.995,200
+coherent+SS,1,1,1,200
