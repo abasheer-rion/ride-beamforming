@@ -28,6 +28,18 @@ and any plots to `results/`.
 | `ura_2x2_two_source.m` | Can it tell two transmitters apart? When not? | `ura-2x2-two-source.csv`, two plots |
 | `ura_2x2_multipath.m` | What does a reflection do, and does forward-backward averaging fix it? | `ura-2x2-multipath.csv` |
 | `run_all_2x2.m` | Runs all five in order. | all of the above |
+| `ura_2x2_grating_lobes.m` | Why 25.844 mm? What goes wrong at a full-wavelength spacing? | two plots |
+
+## The 4x4 scripts
+
+The same tests on a 4x4 grid (16 elements, same spacing). Each one also loads
+the 2x2 results and plots the two side by side. **They take longer:** 16
+antennas instead of 4.
+
+| Script | Question | Output | Runtime |
+|---|---|---|---|
+| `ura_4x4_angle_sweep.m` | Accuracy from -60 to +60 deg, vs the 2x2 | `ura-4x4-angle-sweep.csv`, plots | ~2 min |
+| `ura_4x4_snr_sweep.m` | Where does it break, vs the 2x2 and the line of 4? | `ura-4x4-snr-sweep.csv`, plot | ~4 min |
 
 Every script has a **Settings** block near the top: SNR, number of trials,
 angles. Change one thing, rerun, compare. That is how every experiment in
