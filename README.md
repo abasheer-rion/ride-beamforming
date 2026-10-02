@@ -15,7 +15,8 @@ Hardware later.
 
 **Uniform rectangular array, 2x2, at 5.8 GHz.** Four elements in a square,
 spaced 25.844 mm apart, which is half a wavelength. This is the proof of concept.
-We scale to 4x4 when time and budget allow.
+We scale to 4x4 when time and budget allow. The 4x4 has now been simulated in
+full, and it fixes every main limit of the 2x2 (see below).
 
 We started on a four element linear array and moved to the grid because a linear
 array can only ever recover one angle. It is symmetric about its own axis so it
@@ -38,14 +39,20 @@ with them.
 | SNR sweep (ULA) | Array breaks between -5 and -10 dB |
 | Two source resolution (ULA) | MUSIC 5 deg, MVDR 12 deg, beamscan 40 deg |
 | Multipath (ULA) | MUSIC collapses to 4 percent. Both fixes restore it |
-| Angle and SNR sweeps on the 2x2 grid | Done. Grid costs about 5 dB of margin |
-| Multipath on the 2x2 grid | Done. MUSIC goes to zero, fwd-back averaging fixes it |
-| Two source resolution on the 2x2 | Done. Cannot separate sources sharing an elevation, at any separation |
+| Angle and SNR sweeps on the 2x2 grid | Done. About 0.1 deg error at 20 dB. Grid costs about 5 dB of margin |
+| Multipath on the 2x2 grid | Done. MUSIC collapses (0.14), fwd-back averaging fixes it (0.98). Beamscan fails here even without multipath |
+| Two source resolution on the 2x2 | Done. Sources must differ along both grid axes. Then MUSIC separates them from 14 deg apart, otherwise never |
+| Grating lobes (full wavelength spacing) | Done. One source shows up four times. Justifies 25.844 mm |
+| 4x4 angle and SNR sweeps | Done. 0.022 deg at 20 dB, 4.5x better than the 2x2, and about 10 dB more margin |
+| 4x4 two source resolution | Done. MUSIC separates sources from about 4 deg apart, including ones sharing an axis |
+| 4x4 multipath | Done. Finds both paths with every method. FB averaging and spatial smoothing both work |
+| Amplitude tapering (4x4) | Done. Chebyshev -20 dB is the best trade for a steered beam |
+| Snapshot count (2x2) | First run done (20 trials). Needs about 100 snapshots at 0 dB. 300 trial rerun to do |
 | Hardware | Parked. See `hardware/` |
 
-Everything marked ULA was measured on the linear array. Those numbers are the
-baseline. The physics carries over but the numbers do not, so they need rerunning
-on the grid.
+Everything marked ULA was measured on the linear array, the original baseline.
+Every 2x2 and 4x4 number can be regenerated from the scripts in `matlab/`, with
+fixed random seeds, so they come out the same every time.
 
 ## Results worth knowing
 
@@ -68,8 +75,34 @@ consolation prize.
 
 **Algorithm ranking flips depending on the test.** On one source all three tie
 exactly. On two independent sources MUSIC resolves eight times finer. On
-multipath MUSIC collapses to 4 percent while plain beamscan is untouched. There
-is no single best algorithm.
+multipath on the linear array, MUSIC collapses to 4 percent while plain beamscan
+is untouched. There is no single best algorithm. On the 2x2, though, beamscan is
+not a multipath fallback: its 60 degree beam cannot separate arrivals 57
+degrees apart, so MUSIC with forward-backward averaging is the only thing that
+works.
+
+**The 2x2 two source rule.** Two sources can be separated only if they differ
+along both axes of the grid, meaning different `sin(el)` and different
+`cos(el)*sin(az)`. Sources at (20, 0) and (26.5, 40) differ in both angles and
+still fail. On a MUSIC map the failure shows as a ridge instead of two peaks.
+
+**Why 25.844 mm.** At full wavelength spacing one source produces four equally
+tall MUSIC peaks, exactly where theory predicts the copies, and a beam steered
+to 30 degrees gets a full height copy at -30. The copies appear once the spacing
+passes lambda / (1 + sin of the steering angle).
+
+**The 4x4 does what we said it would.** Error is 4.5x smaller (0.022 deg at
+20 dB), which is exactly what the accuracy formula predicts:
+`sqrt(16/4)` for more elements times 2.24 for the wider spread. Breakdown moves
+from about -5 dB to about -15 dB, roughly 3x the range. Sources that share an
+axis, impossible on the 2x2, separate from about 4 degrees apart. And spatial
+smoothing, impossible on the 2x2, works.
+
+**Tapering only clearly helps near broadside on a 4x4.** Chebyshev weights hit
+their target sidelobe level exactly, for 4 to 8 degrees of extra beamwidth and
+0.6 to 1.6 dB of gain. Steered to 30 degrees, every taper still leaks -10 to
+-14 dB near the -90 degree edge, no better than uniform. For finding sources,
+MUSIC beats any tapered beamscan.
 
 ## Numbers we are using
 
@@ -78,7 +111,8 @@ is no single best algorithm.
 | Carrier | 5.8 GHz | What the class is on. Anything saying 2.4 or 2.45 GHz is old. |
 | Wavelength | 51.688 mm | lambda = c / f |
 | Spacing | 25.844 mm | Half a wavelength. Any wider and you get grating lobes. |
-| Geometry | 2x2 URA | Proof of concept. 4x4 later. |
+| Geometry | 2x2 URA | Proof of concept. 4x4 simulated, built later. |
+| Snapshots | 200 per estimate | Used in every sweep. At 0 dB, about 100 is the minimum. |
 
 The 61 mm spacing in our old slides was for 2.45 GHz. Do not use it.
 
@@ -130,8 +164,11 @@ Toolbox, all free on the UTD licence.
 `ula_5p8GHz_first_principles.m` needs no toolboxes at all. Read that one first.
 
 For the 2x2 grid, `ura_2x2_single_source.m` is the walkthrough, and `run_all_2x2`
-regenerates every 2x2 number and plot in about three minutes. What each file
-does, in plain words: [`matlab/README.md`](matlab/README.md).
+regenerates every 2x2 number and plot in about three minutes. The `ura_4x4_*`
+scripts run the same tests on the 4x4 and plot them against the 2x2. They are
+slower, and the two source one takes about an hour. Tapering needs the Signal
+Processing Toolbox. What each file does, in plain words:
+[`matlab/README.md`](matlab/README.md).
 
 ## Keeping records
 
@@ -144,19 +181,27 @@ in `results/`. Weekly reports go in `reports/`.
 
 ## What is next
 
-1. ~~Rerun the sweeps on the 2x2 grid.~~ Done Sept 23, code in `matlab/`,
-   `run_all_2x2` regenerates everything. Rerun results are in the
-   `experiments/ura-2x2-*.csv` files and the plots in `results/`.
-2. Spatial smoothing on a 2x2 is going to be a problem. On four elements in a line
-   it already costs an element. On a 2x2 there is almost nothing to smooth over.
-   Find out how bad it is.
-3. Set the spacing to a full wavelength on purpose so the grating lobes show up.
-   That plot is the argument for 25.844 mm.
-4. Swap the ideal elements for a real 5.8 GHz patch in Antenna Toolbox and see
-   what mutual coupling does to the angle estimates.
-5. Try amplitude tapering, from Dhruv's notes. Sidelobes down, main lobe wider.
-   Worth measuring rather than guessing, though the 2x2 has no sidelobes to fix
-   so this matters more at 4x4.
+Done so far: the 2x2 sweeps rerun with code (Sept 23), grating lobes, spatial
+smoothing (impossible on the 2x2, works on the 4x4), every sweep on the 4x4, and
+amplitude tapering.
+
+Still to do:
+
+1. **Channel errors.** Add realistic mismatch between elements (about +/-0.5 dB
+   and +/-5 deg) and see how much MUSIC suffers, and what sidelobe level each
+   taper really reaches. Every result so far assumes perfect hardware.
+2. **Find it, then point back.** Estimate the direction, steer the beam back
+   with that estimate, and measure how much power reaches the source as SNR
+   drops. This is the whole project in one result.
+3. **Range.** A link budget that turns "breaks at -15 dB SNR" into metres.
+4. **Snapshot count.** Rerun with 300 trials.
+5. **Close multipath.** The 4x4 passed easily with the echo 57 degrees away.
+   Try 10 to 20 degrees, where the fixes should matter.
+6. **Real patch elements.** Swap the ideal elements for a 5.8 GHz patch in
+   Antenna Toolbox and see what mutual coupling does to the angle estimates.
+7. **Hardware choices.** Phase shifter step size, and how much signal a Butler
+   matrix loses between its fixed beams.
+8. Ask the TA whether PCB fabrication comes out of the $100.
 
 ## Dates
 
