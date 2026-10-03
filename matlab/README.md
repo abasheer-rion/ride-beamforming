@@ -42,6 +42,9 @@ antennas instead of 4.
 | `ura_4x4_snr_sweep.m` | Where does it break, vs the 2x2 and the line of 4? | `ura-4x4-snr-sweep.csv`, plot | ~4 min |
 | `ura_4x4_two_source.m` | Can it separate two sources, even on one axis? vs the 2x2 | `ura-4x4-two-source.csv`, two plots | **~65 min** |
 | `ura_4x4_multipath.m` | Echoes, with FB averaging **and** spatial smoothing, vs the 2x2 | `ura-4x4-multipath.csv`, plot | ~15 min |
+| `ura_spacing_sweep.m` | Spacing from lambda/4 to lambda on the 2x2 and 4x4: beam width, grating lobes, MUSIC accuracy | `ura-spacing-sweep.csv`, two plots | ~10 min |
+| `ura_spacing_tolerance.m` | Fine sweep 0.40-0.60 lambda: grating lobe onset vs steering angle, accuracy, and the bias when the board is built off lambda/2 | `ura-spacing-tolerance.csv`, `ura-spacing-mismatch.csv`, two plots | ~2 min |
+| `ura_gain_and_coverage.m` | Array gain, directivity (with a hand formula check), drop between beam steps vs phase bits, realised gain vs the 10 dB target | `ura-gain-vs-spacing.csv`, `ura-gain-vs-bits.csv`, two plots | ~10 s |
 | `ura_4x4_tapering.m` | Amplitude tapering (Hamming, Taylor, Chebyshev): sidelobes vs beamwidth vs gain, and whether it reveals a weak source | `ura-4x4-tapering.csv`, `ura-4x4-tapering-weak-source.csv`, two plots | ~10 s |
 
 The two-source run is long because it searches the whole sky about 8,700
