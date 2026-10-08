@@ -46,6 +46,8 @@ antennas instead of 4.
 | `ura_vivaldi.m` | Vivaldi elements (Antenna Toolbox EM stand-in): match, element pattern, array patterns, gain vs the TA targets, MUSIC accuracy vs angle | `ura-vivaldi-element.csv`, `ura-vivaldi-gain.csv`, `ura-vivaldi-doa.csv`, three plots | ~3 min |
 | `ura_spacing_tolerance.m` | Fine sweep 0.40-0.60 lambda: grating lobe onset vs steering angle, accuracy, and the bias when the board is built off lambda/2 | `ura-spacing-tolerance.csv`, `ura-spacing-mismatch.csv`, two plots | ~2 min |
 | `ura_gain_and_coverage.m` | Array gain, directivity (with a hand formula check), drop between beam steps vs phase bits, realised gain vs the 10 dB target | `ura-gain-vs-spacing.csv`, `ura-gain-vs-bits.csv`, two plots | ~10 s |
+| `phase_shifter_2bit.m` | The 2-bit switched-line phase shifter (needs RF Toolbox): 50 ohm width and line lengths on FR4, S21/S11 of the four states, phase error across the band, and how FR4 and milling tolerances move the phase | `phase-shifter-lines.csv`, `phase-shifter-states.csv`, `phase-shifter-tolerance.csv`, two plots | ~10 s |
+| `ura_channel_errors.m` | Unequal antenna paths (random gain and phase per path): how MUSIC degrades, whether one broadside calibration fixes it, and 2x2 transmit steering with the real 2-bit states. Run `phase_shifter_2bit.m` first | `ura-channel-errors-doa.csv`, `ura-channel-errors-steering.csv`, plot | ~1 min |
 | `ura_4x4_tapering.m` | Amplitude tapering (Hamming, Taylor, Chebyshev): sidelobes vs beamwidth vs gain, and whether it reveals a weak source | `ura-4x4-tapering.csv`, `ura-4x4-tapering-weak-source.csv`, two plots | ~10 s |
 
 The two-source run is long because it searches the whole sky about 8,700
