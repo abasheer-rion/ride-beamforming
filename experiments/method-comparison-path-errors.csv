@@ -1,0 +1,7 @@
+phase_spread_deg,resolved_Beamforming,resolved_MVDR,resolved_MUSIC
+0,0,1,1
+2,0,0.99,1
+5,0,0.97,1
+10,0,0.93,0.97
+15,0,0.79,0.92
+20,0,0.5,0.72
