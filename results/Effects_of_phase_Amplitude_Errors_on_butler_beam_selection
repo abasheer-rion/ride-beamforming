@@ -1,10 +1,10 @@
 The simulation compared the ideal receiving network with phase errors, unequal path losses, and both combined. Noise was excluded to isolate these effects.
 
-Case	Agreement with ideal port selection	Total output power for source at (30°, 20°)
-Ideal	100%	4.0000
-Phase only	95%	4.0000
-Loss only	100%	2.9265
-Phase and loss	95.625%	2.9265
+Case	            Agreement with ideal port selection	          Total output power for source at (30°, 20°)
+Ideal	                            100%                        	4.0000
+Phase only	                      95%	                          4.0000
+Loss only	                        100%	                        2.9265
+Phase and loss	                  95.625%	                      2.9265
 
 Phase errors shifted the receiving beams. For example, port 1’s peak moved from azimuth 35°, elevation 30° to azimuth 33°, elevation 23°. Across the tested angular grid, excluding ideal ties, phase errors changed the selected port in 5% of directions.
 
