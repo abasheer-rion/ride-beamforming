@@ -1,0 +1,12 @@
+Objective: Measure how reliably the receiving system selects the same beam port as the noise-free model.
+
+Setup: Keep your 2×2 array at 5.8 GHz and the source at azimuth 30°, elevation 20°. Keep the ideal Butler network fixed and add independent random noise to each antenna signal.
+
+Procedure:
+
+Vary input SNR from −20 to +20 dB in 2 dB steps. Lower SNR means more noise relative to the signal.
+Run 1,000 independent trials at each SNR.
+In each trial, average each port’s power over 200 snapshots.
+Select the strongest port and count how often port 1 wins.
+
+Results to record: Correct beam-selection percentage versus SNR. This measures selection reliability, not exact-angle accuracy.
