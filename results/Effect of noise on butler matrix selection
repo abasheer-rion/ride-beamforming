@@ -1,0 +1,1 @@
+Port selection accuracy increased as SNR increased, from about 39% at minus 20 dB to 100% around minus 8 dB, with 200 snapshots helping to average out the noise. Conclude that the system was robust to noise for the tested direction and ideal model, but strong noise did cause errors. That gives meaning to the curve.
