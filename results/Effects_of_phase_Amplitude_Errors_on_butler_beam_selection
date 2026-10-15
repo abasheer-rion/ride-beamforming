@@ -1,0 +1,13 @@
+The simulation compared the ideal receiving network with phase errors, unequal path losses, and both combined. Noise was excluded to isolate these effects.
+
+Case	Agreement with ideal port selection	Total output power for source at (30°, 20°)
+Ideal	100%	4.0000
+Phase only	95%	4.0000
+Loss only	100%	2.9265
+Phase and loss	95.625%	2.9265
+
+Phase errors shifted the receiving beams. For example, port 1’s peak moved from azimuth 35°, elevation 30° to azimuth 33°, elevation 23°. Across the tested angular grid, excluding ideal ties, phase errors changed the selected port in 5% of directions.
+
+Unequal path losses reduced total output signal power by approximately 27%, but did not change the selected port across the tested grid. Combining phase errors and losses changed the selected port in 4.375% of directions. This slightly higher agreement than the phase-only case does not establish a general benefit from losses.
+
+For the example source at 30° azimuth, 20° elevation, port 1 remained strongest in all four cases. These results show that testing one source direction alone can miss changes elsewhere. The findings apply to the chosen antenna-path errors and ideal network, without noise or mutual coupling.
