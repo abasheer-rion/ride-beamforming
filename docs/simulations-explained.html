@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beamforming simulations, explained</title>
+<style>
+  :root { color-scheme: light; font: 16px/1.55 system-ui, sans-serif; color: #172033; background: #f3f6fa; }
+  body { margin: 0; }
+  header { background: #132743; color: white; padding: 28px max(24px, calc((100vw - 1200px)/2)); }
+  header h1 { margin: 0 0 8px; font-size: 28px; }
+  header p { margin: 0; max-width: 900px; color: #d9e4f2; }
+  main { max-width: 1200px; margin: 24px auto; padding: 0 20px 40px; }
+  .intro { background: white; border-radius: 12px; padding: 18px 22px; margin-bottom: 18px; }
+  .pair { display: grid; grid-template-columns: minmax(260px, .72fr) minmax(0, 1.5fr); gap: 22px; align-items: center; background: white; border-radius: 12px; padding: 20px; margin: 18px 0; box-shadow: 0 2px 10px #1b355510; }
+  .copy h2 { margin: 0 0 10px; font-size: 21px; }
+  .copy p { margin: 8px 0; }
+  .copy strong { color: #0b5cad; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid #d7deea; border-radius: 8px; }
+  figcaption { color: #586579; font-size: 13px; margin-top: 6px; }
+  @media (max-width: 760px) { .pair { grid-template-columns: 1fr; } header { padding: 24px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Beamforming simulations, explained</h1>
+  <p>Each explanation sits beside the exact plot it describes. These are computer simulations of ideal antennas, not measurements from a built device.</p>
+</header>
+<main>
+  <section class="intro">
+    <strong>How to read these plots:</strong> axes name the directions being tested. A white circle marks where the simulated signal really was. In the color maps, yellow means the algorithm thinks that direction is a strong possibility; purple means weak. In the line and bar charts, read the labels and units printed next to each axis.
+  </section>
+  <section class="pair">
+    <div class="copy"><h2>1. A wider beam means less precise direction</h2>
+      <p>This plot asks: “If a signal comes from each angle, how strongly does the array hear it?” The horizontal axis is the signal's left/right angle. The vertical axis is received strength; 0 dB at the top is strongest.</p>
+      <p>The <strong>blue 2×2 curve is broad</strong>: many nearby angles look similar, so direction is harder to pinpoint. The <strong>4×4 curve is narrower</strong>: it can distinguish angles more precisely. The tradeoff is that 2×2 uses four antennas and measures up/down as well as left/right; 4×4 uses 16 antennas.</p>
+    </div>
+    <figure><img src="../results/ura2x2_vs_4x4_vs_ula_beamwidth.png" alt="Beamwidth comparison for 2 by 2, 4 by 4, and four-element linear arrays"><figcaption>Azimuth response of the arrays. Narrower peak means better left/right precision.</figcaption></figure>
+  </section>
+  <section class="pair">
+    <div class="copy"><h2>2. Beamscan gives a broad answer; MUSIC gives a sharp one</h2>
+      <p>The simulated transmitter is at <strong>azimuth 30°</strong> (right) and <strong>elevation 20°</strong> (up). Those angles are marked by the white circle. In both panels, the bright spot is where the method thinks the transmitter is.</p>
+      <p><strong>Left, Beamscan:</strong> the bright region is broad, so it knows the general area. <strong>Right, MUSIC:</strong> the bright spot is tiny, so it gives a sharper estimate. This clean one-signal example does not mean MUSIC is always better; echoes can confuse it.</p>
+    </div>
+    <figure><img src="../results/ura2x2_spectra_az30_el20_snr20.png" alt="Beamscan and MUSIC direction maps for one source at azimuth 30 and elevation 20"><figcaption>One source, 20 dB signal-to-noise ratio. White circle = true direction.</figcaption></figure>
+  </section>
+  <section class="pair">
+    <div class="copy"><h2>3. The 2×2 array sometimes cannot tell two signals apart</h2>
+      <p>Each panel puts two transmitters at different angles and asks MUSIC to find both. Each white circle is a real transmitter. Two separate bright dots mean it found both. A bright line or streak means several directions look equally plausible, so it cannot tell them apart.</p>
+      <p><strong>Left:</strong> same elevation; the result is a streak. <strong>Middle:</strong> the signals differ across both grid directions; two distinct dots appear. <strong>Right:</strong> similar measurement along one grid direction; it becomes a streak again. Four antennas in a 2×2 square are enough for one source, but not every two-source arrangement.</p>
+    </div>
+    <figure><img src="../results/ura2x2_two_source_music_maps.png" alt="Three MUSIC maps comparing two-source geometries on a 2 by 2 array"><figcaption>Color shows how plausible each direction is. Two distinct spots are needed to separate the two signals.</figcaption></figure>
+  </section>
+  <section class="pair">
+    <div class="copy"><h2>4. More antennas make it easier to separate two signals</h2>
+      <p>These charts count how often each method found <em>both</em> transmitters in 100 repeated noisy simulations. The bottom is 0 (never); the top is 1 (every time). The horizontal axis is how far apart the two directions are.</p>
+      <p><strong>Gray dotted circles</strong> are 2×2 MUSIC, which mostly fails in these difficult layouts. The colored lines show 4×4 methods. They rise to 1 sooner, meaning the larger array can separate closer signals more reliably. Each panel tests a different pair of signal directions.</p>
+    </div>
+    <figure><img src="../results/ura4x4_vs_2x2_two_source_resolution.png" alt="Fraction of successful two-source detections for 2 by 2 and 4 by 4 arrays"><figcaption>Success fraction across trials: 1.0 means both signals were found every time.</figcaption></figure>
+  </section>
+  <section class="pair">
+    <div class="copy"><h2>5. An echo can fool MUSIC; corrections can help</h2>
+      <p>The bars show how often both arrivals were found. Taller is better. “Independent” means two unrelated signals. “Coherent” means the second arrival is an echo of the first. “FB” and “SS” are two math-based echo corrections.</p>
+      <p>For the <strong>2×2 array</strong>, the coherent echo hurts MUSIC badly; forward-backward averaging improves it. For the <strong>4×4 array</strong>, the tested corrections bring performance back near 100%. Beamscan is the blue bar. Exact percentages depend on this simulation setup; this is not a real-world guarantee.</p>
+    </div>
+    <figure><img src="../results/ura4x4_vs_2x2_multipath.png" alt="Algorithm success rates with independent signals and coherent reflections"><figcaption>Fraction of trials that found both direct and reflected arrivals.</figcaption></figure>
+  </section>
+</main>
+</body>
+</html>
