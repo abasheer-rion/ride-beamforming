@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Beamforming Midterm (draft)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+@page { size: 1920px 1080px; margin: 0; }
+html, body { margin: 0; padding: 0; background: #2a2a2a; }
+section { width: 1920px; height: 1080px; box-sizing: border-box; position: relative; overflow: hidden;
+          break-after: page; page-break-after: always; }
+section *, section *::before, section *::after { box-sizing: border-box; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+img { display: block; }
+table { border-collapse: collapse; }
+th, td { padding: 0.35em 0.6em; border-bottom: 1px solid rgba(128,128,128,0.35); }
+aside { display: none; }
+@media screen { section { margin: 0 auto 24px; } }
+</style></head><body>
+<section id="cover" data-transition="fade" style="background:radial-gradient(circle at 78% 50%, #16304A 0%, #0D1B2A 60%);color:#F3F0E8;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<svg aria-label="A 2 by 2 antenna array radiating a beam" style="position:absolute;left:1060px;top:140px;width:760px;height:800px" width="760" height="800" viewBox="0 0 760 800">
+<defs>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#4CC9F0" stop-opacity="0.35"/><stop offset="100%" stop-color="#4CC9F0" stop-opacity="0"/></radialGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#4CC9F0" stop-opacity="0.55"/><stop offset="100%" stop-color="#4CC9F0" stop-opacity="0"/></linearGradient>
+</defs>
+<circle cx="250" cy="400" r="230" fill="url(#glow)"/>
+<path d="M250 400 L760 150 L760 430 Z" fill="url(#beam)"/>
+<g fill="none" stroke="#4CC9F0" stroke-width="3">
+<path d="M330 360 A90 90 0 0 1 345 470" stroke-opacity="0.9"/>
+<path d="M390 330 A160 160 0 0 1 415 500" stroke-opacity="0.7"/>
+<path d="M455 300 A235 235 0 0 1 490 530" stroke-opacity="0.5"/>
+<path d="M525 270 A310 310 0 0 1 570 555" stroke-opacity="0.32"/>
+<path d="M600 240 A390 390 0 0 1 655 580" stroke-opacity="0.18"/>
+</g>
+<g stroke="#F4A261" stroke-width="2" stroke-dasharray="6 8" opacity="0.6"><line x1="190" y1="340" x2="310" y2="340"/><line x1="190" y1="460" x2="310" y2="460"/><line x1="190" y1="340" x2="190" y2="460"/><line x1="310" y1="340" x2="310" y2="460"/></g>
+<g fill="#F3F0E8"><rect x="168" y="318" width="44" height="44" rx="6"/><rect x="288" y="318" width="44" height="44" rx="6"/><rect x="168" y="438" width="44" height="44" rx="6"/><rect x="288" y="438" width="44" height="44" rx="6"/></g>
+<g fill="#F4A261"><circle cx="190" cy="340" r="7"/><circle cx="310" cy="340" r="7"/><circle cx="190" cy="460" r="7"/><circle cx="310" cy="460" r="7"/></g>
+</svg>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;letter-spacing:4px;color:#4CC9F0;text-transform:uppercase;width:960px">UTD RIDE · Fall 2026 · Midterm review</p>
+<h1 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:120px;font-weight:700;line-height:1.02;width:960px">Steering radio beams with no moving parts</h1>
+<p style="font-size:36px;line-height:1.4;color:#C9D6E3;width:900px">5.8 GHz direction finding and beam steering on a 2×2 phased array</p>
+<p style="font-size:28px;color:#8FA3B8;width:960px">Ayan Basheer · Dhruv Patel · Mamadou Balde · [date]</p>
+<aside>Open: we are building a box that finds where a 5.8 GHz signal comes from and points a radio beam back at it, using electronics only, with no motors. Today: how it works, what our simulations proved, the hardware design, and one idea that may be publishable.</aside>
+</section>
+
+<section id="mission" data-transition="fade" style="background:#0D1B2A;color:#F3F0E8;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:56px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">Two jobs, one array</h2>
+<div style="display:flex;gap:40px;flex:1">
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;background:#13263A;border:2px solid #24405C;border-radius:24px;padding:56px">
+<div style="flex:none;width:72px;height:72px;border-radius:50%;border:5px solid #4CC9F0"></div>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;letter-spacing:3px;color:#4CC9F0">01 · RECEIVE</p>
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:56px;font-weight:700">Find it</h3>
+<p style="font-size:32px;line-height:1.45;color:#C9D6E3">A beacon transmits at 5.8 GHz. Work out its direction: left–right <b>and</b> up–down.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;background:#13263A;border:2px solid #24405C;border-radius:24px;padding:56px">
+<div style="flex:none;width:72px;height:72px;border-radius:50%;border:5px solid #F4A261"></div>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;letter-spacing:3px;color:#F4A261">02 · TRANSMIT</p>
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:56px;font-weight:700">Point at it</h3>
+<p style="font-size:32px;line-height:1.45;color:#C9D6E3">Steer a radio beam back toward it with switches alone. No motors, no moving parts.</p>
+</div>
+</div>
+<div style="display:flex;gap:20px;flex-wrap:wrap">
+<p style="font-size:26px;background:#1B3048;color:#F3F0E8;padding:12px 28px;border-radius:40px">5.8 GHz · λ = 51.7 mm</p>
+<p style="font-size:26px;background:#1B3048;color:#F3F0E8;padding:12px 28px;border-radius:40px">2×2 patch antennas</p>
+<p style="font-size:26px;background:#1B3048;color:#F3F0E8;padding:12px 28px;border-radius:40px">PCBs made in-house</p>
+<p style="font-size:26px;background:#1B3048;color:#F3F0E8;padding:12px 28px;border-radius:40px">$100 budget, all-in</p>
+</div>
+<aside>The project has two halves. Direction finding is the receiving side: which way did the signal come from? Beam steering is the transmitting side: point the beam back at it. The same array and the same phase numbers do both. Constraints: 5.8 GHz, a 2 by 2 grid of patch antennas made by the antenna team, our own PCBs, and 100 dollars including tax and shipping.</aside>
+</section>
+
+<section id="physics" data-transition="fade" style="background:#F3F0E8;color:#0D1B2A;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:36px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;letter-spacing:3px;color:#C2410C">THE CORE IDEA</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">Direction hides in the phase</h2>
+<p style="font-size:32px;line-height:1.5;color:#3A4A5C">A wave from the side reaches one antenna a little earlier than the other. That head start is a <b>phase difference</b>, and it depends only on the angle.</p>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:40px;background:#0D1B2A;color:#4CC9F0;padding:24px 36px;border-radius:16px">Δφ = 2π · d · sin θ / λ</p>
+<p style="font-size:28px;line-height:1.5;color:#3A4A5C">Measure Δφ on every antenna pair → solve for θ.</p>
+</div>
+<div style="position:relative;width:760px;height:720px">
+<svg aria-label="Plane wavefronts arriving at an angle at two antennas, with the extra path length marked" style="position:absolute;left:0px;top:0px;width:760px;height:720px" width="760" height="720" viewBox="0 0 760 720">
+<g stroke="#2B7A9B" stroke-width="4" fill="none" stroke-linecap="round">
+<line x1="20" y1="262" x2="620" y2="-5" stroke-opacity="0.25"/>
+<line x1="60" y1="387" x2="660" y2="119" stroke-opacity="0.45"/>
+<line x1="100" y1="511" x2="700" y2="243" stroke-opacity="0.65"/>
+<line x1="160" y1="627" x2="760" y2="359" stroke-opacity="0.9"/>
+</g>
+<line x1="330" y1="110" x2="380" y2="222" stroke="#2B7A9B" stroke-width="5"/>
+<path d="M391 247 L392 214 L366 226 Z" fill="#2B7A9B"/>
+<line x1="220" y1="600" x2="560" y2="600" stroke="#0D1B2A" stroke-width="3"/>
+<line x1="560" y1="600" x2="503" y2="474" stroke="#C2410C" stroke-width="5" stroke-dasharray="10 8"/>
+<rect x="200" y="580" width="40" height="40" rx="6" fill="#0D1B2A"/>
+<rect x="540" y="580" width="40" height="40" rx="6" fill="#0D1B2A"/>
+<path d="M300 600 A80 80 0 0 0 293 567" stroke="#C2410C" stroke-width="3" fill="none"/>
+</svg>
+<p style="position:absolute;left:240px;top:630px;width:300px;font-size:28px;text-align:center;color:#0D1B2A">spacing d</p>
+<p style="position:absolute;left:560px;top:480px;width:200px;font-size:28px;color:#C2410C"><b>extra path</b><br>d · sin θ</p>
+<p style="position:absolute;left:316px;top:540px;width:60px;font-size:32px;color:#C2410C">θ</p>
+<p style="position:absolute;left:410px;top:150px;width:240px;font-size:28px;color:#2B7A9B">incoming wave</p>
+</div>
+<aside>This is the one equation the project rests on. If the signal comes from straight ahead, both antennas see the wave crest at the same time. From an angle theta, it travels an extra d sine theta to reach the far antenna, which shows up as a phase difference. Measure it, and you know the angle. A horizontal pair gives azimuth; a vertical pair gives elevation.</aside>
+</section>
+
+<section id="array" data-transition="fade" style="background:#F3F0E8;color:#0D1B2A;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">Why a 2×2 grid, 25.8 mm apart</h2>
+<div style="display:flex;gap:56px;align-items:center;flex:1">
+<div style="width:620px;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;gap:24px;align-items:start">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:44px;color:#C2410C;width:80px">2D</p>
+<p style="font-size:30px;line-height:1.45;color:#3A4A5C;flex:1"><b style="color:#0D1B2A">A grid, not a line.</b> Horizontal pairs give azimuth, vertical pairs give elevation.</p>
+</div>
+<div style="display:flex;gap:24px;align-items:start">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:44px;color:#C2410C;width:80px">λ/2</p>
+<p style="font-size:30px;line-height:1.45;color:#3A4A5C;flex:1"><b style="color:#0D1B2A">Half a wavelength = 25.8 mm.</b> The widest spacing where every direction gives a unique phase pattern.</p>
+</div>
+<div style="display:flex;gap:24px;align-items:start">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:44px;color:#C2410C;width:80px">±0.45</p>
+<p style="font-size:30px;line-height:1.45;color:#3A4A5C;flex:1"><b style="color:#0D1B2A">mm build tolerance</b> keeps the angle bias under 1° at 45°.</p>
+</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FBFAF6;border:2px solid #E2DDD0;border-radius:24px;padding:28px">
+<img src="../../results/ura2x2_grating_lobes_music_maps.png" alt="MUSIC maps: one peak at half-wavelength spacing, four identical peaks at full-wavelength spacing" style="width:100%;height:440px;object-fit:contain">
+<p style="font-size:26px;color:#3A4A5C;text-align:center">λ/2 → one answer. λ → <b style="color:#C2410C">four identical answers</b> (grating lobes).</p>
+</div>
+</div>
+<aside>Too far apart and the phase wraps past a full cycle, so two different directions look identical. These fake copies are grating lobes. At a full wavelength our simulation found four equally tall peaks for one source. Too close, at a quarter wavelength, and accuracy halves. Half a wavelength, 25.8 mm, is the sweet spot, and we need to build it within about half a millimetre.</aside>
+</section>
+
+<section id="methods" data-transition="fade" style="background:#0D1B2A;color:#F3F0E8;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">Three ways to read the antennas</h2>
+<p style="font-size:30px;line-height:1.45;color:#C9D6E3">Record 200 snapshots → build the 4×4 covariance matrix <b style="color:#F3F0E8">R</b> → score every direction → the tallest peak wins.</p>
+<div style="display:flex;gap:32px;flex:1">
+<div style="flex:1;display:flex;flex-direction:column;gap:18px;background:#13263A;border-top:6px solid #8FA3B8;border-radius:20px;padding:44px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:700">Beamforming</h3>
+<p style="font-size:28px;line-height:1.4;color:#C9D6E3;font-style:italic">“Point a beam here. How much power comes in?”</p>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:26px;color:#8FA3B8">aᴴ R a / N</p>
+<p style="font-size:26px;line-height:1.4;color:#C9D6E3"><span style="color:#7BD389">+</span> simple, robust<br><span style="color:#F4A261">−</span> blurs sources inside one beam width</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:18px;background:#13263A;border-top:6px solid #F4A261;border-radius:20px;padding:44px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:700">MVDR</h3>
+<p style="font-size:28px;line-height:1.4;color:#C9D6E3;font-style:italic">“Point here, and cancel everything else.”</p>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:26px;color:#F4A261">1 / (aᴴ R⁻¹ a)</p>
+<p style="font-size:26px;line-height:1.4;color:#C9D6E3"><span style="color:#7BD389">+</span> sharper peaks<br><span style="color:#F4A261">−</span> sensitive to noise and echoes</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:18px;background:#13263A;border-top:6px solid #4CC9F0;border-radius:20px;padding:44px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:44px;font-weight:700">MUSIC</h3>
+<p style="font-size:28px;line-height:1.4;color:#C9D6E3;font-style:italic">“Which directions fit the signal exactly?”</p>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:26px;color:#4CC9F0">1 / ‖Eₙᴴ a‖²</p>
+<p style="font-size:26px;line-height:1.4;color:#C9D6E3"><span style="color:#7BD389">+</span> sharpest: far finer than the beam<br><span style="color:#F4A261">−</span> must know how many sources</p>
+</div>
+</div>
+<aside>All three start from the same covariance matrix R and score every candidate direction. Beamforming asks how much power comes from each direction. MVDR also cancels everything else, so its peaks are sharper. MUSIC splits R into a signal part and a noise part and finds the directions that are exactly perpendicular to the noise; in theory its peaks are infinitely sharp. With one clean source all three give the same answer. They differ with two sources, echoes or messy data.</aside>
+</section>
+
+<section id="code" data-transition="fade" style="background:#0D1B2A;color:#F3F0E8;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">Same data, one line apart</h2>
+<div style="display:flex;align-items:center;gap:14px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;background:#13263A;border:2px solid #24405C;padding:12px 20px;border-radius:12px">ura_steering → A</p>
+<div style="flex:none;width:36px;height:3px;background:#4CC9F0;align-self:center"></div>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;background:#13263A;border:2px solid #24405C;padding:12px 20px;border-radius:12px">simulate_array_data → X</p>
+<div style="flex:none;width:36px;height:3px;background:#4CC9F0;align-self:center"></div>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;background:#13263A;border:2px solid #24405C;padding:12px 20px;border-radius:12px">R = X*X'/K</p>
+<div style="flex:none;width:36px;height:3px;background:#4CC9F0;align-self:center"></div>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;background:#4CC9F0;color:#0D1B2A;padding:12px 20px;border-radius:12px">doa_spectrum</p>
+<div style="flex:none;width:36px;height:3px;background:#4CC9F0;align-self:center"></div>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;background:#13263A;border:2px solid #24405C;padding:12px 20px;border-radius:12px">peak → angle</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px;flex:1">
+<div style="display:flex;gap:28px;align-items:center;background:#13263A;border-left:8px solid #8FA3B8;border-radius:16px;padding:24px 32px">
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:34px;font-weight:700;width:220px">Bartlett</p>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:26px;color:#C9D6E3;flex:1">P = sum(conj(A) .* (R*A)) ./ sum(conj(A) .* A)</p>
+<p style="font-size:24px;color:#8FA3B8;width:240px">aᴴRa / aᴴa · multiply</p>
+</div>
+<div style="display:flex;gap:28px;align-items:center;background:#13263A;border-left:8px solid #F4A261;border-radius:16px;padding:24px 32px">
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:34px;font-weight:700;width:220px">MVDR</p>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:26px;color:#C9D6E3;flex:1">P = 1 ./ sum(conj(A) .* (R \ A))</p>
+<p style="font-size:24px;color:#F4A261;width:240px">1 / aᴴR⁻¹a · solve</p>
+</div>
+<div style="display:flex;gap:28px;align-items:center;background:#13263A;border-left:8px solid #4CC9F0;border-radius:16px;padding:24px 32px">
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:34px;font-weight:700;width:220px">MUSIC</p>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:26px;color:#C9D6E3;flex:1">[V,D] = eig(R); En = noise vectors<br>P = 1 ./ sum(abs(En' * A).^2)</p>
+<p style="font-size:24px;color:#4CC9F0;width:240px">1 / ‖Eₙᴴa‖² · eigen</p>
+</div>
+</div>
+<p style="font-size:28px;line-height:1.4;color:#C9D6E3">Each line scores all <b style="color:#F3F0E8">32,761 directions at once</b>. Only MUSIC needs L, the number of sources. The one-detector method changes how R is made, not these lines.</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#8FA3B8">matlab/lib/doa_spectrum.m · every sim in the deck reuses this one function</p>
+<aside>Every simulation runs the same pipeline: build the steering vectors, fake the antenna data with signal plus noise, form the covariance R, score every direction, pick the peak. The three methods differ in one line each. Bartlett multiplies R by each steering vector. MVDR solves a linear system with R, which is the inverse. MUSIC takes R's eigenvectors, keeps the noise ones, and measures how much of each steering vector falls into them. Each line handles every direction on the grid at once. Only MUSIC is told the number of sources. And the one-detector method only changes how R is obtained; these three lines stay exactly the same.</aside>
+</section>
+
+<section id="spectra" data-transition="fade" style="background:#0D1B2A;color:#F3F0E8;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:44px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">MUSIC sees what the beam can’t</h2>
+<div style="display:flex;gap:48px;flex:1;align-items:center">
+<div style="width:1040px;background:#FBFAF6;border-radius:24px;padding:24px">
+<img src="../../results/method_comparison_spectra.png" alt="On the 2x2, spectra of beamforming, MVDR and MUSIC for two sources 14 degrees apart: only MUSIC shows two peaks" style="width:100%;height:560px;object-fit:contain">
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:28px">
+<p style="font-size:28px;line-height:1.4;color:#C9D6E3">Smallest gap between two sources each method separates (our 2×2, 20 dB, beam 60° wide):</p>
+<div style="display:flex;align-items:baseline;gap:20px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:72px;font-weight:600;color:#8FA3B8;width:200px">80°</p><p style="font-size:30px">Beamforming</p></div>
+<div style="display:flex;align-items:baseline;gap:20px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:72px;font-weight:600;color:#F4A261;width:200px">20°</p><p style="font-size:30px">MVDR</p></div>
+<div style="display:flex;align-items:baseline;gap:20px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:72px;font-weight:600;color:#4CC9F0;width:200px">8°</p><p style="font-size:30px">MUSIC</p></div>
+</div>
+</div>
+<aside>Same data, three methods, on our 2 by 2. Two sources 14 degrees apart on a diagonal. Beamforming shows one huge blob as wide as its 60 degree beam, MVDR one narrower peak, MUSIC two clean peaks right on the true angles. Across a hundred trials at 20 dB, beamforming needs 80 degrees between the sources, MVDR 20, MUSIC only 8: about a seventh of the beam width. That is why MUSIC is our main method, with beamforming kept as a sanity check.</aside>
+</section>
+
+<section id="results" data-transition="fade" style="background:#F3F0E8;color:#0D1B2A;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:56px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">What the 2×2 can do, in simulation</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1">
+<div style="display:flex;flex-direction:column;gap:12px;background:#FBFAF6;border:2px solid #E2DDD0;border-radius:24px;padding:44px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:96px;font-weight:600;color:#1F6E8C;line-height:1">0.1°</p>
+<p style="font-size:30px;line-height:1.4;color:#3A4A5C"><b style="color:#0D1B2A">Accuracy</b> straight ahead at 20 dB SNR, in both azimuth and elevation</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FBFAF6;border:2px solid #E2DDD0;border-radius:24px;padding:44px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:96px;font-weight:600;color:#1F6E8C;line-height:1">−5 dB</p>
+<p style="font-size:30px;line-height:1.4;color:#3A4A5C"><b style="color:#0D1B2A">Still works</b> with the noise stronger than the signal, then breaks down by −10 dB</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FBFAF6;border:2px solid #E2DDD0;border-radius:24px;padding:44px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:96px;font-weight:600;color:#C2410C;line-height:1">14°</p>
+<p style="font-size:30px;line-height:1.4;color:#3A4A5C"><b style="color:#0D1B2A">Two transmitters</b> separated, when they differ both left–right and up–down</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FBFAF6;border:2px solid #E2DDD0;border-radius:24px;padding:44px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:96px;font-weight:600;color:#C2410C;line-height:1">14 → 98%</p>
+<p style="font-size:30px;line-height:1.4;color:#3A4A5C"><b style="color:#0D1B2A">Echoes:</b> a wall reflection breaks MUSIC; forward-backward averaging brings it back</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6A7686">Monte Carlo, 100–300 trials per point, 200 snapshots, MATLAB. Code and data: github.com/abasheer-rion/ride-beamforming</p>
+<aside>Headline numbers for the 2 by 2. About a tenth of a degree accuracy at good signal. It keeps working down to minus 5 dB, where noise is stronger than the signal. It separates two transmitters 14 degrees apart, far narrower than its 60 degree beam, as long as they differ on both axes. A coherent echo drops MUSIC to 14 percent success; forward-backward averaging, which costs nothing on our symmetric grid, brings it back to 98 percent.</aside>
+</section>
+
+<section id="snr" data-transition="fade" style="background:#F3F0E8;color:#0D1B2A;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">How weak can the signal get?</h2>
+<div style="display:flex;gap:48px;flex:1;align-items:center">
+<div style="width:1100px;background:#FBFAF6;border:2px solid #E2DDD0;border-radius:24px;padding:20px">
+<img src="../../results/ura4x4_vs_2x2_snr_sweep.png" alt="Angle error and failure rate versus SNR for the line of 4, the 2x2 and the 4x4" style="width:100%;height:580px;object-fit:contain">
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:6px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:56px;font-weight:600;color:#1F6E8C;line-height:1.1">−5 dB</p><p style="font-size:26px;line-height:1.4;color:#3A4A5C">where the 2×2 breaks down</p></div>
+<div style="display:flex;flex-direction:column;gap:6px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:56px;font-weight:600;color:#C2410C;line-height:1.1">−15 dB</p><p style="font-size:26px;line-height:1.4;color:#3A4A5C">for the 4×4: 10 dB more margin, about 3× the range</p></div>
+<div style="display:flex;flex-direction:column;gap:6px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:56px;font-weight:600;color:#1F6E8C;line-height:1.1">½ per 5 dB</p><p style="font-size:26px;line-height:1.4;color:#3A4A5C">error halves every 5 dB gained, as theory predicts</p></div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6A7686">ura_2x2_snr_sweep.m · ura_4x4_snr_sweep.m · 300 trials per point, 200 snapshots</p>
+<aside>SNR sweep: error versus signal-to-noise ratio. Above breakdown the error halves every 5 dB, matching the square-root law. The 2 by 2 keeps working until about minus 5 dB, where noise is three times stronger than the signal; the 4 by 4 holds to about minus 15 dB. That 10 dB of margin is roughly three times the range in free space.</aside>
+</section>
+
+<section id="tworule" data-transition="fade" style="background:#F3F0E8;color:#0D1B2A;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">The 2×2’s two-source rule</h2>
+<div style="display:flex;gap:48px;flex:1;align-items:center">
+<div style="width:1100px;background:#FBFAF6;border:2px solid #E2DDD0;border-radius:24px;padding:20px">
+<img src="../../results/ura2x2_two_source_music_maps.png" alt="MUSIC maps for three two-source layouts: two clean spots for the diagonal layout, a ridge for the same-row and same-column layouts" style="width:100%;height:580px;object-fit:contain">
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:32px">
+<p style="font-size:30px;line-height:1.45;color:#0D1B2A"><b>Two sources must differ both left–right and up–down.</b></p>
+<div style="display:flex;flex-direction:column;gap:6px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:56px;font-weight:600;color:#1F6E8C;line-height:1.1">14°</p><p style="font-size:26px;line-height:1.4;color:#3A4A5C">diagonal pair: separated every time, inside a 60° beam</p></div>
+<div style="display:flex;flex-direction:column;gap:6px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:56px;font-weight:600;color:#C2410C;line-height:1.1">0%</p><p style="font-size:26px;line-height:1.4;color:#3A4A5C">same row or column, at any gap: the map shows a ridge, not two peaks</p></div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6A7686">ura_2x2_two_source.m · 100 trials per point · the 4×4 has no such limit</p>
+<aside>A pair of antennas measures one value along its axis. If two sources share the same left-right value, the horizontal pairs see them as one, and the single vertical pair cannot split two sources on its own. So on a 2 by 2, two transmitters are separable only if they differ in both directions. Then it works from 14 degrees apart. Otherwise you get a ridge in the MUSIC map and it never works, however far apart they are. The 4 by 4, with four elements per axis, removes the limit.</aside>
+</section>
+
+<section id="echoes" data-transition="fade" style="background:#F3F0E8;color:#0D1B2A;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">Echoes off walls</h2>
+<div style="display:flex;gap:48px;flex:1;align-items:center">
+<div style="width:1100px;background:#FBFAF6;border:2px solid #E2DDD0;border-radius:24px;padding:20px">
+<img src="../../results/ura4x4_vs_2x2_multipath.png" alt="Success at finding both the direct path and an echo, for each method and fix, on the 2x2 and 4x4" style="width:100%;height:580px;object-fit:contain">
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:6px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:56px;font-weight:600;color:#C2410C;line-height:1.1">14%</p><p style="font-size:26px;line-height:1.4;color:#3A4A5C">MUSIC on the 2×2 when a coherent echo arrives</p></div>
+<div style="display:flex;flex-direction:column;gap:6px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:56px;font-weight:600;color:#1F6E8C;line-height:1.1">98%</p><p style="font-size:26px;line-height:1.4;color:#3A4A5C">after forward-backward averaging, free on our symmetric grid</p></div>
+<div style="display:flex;flex-direction:column;gap:6px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:56px;font-weight:600;color:#1F6E8C;line-height:1.1">4×4</p><p style="font-size:26px;line-height:1.4;color:#3A4A5C">every method finds both paths; spatial smoothing works too</p></div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6A7686">ura_2x2_multipath.m · ura_4x4_multipath.m · direct (30°, 20°) + echo (−20°, −10°) at 0.8 amplitude, 20 dB</p>
+<aside>At 5.8 GHz almost everything reflects, so a real room gives echoes: a delayed copy of the same signal. To MUSIC, a coherent echo makes the two arrivals look like one source, and success drops to 14 percent on the 2 by 2. Forward-backward averaging flips the array through its centre and averages, which breaks the lock between direct path and echo: back to 98 percent. The 4 by 4 handles this case with any method.</aside>
+</section>
+
+<section id="compare" data-transition="fade" style="background:#F3F0E8;color:#0D1B2A;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">2×2 today, 4×4 as the upgrade path</h2>
+<div style="display:flex;gap:56px;flex:1;align-items:center">
+<table style="width:760px;font-size:30px;color:#0D1B2A">
+<tr><th style="width:40%;text-align:left">Metric</th><th style="width:30%;text-align:right">2×2</th><th style="width:30%;text-align:right">4×4</th></tr>
+<tr><td>Antennas</td><td style="text-align:right">4</td><td style="text-align:right">16</td></tr>
+<tr style="background:#EAE5D8"><td>Beam width</td><td style="text-align:right">60°</td><td style="text-align:right">26°</td></tr>
+<tr><td>Accuracy, 20 dB</td><td style="text-align:right">0.10°</td><td style="text-align:right">0.022°</td></tr>
+<tr style="background:#EAE5D8"><td>Array gain</td><td style="text-align:right">6 dB</td><td style="text-align:right">12 dB</td></tr>
+<tr><td>Closest pair</td><td style="text-align:right">14°</td><td style="text-align:right">4°</td></tr>
+<tr style="background:#EAE5D8"><td>Phase bits needed</td><td style="text-align:right">2</td><td style="text-align:right">3</td></tr>
+</table>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FBFAF6;border:2px solid #E2DDD0;border-radius:24px;padding:24px">
+<img src="../../results/ura4x4_vs_2x2_angle_sweep.png" alt="Angle error versus azimuth for the 4x4 and 2x2, with the predicted 4.5 times improvement" style="width:100%;height:480px;object-fit:contain">
+<p style="font-size:26px;color:#3A4A5C;text-align:center">4×4 is <b style="color:#C2410C">4.5× more accurate</b>, exactly as the Cramér–Rao bound predicts</p>
+</div>
+</div>
+<aside>The 4 by 4 is the natural upgrade. Four times the antennas gives 6 dB more gain and a 26 degree beam instead of 60. Accuracy improves 4.5 times, and that number was predicted before we simulated it: square root of 4 from more antennas, times 2.24 from a wider aperture. The catch: with its narrow beam, 2-bit phase leaves 9 dB holes between beams, so it needs 3-bit shifters, which means 96 switches.</aside>
+</section>
+
+<section id="spacing" data-transition="fade" style="background:#F3F0E8;color:#0D1B2A;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">Spacing sweep: λ/4 to λ</h2>
+<div style="display:flex;gap:48px;flex:1;align-items:center">
+<div style="width:1100px;background:#FBFAF6;border:2px solid #E2DDD0;border-radius:24px;padding:20px">
+<img src="../../results/ura_spacing_doa.png" alt="Beam width, worst leakage and MUSIC error versus element spacing for the 2x2 and 4x4" style="width:100%;height:580px;object-fit:contain">
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:6px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:56px;font-weight:600;color:#1F6E8C;line-height:1.1">∝ 1/d</p><p style="font-size:26px;line-height:1.4;color:#3A4A5C">error below λ/2 (λ/4: 0.27° measured, 0.29° predicted)</p></div>
+<div style="display:flex;flex-direction:column;gap:6px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:56px;font-weight:600;color:#C2410C;line-height:1.1">76–89%</p><p style="font-size:26px;line-height:1.4;color:#3A4A5C">failures from 0.75λ: grating lobes make it a coin toss</p></div>
+<div style="display:flex;flex-direction:column;gap:6px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:56px;font-weight:600;color:#1F6E8C;line-height:1.1">λ/2</p><p style="font-size:26px;line-height:1.4;color:#3A4A5C">the widest spacing that is always safe</p></div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6A7686">ura_spacing_sweep.m · TA request · λ/8 steps, 2×2 and 4×4</p>
+<aside>The TA asked us to sweep spacing from a quarter to a full wavelength. Closer than half a wavelength the beam spreads and the error grows as 1 over d, exactly on the prediction. From three quarters of a wavelength full-height grating lobes appear and direction finding fails most of the time. Half a wavelength is the widest spacing without that risk.</aside>
+</section>
+
+<section id="tolerance" data-transition="fade" style="background:#F3F0E8;color:#0D1B2A;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">How precisely must we build it?</h2>
+<div style="display:flex;gap:48px;flex:1;align-items:center">
+<div style="width:1100px;background:#FBFAF6;border:2px solid #E2DDD0;border-radius:24px;padding:20px">
+<img src="../../results/ura_spacing_mismatch.png" alt="Angle bias versus true azimuth for boards built off half-wavelength, and bias versus spacing error in millimetres" style="width:100%;height:580px;object-fit:contain">
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:28px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;background:#0D1B2A;color:#4CC9F0;padding:18px 24px;border-radius:14px">sin θ̂ = (d_built / d_assumed) · sin θ</p>
+<p style="font-size:26px;line-height:1.4;color:#3A4A5C">A spacing error gives a steady bias. Budget for ±1°:</p>
+<table style="width:100%;font-size:28px;color:#0D1B2A">
+<tr><th style="width:50%;text-align:left">Source at</th><th style="width:50%;text-align:right">Tolerance</th></tr>
+<tr><td>30°</td><td style="text-align:right">±0.78 mm</td></tr>
+<tr style="background:#EAE5D8"><td>45°</td><td style="text-align:right">±0.45 mm</td></tr>
+<tr><td>60°</td><td style="text-align:right">±0.26 mm</td></tr>
+</table>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6A7686">ura_spacing_tolerance.m · 0.40–0.60λ in 0.02λ steps</p>
+<aside>If the board is built slightly off half a wavelength but the software assumes half a wavelength, every estimate is biased by a predictable amount, growing toward the edges. The formula and the simulation agree exactly. To stay within one degree at 45 degrees we need the antennas within 0.45 millimetres: easy if they are on one PCB, hard if hand-mounted. Alternatively measure the real spacing and put it in the software.</aside>
+</section>
+
+<section id="tapering" data-transition="fade" style="background:#f3f0e8">
+  <p id="e1-1c6ymln" style="position:absolute; bottom:64px; left:128px; width:1664px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; color:#6a7686">ura_4x4_tapering.m · not possible on a 2×2 (one element per edge)</p>
+  <h2 id="pe879fe11407cr0-368df1f5" style="position:absolute; top:128px; left:50%; width:1664px; font-family:'Space Grotesk', Arial, sans-serif; font-size:72px; font-weight:700; line-height:1.1; color:#0d1b2a; transform:translateX(-50%)">Amplitude tapering on the 4×4</h2>
+  <div id="pe879fe11407cr1-368df1f5" style="position:absolute; top:247px; left:128px; width:1664px; height:673px; display:flex; flex-direction:row; gap:32px">
+    <div style="display:flex; flex-direction:column; gap:20px; flex:1">
+      <div style="display:flex; flex-direction:column; padding:16px; background:#fbfaf6; border:2px solid #e2ddd0; border-radius:24px">
+        <img src="../../results/ura4x4_tapering_patterns.png" alt="4x4 beam patterns with uniform, Hamming, Taylor and Chebyshev weighting, broadside and steered to 30 degrees" style="height:380px; object-fit:contain">
+      </div>
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:28px; line-height:1.4; color:#3a4a5c">Sidelobes: <span style="color:#0d1b2a"><b>−11.3 dB</b></span> uniform → <span style="color:#0d1b2a"><b>−25</b></span> Taylor → <span style="color:#0d1b2a"><b>−30</b></span> Chebyshev, for a wider main beam.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:20px; flex:1">
+      <div style="display:flex; flex-direction:column; padding:16px; background:#fbfaf6; border:2px solid #e2ddd0; border-radius:24px">
+        <img src="../../results/ura4x4_tapering_weak_source.png" alt="Scan with a strong source at 0 degrees and a weak source 20 dB down at 65 degrees, for each weighting and MUSIC" style="height:380px; object-fit:contain">
+      </div>
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:28px; line-height:1.4; color:#3a4a5c">A source <span style="color:#0d1b2a"><b>20 dB weaker</b></span> is hidden by uniform sidelobes, visible with a taper, and pinned exactly by MUSIC.</p>
+    </div>
+  </div>
+  <aside>Tapering means turning down the outer antennas so the beam has lower sidelobes. On the 4 by 4, Chebyshev weighting takes the first sidelobe from minus 11 to minus 30 dB, at the cost of a wider beam. It helps reveal a weak source next to a strong one, but MUSIC finds both exactly without any taper. So tapering is a tool for the steered beam, not for direction finding. A 2 by 2 cannot be tapered: every element is an edge element.</aside>
+</section>
+
+<section id="vivaldi" data-transition="fade" style="background:#F3F0E8;color:#0D1B2A;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">Does the antenna type matter?</h2>
+<div style="display:flex;gap:48px;flex:1;align-items:center">
+<div style="width:1100px;background:#FBFAF6;border:2px solid #E2DDD0;border-radius:24px;padding:20px">
+<img src="../../results/ura_vivaldi_doa.png" alt="MUSIC error versus azimuth and elevation, ideal elements against simulated Vivaldi elements" style="width:100%;height:580px;object-fit:contain">
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:32px">
+<p style="font-size:28px;line-height:1.45;color:#3A4A5C">Full EM model of a Vivaldi element (Antenna Toolbox), dropped into the 2×2.</p>
+<div style="display:flex;flex-direction:column;gap:6px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:56px;font-weight:600;color:#1F6E8C;line-height:1.1">±30°</p><p style="font-size:26px;line-height:1.4;color:#3A4A5C">same as ideal antennas: 0.13–0.17°</p></div>
+<div style="display:flex;flex-direction:column;gap:6px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:56px;font-weight:600;color:#C2410C;line-height:1.1">2×</p><p style="font-size:26px;line-height:1.4;color:#3A4A5C">error at ±45°, where the element is up to 7.7 dB weaker</p></div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6A7686">ura_vivaldi.m · 20 dB SNR · the array maths is unchanged; only the element pattern differs</p>
+<aside>The direction-finding maths depends on antenna positions, not antenna type. To check, we simulated a real Vivaldi element with the full electromagnetic solver and put four of them in the array. Within plus or minus 30 degrees nothing changes. Toward the edges the element itself gets weaker, so the error doubles there. The same will be true of our patches, so wide angles will be the weak spot.</aside>
+</section>
+
+<section id="methodbreak" data-transition="fade" style="background:#0D1B2A;color:#F3F0E8;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">Where each method breaks</h2>
+<div style="display:flex;gap:32px;flex:1">
+<div style="flex:1;display:flex;flex-direction:column;gap:20px">
+<div style="background:#FBFAF6;border-radius:24px;padding:16px">
+<img src="../../results/method_comparison_snapshots.png" alt="On the 2x2: error and resolution versus number of snapshots for beamforming, MVDR and MUSIC" style="width:100%;height:300px;object-fit:contain">
+</div>
+<p style="font-size:28px;line-height:1.4;color:#C9D6E3"><b style="color:#F3F0E8">Few samples:</b> MVDR is worst (6.5° at 4 snapshots). Two sources 20° apart need ~50 snapshots for MUSIC; MVDR never gets there at 10 dB.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px">
+<div style="background:#FBFAF6;border-radius:24px;padding:16px">
+<img src="../../results/method_comparison_correlation.png" alt="On the 2x2: fraction resolved versus source correlation, with and without forward-backward averaging" style="width:100%;height:300px;object-fit:contain">
+</div>
+<p style="font-size:28px;line-height:1.4;color:#C9D6E3"><b style="color:#F3F0E8">Echoes:</b> MVDR starts failing at 0.5 correlation; MUSIC holds to 0.95. Exact echo + FB: MUSIC 92%, MVDR 57%.</p>
+</div>
+</div>
+<div style="display:flex;gap:20px;align-items:center;background:#16304A;border-radius:20px;padding:24px 36px">
+<div style="flex:none;width:44px;height:44px;border-radius:50%;border:5px solid #F4A261"></div>
+<p style="font-size:28px;line-height:1.4;flex:1">MUSIC told 1 source when there are 2: <b>0%</b>. Told 3: still <b>91%</b>. When unsure, guess high.</p>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#8FA3B8">ura_method_comparison.m · our 2×2 · two-source pairs on a diagonal · 100 trials per point</p>
+<aside>We stress-tested the three methods on our 2 by 2, one condition at a time. With very few samples MVDR suffers most, because it inverts a poorly estimated matrix. Two sources 20 degrees apart need about 50 snapshots for MUSIC; MVDR cannot separate them at 10 dB at all. Correlated sources, like an echo, hurt MVDR from about 0.5 correlation, while MUSIC holds to 0.95; at an exact echo both need forward-backward averaging, which brings MUSIC back to 92 percent. And MUSIC's one weakness: tell it too few sources and it fails completely, but overestimating is nearly harmless.</aside>
+</section>
+
+<section id="proscons" data-transition="fade" style="background:#F3F0E8;color:#0D1B2A;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">Pros and cons, from our own 2×2 sims</h2>
+<table style="width:100%;font-size:26px;color:#0D1B2A">
+<tr><th style="width:24%;text-align:left">Condition</th><th style="width:17%;text-align:left">Beamforming</th><th style="width:17%;text-align:left">MVDR</th><th style="width:17%;text-align:left">MUSIC</th><th style="width:25%;text-align:left">Backed by</th></tr>
+<tr><td>Closest pair, 20 dB</td><td>80°</td><td>20°</td><td><b>8°</b></td><td style="color:#6A7686">resolution sweep</td></tr>
+<tr style="background:#EAE5D8"><td>4 snapshots, 1 source</td><td><b>3.9°</b></td><td>6.5°</td><td><b>3.9°</b></td><td style="color:#6A7686">snapshot sweep</td></tr>
+<tr><td>Echo, correlation 0.99</td><td>0%</td><td>5%</td><td><b>78%</b></td><td style="color:#6A7686">correlation sweep</td></tr>
+<tr style="background:#EAE5D8"><td>Exact echo + FB</td><td>1%</td><td>57%</td><td><b>92%</b></td><td style="color:#6A7686">correlation sweep</td></tr>
+<tr><td>5° path mismatch</td><td>0%</td><td>50%</td><td><b>65%</b></td><td style="color:#6A7686">robustness test</td></tr>
+<tr style="background:#EAE5D8"><td>Wrong source count</td><td><b>not needed</b></td><td><b>not needed</b></td><td>0% if too few</td><td style="color:#6A7686">robustness test</td></tr>
+<tr><td>One detector, 2 sources</td><td>never</td><td>30°</td><td><b>10°</b></td><td style="color:#6A7686">power-only sim</td></tr>
+<tr style="background:#EAE5D8"><td>Steers a transmit beam</td><td><b>yes</b></td><td>not with 2-bit</td><td>no</td><td style="color:#6A7686">find-then-steer sim</td></tr>
+</table>
+<div style="display:flex;gap:24px">
+<p style="flex:1;font-size:26px;line-height:1.4;background:#0D1B2A;color:#F3F0E8;padding:20px 28px;border-radius:16px"><b style="color:#4CC9F0">MUSIC</b> finds the direction.</p>
+<p style="flex:1;font-size:26px;line-height:1.4;background:#0D1B2A;color:#F3F0E8;padding:20px 28px;border-radius:16px"><b style="color:#8FA3B8">Beamforming</b> checks it and steers.</p>
+<p style="flex:1;font-size:26px;line-height:1.4;background:#0D1B2A;color:#F3F0E8;padding:20px 28px;border-radius:16px"><b style="color:#F4A261">MVDR</b> is the paper’s middle comparison.</p>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6A7686">ura_method_comparison.m · ura_power_only_doa.m · ura_find_then_steer.m · 2×2 · 100 trials per point · bold = best in row</p>
+<aside>Each row is one condition on our 2 by 2, with the numbers from our own simulations. Beamforming ties MUSIC with very few samples and is the only one that also steers our transmit beam, but it cannot separate anything inside its 60 degree beam. MVDR is sharper but the most fragile: few samples and echoes hurt it first. MUSIC wins everywhere else, including on our one-detector hardware. Its one real weakness is that it needs the number of sources, and telling it too many is nearly harmless. Path errors hurt everything on a 2 by 2, which is why calibration is in our test plan. So MUSIC finds the direction, beamforming checks it and steers, and MVDR stays as the middle comparison in the paper.</aside>
+</section>
+
+<section id="evidence" data-transition="fade" style="background:#F3F0E8;color:#0D1B2A;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">The evidence</h2>
+<div style="display:flex;gap:28px;flex:1">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<div style="background:#FBFAF6;border:2px solid #E2DDD0;border-radius:20px;padding:14px">
+<img src="../../results/method_comparison_resolution.png" alt="On the 2x2: fraction of trials resolving two sources versus separation at 0, 10 and 20 dB for beamforming, MVDR and MUSIC" style="width:100%;height:470px;object-fit:contain">
+</div>
+<p style="font-size:26px;line-height:1.4;color:#3A4A5C"><b style="color:#0D1B2A">Resolution:</b> beamforming needs 80° at any SNR; MUSIC reaches 8° at 20 dB.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<div style="background:#FBFAF6;border:2px solid #E2DDD0;border-radius:20px;padding:14px">
+<img src="../../results/method_comparison_robustness.png" alt="On the 2x2. Left: MUSIC resolution when told 1 to 3 sources, beside MVDR and beamforming. Right: resolution versus uncalibrated phase spread" style="width:100%;height:470px;object-fit:contain">
+</div>
+<p style="font-size:26px;line-height:1.4;color:#3A4A5C"><b style="color:#0D1B2A">Robustness:</b> MUSIC fails if told too few sources; path errors hurt both, so we calibrate.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6A7686">ura_method_comparison.m parts 1, 4, 5 · our 2×2 · snapshots and echoes: see “Where each method breaks”</p>
+<aside>Left: resolution on our 2 by 2, one panel per SNR. Beamforming only separates two sources about 80 degrees apart, more than its beam width, whatever the signal strength. MVDR and MUSIC sharpen with SNR, and MUSIC is about two and a half times sharper than MVDR. Right: robustness. MUSIC told only one source when there are two fails completely; told three, it still works 91 percent of the time. As uncalibrated phase errors grow both drop quickly, MUSIC a little more slowly at small errors. On a 2 by 2 with only four antennas there is little redundancy, which is why calibration matters so much.</aside>
+</section>
+
+<section id="hardware" data-transition="fade" style="background:#0D1B2A;color:#F3F0E8;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:64px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">The signal chain</h2>
+<div style="display:flex;align-items:center;gap:20px">
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;align-items:center;background:#13263A;border:2px solid #4CC9F0;border-radius:20px;padding:36px 20px">
+<div style="flex:none;width:64px;height:64px;border-radius:50%;border:5px solid #4CC9F0"></div>
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:34px;font-weight:700;text-align:center">4 patch antennas</h3>
+<p style="font-size:24px;color:#C9D6E3;text-align:center">2×2, 25.8 mm</p>
+</div>
+<div style="flex:none;width:56px;height:4px;background:#4CC9F0;align-self:center"></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;align-items:center;background:#13263A;border:2px solid #F4A261;border-radius:20px;padding:36px 20px">
+<div style="flex:none;width:64px;height:64px;border-radius:50%;border:5px solid #F4A261"></div>
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:34px;font-weight:700;text-align:center">4 phase shifters</h3>
+<p style="font-size:24px;color:#C9D6E3;text-align:center">2-bit, switched lines</p>
+</div>
+<div style="flex:none;width:56px;height:4px;background:#4CC9F0;align-self:center"></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;align-items:center;background:#13263A;border:2px solid #4CC9F0;border-radius:20px;padding:36px 20px">
+<div style="flex:none;width:64px;height:64px;border-radius:50%;border:5px solid #4CC9F0"></div>
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:34px;font-weight:700;text-align:center">Combiner</h3>
+<p style="font-size:24px;color:#C9D6E3;text-align:center">4 → 1</p>
+</div>
+<div style="flex:none;width:56px;height:4px;background:#4CC9F0;align-self:center"></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;align-items:center;background:#13263A;border:2px solid #4CC9F0;border-radius:20px;padding:36px 20px">
+<div style="flex:none;width:64px;height:64px;border-radius:50%;border:5px solid #4CC9F0"></div>
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:34px;font-weight:700;text-align:center">Power detector</h3>
+<p style="font-size:24px;color:#C9D6E3;text-align:center">AD8318</p>
+</div>
+<div style="flex:none;width:56px;height:4px;background:#4CC9F0;align-self:center"></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;align-items:center;background:#13263A;border:2px solid #7BD389;border-radius:20px;padding:36px 20px">
+<div style="flex:none;width:64px;height:64px;border-radius:50%;border:5px solid #7BD389"></div>
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:34px;font-weight:700;text-align:center">STM32</h3>
+<p style="font-size:24px;color:#C9D6E3;text-align:center">NUCLEO-F446RE</p>
+</div>
+</div>
+<div style="display:flex;gap:32px">
+<div style="flex:1;display:flex;gap:24px;align-items:center;background:#16304A;border-radius:20px;padding:32px 40px">
+<div style="flex:none;width:56px;height:56px;border-radius:50%;border:5px solid #F4A261"></div>
+<p style="font-size:30px;line-height:1.4;color:#F3F0E8;flex:1">The STM32 flips <b>16 RF switches</b> to set each antenna’s phase. The beam moves in microseconds, with nothing mechanical.</p>
+</div>
+<div style="flex:1;display:flex;gap:24px;align-items:center;background:#16304A;border-radius:20px;padding:32px 40px">
+<div style="flex:none;width:56px;height:56px;border-radius:50%;border:5px solid #4CC9F0"></div>
+<p style="font-size:30px;line-height:1.4;color:#F3F0E8;flex:1">The same board both <b>listens</b> (finds the direction) and <b>points</b> (steers the beam).</p>
+</div>
+</div>
+<aside>Left to right: four patch antennas, one phase shifter behind each, a combiner that adds the four signals into one, a power detector that turns RF power into a voltage, and an STM32 that reads that voltage and sets the switches. Changing the switches changes the phases, which moves the beam electronically.</aside>
+</section>
+
+<section id="tradeoff" data-transition="fade" style="background:#0D1B2A;color:#F3F0E8;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">Three ways to build it</h2>
+<div style="display:flex;gap:32px;flex:1">
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;background:#13263A;border-radius:20px;padding:44px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:40px;font-weight:700">Butler matrix</h3>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:56px;font-weight:600;color:#8FA3B8">~$116</p>
+<p style="font-size:28px;line-height:1.45;color:#C9D6E3">A fixed network of couplers: a few preset beams.</p>
+<p style="font-size:28px;line-height:1.45;color:#F4A261">No beam straight ahead on a 2×2; 8 boards at 4×4</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;background:#13263A;border:3px solid #4CC9F0;border-radius:20px;padding:44px">
+<p style="font-size:24px;font-weight:600;color:#0D1B2A;background:#4CC9F0;padding:6px 20px;border-radius:30px;width:220px;text-align:center">OUR CHOICE</p>
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:40px;font-weight:700">Switched delay lines</h3>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:56px;font-weight:600;color:#4CC9F0">~$124</p>
+<p style="font-size:28px;line-height:1.45;color:#C9D6E3">RF switches pick longer or shorter traces per antenna: 0/90/180/270°.</p>
+<p style="font-size:28px;line-height:1.45;color:#7BD389">Any beam the bits allow, simple to make in-house</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px;background:#13263A;border-radius:20px;padding:44px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:40px;font-weight:700">4 coherent receivers</h3>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:56px;font-weight:600;color:#8FA3B8">~$1,122</p>
+<p style="font-size:28px;line-height:1.45;color:#C9D6E3">One radio per antenna: the textbook way to run MUSIC.</p>
+<p style="font-size:28px;line-height:1.45;color:#F4A261">About 10× over budget</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#8FA3B8">Trade study prices, Oct 2 (before in-house PCBs, excluding tax and shipping). In-house boards now bring the build to $37–98 all-in.</p>
+<aside>We compared three back ends. A Butler matrix is cheapest but only gives fixed beams, and on a 2 by 2 none points straight ahead. Four coherent receivers is the textbook way to run MUSIC, but at about 1,100 dollars it is ten times our budget. Switched delay lines cost about the same as a Butler, give any beam the phase bits allow, and we can make the boards ourselves. Later in the deck we show how we still get MUSIC without the receivers.</aside>
+</section>
+
+<section id="shifter" data-transition="fade" style="background:#F3F0E8;color:#0D1B2A;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">The phase shifter: longer trace, later wave</h2>
+<div style="position:relative;width:1664px;height:250px">
+<svg aria-label="Two-stage switched-line phase shifter: each stage has two switches choosing a short reference line or a longer delay line" style="position:absolute;left:0px;top:0px;width:1664px;height:250px" width="1664" height="250" viewBox="0 0 1664 250">
+<g stroke="#0D1B2A" stroke-width="5" fill="none" stroke-linecap="round">
+<line x1="20" y1="125" x2="150" y2="125"/>
+<line x1="230" y1="125" x2="290" y2="60"/><line x1="290" y1="60" x2="610" y2="60"/><line x1="610" y1="60" x2="670" y2="125"/>
+<line x1="750" y1="125" x2="890" y2="125"/>
+<line x1="970" y1="125" x2="1030" y2="60"/><line x1="1030" y1="60" x2="1350" y2="60"/><line x1="1350" y1="60" x2="1410" y2="125"/>
+<line x1="1490" y1="125" x2="1644" y2="125"/>
+</g>
+<g stroke="#C2410C" stroke-width="5" fill="none" stroke-linecap="round">
+<path d="M230 125 L290 190 L360 190 L380 230 L420 150 L460 230 L500 150 L540 230 L560 190 L610 190 L670 125"/>
+<path d="M970 125 L1030 190 L1060 190 L1080 235 L1110 150 L1140 235 L1170 150 L1200 235 L1230 150 L1260 235 L1290 150 L1310 190 L1350 190 L1410 125"/>
+</g>
+<g fill="#1F6E8C"><rect x="150" y="95" width="80" height="60" rx="10"/><rect x="670" y="95" width="80" height="60" rx="10"/><rect x="890" y="95" width="80" height="60" rx="10"/><rect x="1410" y="95" width="80" height="60" rx="10"/></g>
+</svg>
+<p style="position:absolute;left:0px;top:150px;width:150px;font-size:24px;color:#3A4A5C">antenna</p>
+<p style="position:absolute;left:1500px;top:150px;width:164px;font-size:24px;color:#3A4A5C">to combiner</p>
+<p style="position:absolute;left:300px;top:0px;width:320px;font-size:24px;color:#0D1B2A;text-align:center">reference 5.0 mm</p>
+<p style="position:absolute;left:1040px;top:0px;width:320px;font-size:24px;color:#0D1B2A;text-align:center">reference 5.0 mm</p>
+</div>
+<div style="display:flex;gap:40px;flex:1;align-items:stretch">
+<div style="width:640px;display:flex;flex-direction:column;gap:20px;justify-content:center">
+<p style="font-size:30px;line-height:1.4"><span style="color:#C2410C"><b>Stage 1:</b></span> +6.9 mm → <b>+90°</b></p>
+<p style="font-size:30px;line-height:1.4"><span style="color:#C2410C"><b>Stage 2:</b></span> +13.8 mm → <b>+180°</b></p>
+<p style="font-size:30px;line-height:1.4">50 Ω trace: <b>3.26 mm</b> on 1.6 mm FR4</p>
+<p style="font-size:30px;line-height:1.4">Phase within <b>7°</b> across 5.725–5.875 GHz</p>
+<p style="font-size:30px;line-height:1.4">Loss <b>~3 dB</b> per antenna (4 switches)</p>
+</div>
+<div style="flex:1;background:#FBFAF6;border:2px solid #E2DDD0;border-radius:24px;padding:20px">
+<img src="../../results/phase_shifter_sparams.png" alt="Simulated phase, S21 loss and S11 reflection of the four phase states from 5 to 6.6 GHz" style="width:100%;height:100%;object-fit:contain">
+</div>
+</div>
+<aside>Each antenna gets a 2-bit phase shifter: two stages, each with a pair of RF switches choosing a short reference trace or a longer one. On 1.6 mm FR4 the wave travels at about 0.53 times light speed, so a quarter wave is 6.9 mm: that extra length adds 90 degrees, and 13.8 mm adds 180. Together they give 0, 90, 180 and 270. RF Toolbox simulation: phases within 7 degrees across the band, about 3 dB loss. The 90 and 270 states reflect more than we would like, minus 8 dB, which depends on the switch's real data, so we will check it on the VNA.</aside>
+</section>
+
+<section id="gain" data-transition="fade" style="background:#F3F0E8;color:#0D1B2A;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">Against the TA’s targets</h2>
+<div style="display:flex;gap:56px;flex:1;align-items:center">
+<table style="width:860px;font-size:30px;color:#0D1B2A">
+<tr><th style="width:40%;text-align:left">Target</th><th style="width:30%;text-align:right">2×2, 2-bit</th><th style="width:30%;text-align:right">4×4, 3-bit</th></tr>
+<tr><td>Dip between beams ≤ 3 dB</td><td style="text-align:right">1.3 dB, pass</td><td style="text-align:right">0.85 dB, pass</td></tr>
+<tr style="background:#EAE5D8"><td>Array gain</td><td style="text-align:right">6.0 dB</td><td style="text-align:right">12.0 dB</td></tr>
+<tr><td>Directivity (ideal)</td><td style="text-align:right">7.1 dBi</td><td style="text-align:right">13.5 dBi</td></tr>
+<tr style="background:#EAE5D8"><td>Realised gain ≈ 10 dB</td><td style="text-align:right">~8.5 dBi, short</td><td style="text-align:right">~13 dBi, pass</td></tr>
+</table>
+<div style="flex:1;display:flex;flex-direction:column;gap:28px">
+<div style="background:#0D1B2A;color:#F3F0E8;border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:16px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;letter-spacing:3px;color:#4CC9F0">HAND-DERIVED, MATCHES NUMERIC</p>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;line-height:1.5">D = 4 / (1 + 2 sin kd/kd + sin(√2 kd)/(√2 kd))</p>
+<p style="font-size:28px;color:#C9D6E3">= 7.08 dBi at d = λ/2 (MATLAB: 7.07)</p>
+</div>
+<p style="font-size:28px;line-height:1.45;color:#3A4A5C">Realised gain assumes a 6 dBi patch and our simulated ~3 dB switch loss. The open question for the TA: accept ~8.5 dBi on the 2×2, or plan the 4×4.</p>
+</div>
+</div>
+<aside>The TA set two targets: no more than 3 dB dip anywhere we need coverage, and about 10 dB of gain. The 2 by 2 passes the dip test easily at 1.3 dB. On gain, the array gives 6 dB, the patch adds about 6, and switches and combiner take about 3.5 back, so roughly 8.5 dBi: short of 10. The 4 by 4 with 3-bit gets about 13. I derived the 2 by 2 directivity by hand; it matches MATLAB's numerical integration within 0.02 dB at every spacing.</aside>
+</section>
+
+<section id="calibration" data-transition="fade" style="background:#F3F0E8;color:#0D1B2A;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:44px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">Real cables aren’t equal. One calibration fixes it.</h2>
+<div style="display:flex;gap:48px;flex:1;align-items:center">
+<div style="width:520px;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<p style="font-size:28px;color:#3A4A5C">10° phase mismatch between paths</p>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:80px;font-weight:600;color:#C2410C;line-height:1">5.1°</p>
+<p style="font-size:28px;color:#3A4A5C">error, 37% of trials way off</p>
+</div>
+<div style="width:60px;height:80px;background:#1F6E8C;clip-path:polygon(30% 0,70% 0,70% 55%,100% 55%,50% 100%,0 55%,30% 55%)"></div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<p style="font-size:28px;color:#3A4A5C">after one reading with the beacon straight ahead</p>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:80px;font-weight:600;color:#1F6E8C;line-height:1">0.16°</p>
+<p style="font-size:28px;color:#3A4A5C">at every error level we tried</p>
+</div>
+</div>
+<div style="flex:1;background:#FBFAF6;border:2px solid #E2DDD0;border-radius:24px;padding:20px">
+<img src="../../results/ura_channel_errors.png" alt="Left: direction-finding error versus phase spread, uncalibrated and calibrated. Right: transmit steering loss across angles with the 2-bit shifter" style="width:100%;height:640px;object-fit:contain">
+</div>
+</div>
+<aside>Every real cable, connector, switch and solder joint adds its own small gain and phase. Just 2 degrees of mismatch already costs more accuracy than 20 dB of noise, and 10 degrees breaks it. The fix is cheap: put the beacon straight ahead, where every path should read the same, measure once, and divide each path's error out. That brings the error back to 0.16 degrees at every mismatch we tried. Calibration is now a step in our test plan. On the right: transmit steering with the real 2-bit states loses at most 1.3 dB.</aside>
+</section>
+
+<section id="bigidea" data-transition="fade" style="background:linear-gradient(135deg, #F4A261 0%, #E76F51 100%);color:#1A1208;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:48px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;letter-spacing:4px;color:#3A1D0C">THE TWIST</p>
+<h1 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:120px;font-weight:700;line-height:1.02;width:1500px">One power detector can do the job of four receivers.</h1>
+<p style="font-size:40px;line-height:1.4;color:#3A1D0C;width:1400px">Our cheap board only measures total power. We found a way to run MUSIC on it anyway.</p>
+<aside>Here is the catch with our cheap hardware. MUSIC normally needs four synchronized radio receivers, about 1,100 dollars. Our board has one power detector: it only ever gives one number, the total power for the current switch settings. The next slide shows how we get MUSIC out of it anyway, and our TA thinks this could become an IEEE paper.</aside>
+</section>
+
+<section id="poweronly" data-transition="fade" style="background:#0D1B2A;color:#F3F0E8;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">64 readings in, MUSIC out</h2>
+<div style="display:flex;align-items:center;gap:16px">
+<p style="font-size:28px;background:#13263A;border:2px solid #24405C;padding:18px 28px;border-radius:16px;text-align:center;flex:1">Step the 2-bit switches through <b>64 settings</b></p>
+<div style="flex:none;width:48px;height:4px;background:#4CC9F0;align-self:center"></div>
+<p style="font-size:28px;background:#13263A;border:2px solid #24405C;padding:18px 28px;border-radius:16px;text-align:center;flex:1">Each power reading = <b>one linear equation</b> in R</p>
+<div style="flex:none;width:48px;height:4px;background:#4CC9F0;align-self:center"></div>
+<p style="font-size:28px;background:#13263A;border:2px solid #24405C;padding:18px 28px;border-radius:16px;text-align:center;flex:1">Solve for the <b>13 unknowns</b> → rebuild R</p>
+<div style="flex:none;width:48px;height:4px;background:#4CC9F0;align-self:center"></div>
+<p style="font-size:28px;background:#4CC9F0;color:#0D1B2A;padding:18px 28px;border-radius:16px;text-align:center;flex:1"><b>Run MUSIC</b> as if we had 4 receivers</p>
+</div>
+<div style="display:flex;gap:44px;flex:1;align-items:center">
+<div style="width:1000px;background:#FBFAF6;border-radius:24px;padding:20px">
+<img src="../../results/power_only_snr.png" alt="Angle error versus SNR: one power detector (dashed) against four receivers (solid), for a random and a CW beacon" style="width:100%;height:440px;object-fit:contain">
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:4px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:64px;font-weight:600;white-space:nowrap;line-height:1.1;color:#4CC9F0">0.06°</p><p style="font-size:26px;color:#C9D6E3">one detector, 20 dB, CW beacon (4 receivers: 0.15°)</p></div>
+<div style="display:flex;flex-direction:column;gap:4px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:64px;font-weight:600;white-space:nowrap;line-height:1.1;color:#F4A261">2-bit</p><p style="font-size:26px;color:#C9D6E3">is the minimum: 1-bit sees only 7 of 13 unknowns</p></div>
+<div style="display:flex;flex-direction:column;gap:4px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:64px;font-weight:600;white-space:nowrap;line-height:1.1;color:#7BD389">0.07°</p><p style="font-size:26px;color:#C9D6E3">after a calibration that uses power readings only</p></div>
+</div>
+</div>
+<aside>The trick: each detector reading equals w-Hermitian R w, where w is the switch setting we chose. That is linear in the unknown R. Step through the 64 settings, stack 64 equations, solve by least squares, and R comes back. Phase-only switches can never see each antenna's power separately, only the sum, so there are 13 unknowns, not 16. Results: with a steady CW beacon, one detector beats four receivers, because it listens 64 times longer. 1-bit cannot do it: with only 0 and 180 degrees, the imaginary parts of R never appear. Calibration works from power readings alone. Next: a literature check and a real measurement.</aside>
+</section>
+
+<section id="pow2src" data-transition="fade" style="background:#0D1B2A;color:#F3F0E8;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">One detector, two transmitters</h2>
+<div style="display:flex;gap:48px;flex:1;align-items:center">
+<div style="width:1000px;background:#FBFAF6;border-radius:24px;padding:20px">
+<img src="../../results/power_only_two_source.png" alt="Fraction of trials resolving two sources versus separation, four receivers (solid) against one power detector (dashed)" style="width:100%;height:600px;object-fit:contain">
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:28px">
+<p style="font-size:26px;line-height:1.4;color:#C9D6E3">2×2, two CW sources on a diagonal, 20 dB. Smallest gap separated:</p>
+<table style="width:100%;font-size:28px;color:#F3F0E8">
+<tr><th style="width:40%;text-align:left">Method</th><th style="width:30%;text-align:right">4 receivers</th><th style="width:30%;text-align:right">1 detector</th></tr>
+<tr><td>MUSIC</td><td style="text-align:right">8°</td><td style="text-align:right">10°</td></tr>
+<tr style="background:#16304A"><td>MVDR</td><td style="text-align:right">20°</td><td style="text-align:right">30°</td></tr>
+<tr><td>Beamforming</td><td style="text-align:right">never</td><td style="text-align:right">never</td></tr>
+</table>
+<p style="font-size:26px;line-height:1.4;color:#C9D6E3">Key fix found along the way: solve for 13 unknowns, not 16. Condition number <b style="color:#4CC9F0">63 → 1.5</b>.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#8FA3B8">ura_power_only_doa.m · real phase-shifter states from phase_shifter_2bit.m · 100 trials per point</p>
+<aside>The one-detector method also handles two transmitters. MUSIC on the rebuilt matrix separates them from 10 degrees apart, almost as well as four real receivers at 8. MVDR loses some resolution because it needs a little diagonal loading on the rebuilt matrix. Getting here required one real insight: phase-only switches can never see each antenna's power on its own, only the sum. Solving for the 13 numbers we can actually see, instead of 16, took the problem from badly conditioned to well conditioned.</aside>
+</section>
+
+<section id="steer" data-transition="fade" style="background:#0D1B2A;color:#F3F0E8;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:32px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">Find with MUSIC, then steer</h2>
+<div style="display:flex;align-items:center;gap:14px">
+<p style="font-size:26px;background:#13263A;border:2px solid #24405C;padding:14px 22px;border-radius:14px;text-align:center;flex:1"><b>1 Listen</b><br>64 settings</p>
+<div style="flex:none;width:36px;height:3px;background:#4CC9F0;align-self:center"></div>
+<p style="font-size:26px;background:#13263A;border:2px solid #24405C;padding:14px 22px;border-radius:14px;text-align:center;flex:1"><b>2 Rebuild</b><br>R, calibrate</p>
+<div style="flex:none;width:36px;height:3px;background:#4CC9F0;align-self:center"></div>
+<p style="font-size:26px;background:#4CC9F0;color:#0D1B2A;padding:14px 22px;border-radius:14px;text-align:center;flex:1"><b>3 Find</b><br>MUSIC → angle</p>
+<div style="flex:none;width:36px;height:3px;background:#4CC9F0;align-self:center"></div>
+<p style="font-size:26px;background:#F4A261;color:#1A1208;padding:14px 22px;border-radius:14px;text-align:center;flex:1"><b>4 Steer</b><br>best of 64</p>
+<div style="flex:none;width:36px;height:3px;background:#4CC9F0;align-self:center"></div>
+<p style="font-size:26px;background:#13263A;border:2px solid #24405C;padding:14px 22px;border-radius:14px;text-align:center;flex:1"><b>5 Hold</b><br>repeat to track</p>
+</div>
+<div style="display:flex;gap:40px;flex:1;align-items:center">
+<div style="width:1080px;background:#FBFAF6;border-radius:24px;padding:16px">
+<img src="../../results/find_then_steer_example.png" alt="Left: MUSIC spectrum with a sharp peak on the beacon at 25 degrees. Right: the transmit beam of the chosen 2-bit setting next to a perfect phase shifter's beam" style="width:100%;height:440px;object-fit:contain">
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:26px;color:#F4A261;background:#13263A;padding:16px 20px;border-radius:12px">q* = argmax |Σ ĝₙ sₙ aₙ(θ̂)|</p>
+<div style="display:flex;flex-direction:column;gap:4px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:52px;font-weight:600;color:#4CC9F0">0.07°</p><p style="font-size:24px;color:#C9D6E3">MUSIC error over all targets</p></div>
+<div style="display:flex;flex-direction:column;gap:4px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:52px;font-weight:600;color:#7BD389">0.77 dB</p><p style="font-size:24px;color:#C9D6E3">average loss on target, same as the best possible 2-bit setting; worst board 2.0 dB</p></div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#8FA3B8">ura_find_then_steer.m · 2×2, one detector, 20 dB CW, 10° / 0.5 dB path errors · 36 targets × 50 boards</p>
+<aside>MUSIC finds the beacon but does not produce a beam. Steering is plain beamforming toward the angle it found. The STM32 already knows all 64 switch settings, so it simply picks the one that would put the most power toward that angle, through the calibrated path gains. In simulation, across 36 target directions and 50 random boards each, MUSIC was 0.07 degrees off on average, and the chosen setting was always the best one the 2-bit hardware can offer: 0.77 dB average loss compared with a perfect phase shifter, never worse than 2 dB, inside the TA's 3 dB limit. To actually transmit, the combiner port switches from the detector to a signal source; antennas are reciprocal, so the same setting points both ways.</aside>
+</section>
+
+<section id="budget" data-transition="fade" style="background:#F3F0E8;color:#0D1B2A;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">Under $100, all-in</h2>
+<div style="display:flex;gap:32px;align-items:stretch">
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#FBFAF6;border:2px solid #E2DDD0;border-radius:24px;padding:44px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;letter-spacing:3px;color:#1F6E8C">LEAN</p>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:88px;font-weight:600;line-height:1">$37</p>
+<p style="font-size:28px;line-height:1.4;color:#3A4A5C">Switches, connectors, small parts. Lab lends the rest.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#0D1B2A;color:#F3F0E8;border-radius:24px;padding:44px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;letter-spacing:3px;color:#4CC9F0">TYPICAL</p>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:88px;font-weight:600;line-height:1">$64</p>
+<p style="font-size:28px;line-height:1.4;color:#C9D6E3">Plus our own AD8318 power detector.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#FBFAF6;border:2px solid #E2DDD0;border-radius:24px;padding:44px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;letter-spacing:3px;color:#1F6E8C">BUY EVERYTHING</p>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:88px;font-weight:600;line-height:1">$98</p>
+<p style="font-size:28px;line-height:1.4;color:#3A4A5C">Plus the STM32 board and SMA cables.</p>
+</div>
+</div>
+<div style="display:flex;gap:20px;flex-wrap:wrap">
+<p style="font-size:26px;background:#EAE5D8;padding:12px 26px;border-radius:40px">20 × SKY13587 RF switch, $0.79</p>
+<p style="font-size:26px;background:#EAE5D8;padding:12px 26px;border-radius:40px">SMA edge connectors, 10-pack $8.69</p>
+<p style="font-size:26px;background:#EAE5D8;padding:12px 26px;border-radius:40px">AD8318 detector $25.60</p>
+<p style="font-size:26px;background:#EAE5D8;padding:12px 26px;border-radius:40px">NUCLEO-F446RE $18.82</p>
+<p style="font-size:26px;background:#EAE5D8;padding:12px 26px;border-radius:40px">PCBs and patches: in-house, $0</p>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6A7686">Totals include 8.25% tax and ~$7 shipping. Prices from DigiKey and Amazon, Oct 5. Full sheet: hardware/2x2-budget.xlsx</p>
+<aside>Because the PCBs and patch antennas are made in-house, the parts we buy are cheap. Three scenarios depending on what the lab can lend us: 37 dollars if we borrow the detector, cables and microcontroller; 64 if we buy the detector; 98 if we buy everything. All under the 100 dollar limit including tax and shipping.</aside>
+</section>
+
+<section id="scorecard" data-transition="fade" style="background:#0D1B2A;color:#F3F0E8;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:44px">
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">Where we stand: 18 simulations done</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+<div style="display:flex;gap:16px;align-items:center;background:#13263A;border-radius:14px;padding:14px 20px"><div style="flex:none;width:32px;height:32px;border-radius:50%;border:5px solid #7BD389"></div><p style="font-size:26px">One source, 2×2</p></div>
+<div style="display:flex;gap:16px;align-items:center;background:#13263A;border-radius:14px;padding:14px 20px"><div style="flex:none;width:32px;height:32px;border-radius:50%;border:5px solid #7BD389"></div><p style="font-size:26px">Angle sweep, 2×2 / 4×4</p></div>
+<div style="display:flex;gap:16px;align-items:center;background:#13263A;border-radius:14px;padding:14px 20px"><div style="flex:none;width:32px;height:32px;border-radius:50%;border:5px solid #7BD389"></div><p style="font-size:26px">SNR breakdown</p></div>
+<div style="display:flex;gap:16px;align-items:center;background:#13263A;border-radius:14px;padding:14px 20px"><div style="flex:none;width:32px;height:32px;border-radius:50%;border:5px solid #7BD389"></div><p style="font-size:26px">Two sources</p></div>
+<div style="display:flex;gap:16px;align-items:center;background:#13263A;border-radius:14px;padding:14px 20px"><div style="flex:none;width:32px;height:32px;border-radius:50%;border:5px solid #7BD389"></div><p style="font-size:26px">Multipath and fixes</p></div>
+<div style="display:flex;gap:16px;align-items:center;background:#13263A;border-radius:14px;padding:14px 20px"><div style="flex:none;width:32px;height:32px;border-radius:50%;border:5px solid #7BD389"></div><p style="font-size:26px">Grating lobes</p></div>
+<div style="display:flex;gap:16px;align-items:center;background:#13263A;border-radius:14px;padding:14px 20px"><div style="flex:none;width:32px;height:32px;border-radius:50%;border:5px solid #7BD389"></div><p style="font-size:26px">Tapering, 4×4</p></div>
+<div style="display:flex;gap:16px;align-items:center;background:#13263A;border-radius:14px;padding:14px 20px"><div style="flex:none;width:32px;height:32px;border-radius:50%;border:5px solid #7BD389"></div><p style="font-size:26px">Spacing λ/4 to λ</p></div>
+<div style="display:flex;gap:16px;align-items:center;background:#13263A;border-radius:14px;padding:14px 20px"><div style="flex:none;width:32px;height:32px;border-radius:50%;border:5px solid #7BD389"></div><p style="font-size:26px">Spacing tolerance</p></div>
+<div style="display:flex;gap:16px;align-items:center;background:#13263A;border-radius:14px;padding:14px 20px"><div style="flex:none;width:32px;height:32px;border-radius:50%;border:5px solid #7BD389"></div><p style="font-size:26px">Gain and coverage</p></div>
+<div style="display:flex;gap:16px;align-items:center;background:#13263A;border-radius:14px;padding:14px 20px"><div style="flex:none;width:32px;height:32px;border-radius:50%;border:5px solid #7BD389"></div><p style="font-size:26px">Vivaldi elements (EM)</p></div>
+<div style="display:flex;gap:16px;align-items:center;background:#13263A;border-radius:14px;padding:14px 20px"><div style="flex:none;width:32px;height:32px;border-radius:50%;border:5px solid #7BD389"></div><p style="font-size:26px">Phase shifter S-params</p></div>
+<div style="display:flex;gap:16px;align-items:center;background:#13263A;border-radius:14px;padding:14px 20px"><div style="flex:none;width:32px;height:32px;border-radius:50%;border:5px solid #7BD389"></div><p style="font-size:26px">Channel errors, calibration</p></div>
+<div style="display:flex;gap:16px;align-items:center;background:#13263A;border-radius:14px;padding:14px 20px"><div style="flex:none;width:32px;height:32px;border-radius:50%;border:5px solid #7BD389"></div><p style="font-size:26px">2-bit transmit steering</p></div>
+<div style="display:flex;gap:16px;align-items:center;background:#13263A;border-radius:14px;padding:14px 20px"><div style="flex:none;width:32px;height:32px;border-radius:50%;border:5px solid #7BD389"></div><p style="font-size:26px">BF vs MVDR vs MUSIC</p></div>
+<div style="display:flex;gap:16px;align-items:center;background:#13263A;border-radius:14px;padding:14px 20px"><div style="flex:none;width:32px;height:32px;border-radius:50%;border:5px solid #7BD389"></div><p style="font-size:26px">Snapshots and echoes</p></div>
+<div style="display:flex;gap:16px;align-items:center;background:#13263A;border-radius:14px;padding:14px 20px"><div style="flex:none;width:32px;height:32px;border-radius:50%;border:5px solid #4CC9F0"></div><p style="font-size:26px">One-detector MUSIC</p></div>
+<div style="display:flex;gap:16px;align-items:center;background:#13263A;border-radius:14px;padding:14px 20px"><div style="flex:none;width:32px;height:32px;border-radius:50%;border:5px solid #4CC9F0"></div><p style="font-size:26px">Power-only calibration</p></div>
+</div>
+<div style="display:flex;gap:24px">
+<div style="flex:1;display:flex;flex-direction:column;gap:6px;background:#16304A;border-radius:16px;padding:24px 32px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:44px;font-weight:600;color:#4CC9F0">100%</p><p style="font-size:24px;color:#C9D6E3">reproducible: fixed random seeds</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px;background:#16304A;border-radius:16px;padding:24px 32px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:44px;font-weight:600;color:#F4A261">0.02 dB</p><p style="font-size:24px;color:#C9D6E3">hand-derived theory vs simulation, worst gap</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px;background:#16304A;border-radius:16px;padding:24px 32px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:44px;font-weight:600;color:#7BD389">3</p><p style="font-size:24px;color:#C9D6E3">earlier team claims corrected with evidence</p></div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#8FA3B8">All MATLAB code, data and plots: github.com/abasheer-rion/ride-beamforming</p>
+<aside>Summary of where we stand. Eighteen simulation studies are done, covering direction finding, the array geometry, the antennas, the phase-shifter hardware, calibration, and the one-detector method. Every result is reproducible from fixed random seeds, every headline number was checked against a theoretical prediction, which caught several bugs in our own sims along the way and corrected three earlier claims. The hand-derived directivity formula matches the numerical result within 0.02 dB.</aside>
+</section>
+
+<section id="thanks" data-transition="fade" style="background:radial-gradient(circle at 20% 50%, #16304A 0%, #0D1B2A 60%);color:#F3F0E8;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;align-items:end;gap:36px">
+<svg aria-label="Concentric wavefronts" style="position:absolute;left:128px;top:240px;width:600px;height:600px" width="600" height="600" viewBox="0 0 600 600">
+<g fill="none" stroke="#4CC9F0" stroke-width="3">
+<circle cx="300" cy="300" r="60" stroke-opacity="0.9"/><circle cx="300" cy="300" r="120" stroke-opacity="0.6"/><circle cx="300" cy="300" r="180" stroke-opacity="0.4"/><circle cx="300" cy="300" r="240" stroke-opacity="0.22"/><circle cx="300" cy="300" r="296" stroke-opacity="0.1"/>
+</g>
+<circle cx="300" cy="300" r="22" fill="#F4A261"/>
+</svg>
+<h1 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:120px;font-weight:700;width:900px;text-align:right">Questions?</h1>
+<p style="font-size:32px;color:#C9D6E3;width:900px;text-align:right">Ayan Basheer · Dhruv Patel · Mamadou Balde</p>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;color:#4CC9F0;width:900px;text-align:right">github.com/abasheer-rion/ride-beamforming</p>
+<aside>Thank you. All code, data and plots are in the repo; every number in this deck can be regenerated from the MATLAB scripts with a fixed random seed.</aside>
+</section>
+
+</body></html>
