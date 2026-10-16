@@ -1,0 +1,15 @@
+Objective: Determine how unequal phase shifts and signal losses in the receiving paths affect beam patterns and port selection.
+
+Setup: Use the same ideal 2×2 array at 5.8 GHz with half-wavelength spacing. Keep noise off. Compare four cases:
+
+Case	                  Added phase errors across four paths          	Added path losses
+Ideal	                    None	                                            None
+Phase only                0°, +10°, −10°, +20°                            	None
+Amplitude only	          None                                            	0, 1, 2, 3 dB
+Both	                    Same phase errors                                	Same losses
+
+These are illustrative errors, not measured component specifications.
+
+Procedure: Sweep azimuth and elevation from −90° to +90° in 1° steps. Compare beam peak directions and powers. Then compare all four port powers for the source at 30° azimuth, 20° elevation. Also measure how often the selected port matches the ideal selection across a central angular grid, excluding ideal ties.
+
+Results to record: Beam-pattern changes, peak directions, output powers, and agreement with ideal port selection. The winning port may remain unchanged even when the pattern changes.

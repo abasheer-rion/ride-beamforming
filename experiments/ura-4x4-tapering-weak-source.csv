@@ -1,0 +1,16 @@
+weak_az_deg,method,weak_seen_at_az_deg,bias_deg,weak_peak_db
+60,"beamscan, uniform",NaN,NaN,NaN
+60,"beamscan, Taylor (nbar 2, -30 dB)",56.45,-3.55,-18.6738892374457
+60,"beamscan, Chebyshev -30 dB",58.8,-1.2,-19.2757955002381
+60,"beamscan, Chebyshev -40 dB",60.8,0.799999999999997,-19.5919871874586
+60,"MUSIC",60,0,-30.3020267438414
+65,"beamscan, uniform",NaN,NaN,NaN
+65,"beamscan, Taylor (nbar 2, -30 dB)",57.6,-7.4,-18.781070605981
+65,"beamscan, Chebyshev -30 dB",60.8,-4.2,-19.3308449236557
+65,"beamscan, Chebyshev -40 dB",64.6,-0.400000000000006,-19.5871253253512
+65,"MUSIC",65,0,-31.5321615816886
+70,"beamscan, uniform",NaN,NaN,NaN
+70,"beamscan, Taylor (nbar 2, -30 dB)",58.55,-11.45,-18.9212798182082
+70,"beamscan, Chebyshev -30 dB",62.8,-7.2,-19.4180493723057
+70,"beamscan, Chebyshev -40 dB",68.6,-1.40000000000001,-19.5999983229308
+70,"MUSIC",70,0,-27.2851174950412
