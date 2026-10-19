@@ -59,21 +59,30 @@ This report documents the first half of a project to find the direction of a 5.8
 \subsection{Objective}
 The objective is to extract as much information as possible from a small array of antennas at 5.8 GHz, for two purposes at once. The first is steering: determining where a signal is, so that a beam can be pointed at it. The second is signal detection: determining whether a signal is present, how strong it is, how many sources there are, and whether part of it is an echo. We want every limitation of this approach established in simulation, then confirmed or corrected on physical hardware, so that software can be designed for use in a specific scope. The scope we design toward is locating a beacon carried on a drone.
 
+\subsection{Expected outcomes}
+By the end of the project we expect to have:
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.1em]
+\item A 2x2 patch array at 5.8 GHz that finds the azimuth and elevation of a beacon, with measured error compared against the simulated error in Section~\ref{sec:one}.
+\item A beam steered toward the beacon with two bit phase shifters, with the measured loss toward the target compared against the simulated mean of 0.77 dB.
+\item Every limitation found in simulation (spacing, signal level, two sources, echoes, channel errors) confirmed or corrected on hardware.
+\item Measured values in place of the simulation assumptions, so that the software can be designed for a drone mounted beacon.
+\end{enumerate}
+
 \subsection{Why an array can find a direction}
 A wave from a distant source reaches each antenna at a slightly different time. The difference appears as a phase difference between neighbouring antennas. For antennas spaced $d$ apart and a source at angle $\theta$ from broadside, the phase step is
 \begin{equation}
 \Delta\varphi = 360^\circ\,\frac{d}{\lambda}\,\sin\theta ,
 \end{equation}
-which equals $180^\circ\sin\theta$ at half wavelength spacing. At 5.8 GHz the wavelength is $\lambda = c/f = 51.688$ mm and half wavelength spacing is 25.844 mm. A source 30 degrees off broadside therefore produces a 90 degree phase step. Measuring those phase steps reveals the angle, and applying the opposite phase steps before summing the signals points a beam at that angle.
+which equals $180^\circ\sin\theta$ at half wavelength spacing. At 5.8 GHz the wavelength is $\lambda = c/f = 51.688$ mm and half wavelength spacing is 25.844 mm. A source 30 degrees off broadside therefore produces a 90 degree phase step. Measuring those phase steps reveals the angle, and applying the opposite phase steps before summing the signals points a beam at that angle~\cite{vantrees}.
 
 \subsection{Antennas and hardware status}
-The antenna elements are patch antennas. Their patterns, and the array patterns built from them, were modelled with the MATLAB Antenna Toolbox, and the simulations use a patch model with 6 dBi element gain and a cosine pattern. A stand in for a tapered slot (Vivaldi) element was also simulated to see how a different element changes the results. The physical patch antennas are being produced by the antenna group and we are waiting on them. The remaining hardware is on hand as a proof of concept, so that the phase shifter board, detector and controller can be developed and tested while the antennas are completed. All results in this report are therefore from simulation.
+The antenna elements are patch antennas. Their patterns, and the array patterns built from them, were modelled with the MATLAB Antenna Toolbox~\cite{mw_antenna}, and the simulations use a patch model with 6 dBi element gain and a cosine pattern. A stand in for a tapered slot (Vivaldi) element was also simulated to see how a different element changes the results. The physical patch antennas are being produced by the antenna group and we are waiting on them. The remaining hardware is on hand as a proof of concept, so that the phase shifter board, detector and controller can be developed and tested while the antennas are completed. All results in this report are therefore from simulation.
 
 \subsection{Scope of this report}
-Three arrays are studied: a four element line, a 2x2 grid and a 4x4 grid. The 2x2 grid is the array we intend to build for the proof of concept. The 4x4 grid is the later target, once time and budget allow, and serves in this report as the reference for what additional elements would buy. A Butler matrix, a fixed passive network that forms beams without phase shifters, is outside the scope of the build. It is hypothetical for this project, but the simulations include it because it is a realistic alternative worth keeping in view.
+Three arrays are studied: a four element line, a 2x2 grid and a 4x4 grid. The 2x2 grid is the array we intend to build for the proof of concept. The 4x4 grid is simulated as a reference for what additional elements would buy. A Butler matrix~\cite{butler}, a fixed passive network that forms beams without phase shifters, is outside the scope of the build. It is hypothetical for this project, but the simulations include it because it is a realistic alternative worth keeping in view.
 
 \subsection{Organization}
-Section~\ref{sec:arrays} defines the arrays and algorithms. Section~\ref{sec:method} describes the simulation method. Section~\ref{sec:design} states the design parameters and the reasons for them. Section~\ref{sec:results} gives the simulation results. Section~\ref{sec:relate} relates the results to one another. Section~\ref{sec:hw} describes the hardware implementation and budget. Section~\ref{sec:limits} lists limitations and open items. Section~\ref{sec:concl} gives the conclusion, the roadmap and future work. The appendix lists every simulation run. The saved data tables are kept in a separate reference file and are not part of this report. Figures labelled as visualizations are plots we made from the saved results of our simulations. Figures labelled as simulation output are the plots produced directly by the simulation scripts.
+Section~\ref{sec:arrays} defines the arrays and algorithms. Section~\ref{sec:method} describes the simulation method. Section~\ref{sec:design} states the design parameters and the reasons for them. Section~\ref{sec:results} gives the simulation results. Section~\ref{sec:relate} relates the results to one another. Section~\ref{sec:hw} describes the hardware implementation and budget. Section~\ref{sec:limits} lists limitations and open items. Section~\ref{sec:concl} gives the conclusion, the roadmap, the final deliverables and future work. The appendix lists every simulation run. The saved data tables are kept in a separate reference file and are not part of this report. Figures labelled as visualizations are plots we made from the saved results of our simulations. Figures labelled as simulation output are the plots produced directly by the simulation scripts.
 
 \section{Arrays and Algorithms}\label{sec:arrays}
 \subsection{The three arrays}
@@ -106,14 +115,14 @@ The 2x2 array has two elements per axis, so its beam is more than twice as wide 
 \subsection{Algorithms}
 Each algorithm turns the measured signals into a direction estimate. They all start from the sample covariance matrix $\mathbf{R}$, which records how every antenna signal relates to every other.
 \begin{description}[leftmargin=1.2em,itemsep=0.2em]
-\item[Beamscan]. Points a beam at each candidate direction and reads the power. The peak is the estimate. Robust and simple, limited by the beam width.
-\item[MVDR] (minimum variance distortionless response). A beam that passes the look direction and suppresses power from elsewhere. Sharper than beamscan, but it inverts the covariance and becomes unreliable with few snapshots or strongly correlated sources.
-\item[MUSIC] (multiple signal classification). Splits the covariance into a signal subspace and a noise subspace and searches for directions orthogonal to the noise. Very sharp peaks and the best two source resolution, but it requires the number of sources as an input and fails on fully correlated echoes unless corrected.
-\item[Forward backward averaging.] Averages the covariance with its mirrored, conjugated copy, which restores rank when two sources are correlated, as with an echo. Costs nothing in hardware.
-\item[Spatial smoothing.] Splits a larger array into overlapping subarrays and averages their covariances, with the same purpose. It needs spare elements, so it is possible on the 4x4 array and not on the 2x2.
-\item[Power only reconstruction.] A single power detector is used with many phase shifter settings. The detected power at each setting is a known function of the covariance, so the covariance can be solved by least squares and then passed to MUSIC. This replaces four receivers with one detector.
+\item[Beamscan]~\cite{bartlett,krim}. Points a beam at each candidate direction and reads the power. The peak is the estimate. Robust and simple, limited by the beam width.
+\item[MVDR] (minimum variance distortionless response)~\cite{capon}. A beam that passes the look direction and suppresses power from elsewhere. Sharper than beamscan, but it inverts the covariance and becomes unreliable with few snapshots or strongly correlated sources.
+\item[MUSIC] (multiple signal classification)~\cite{schmidt}. Splits the covariance into a signal subspace and a noise subspace and searches for directions orthogonal to the noise. Very sharp peaks and the best two source resolution, but it requires the number of sources as an input and fails on fully correlated echoes unless corrected.
+\item[Forward backward averaging.] \cite{pillai} Averages the covariance with its mirrored, conjugated copy, which restores rank when two sources are correlated, as with an echo. Costs nothing in hardware.
+\item[Spatial smoothing.] \cite{shan} Splits a larger array into overlapping subarrays and averages their covariances, with the same purpose. It needs spare elements, so it is possible on the 4x4 array and not on the 2x2.
+\item[Power only reconstruction.] A single power detector is used with many phase shifter settings, following the covariance reconstruction used in hybrid beamforming receivers~\cite{liu}. Switched beam systems that compare received power between beams~\cite{maddio} are the closest low cost alternative. The detected power at each setting is a known function of the covariance, so the covariance can be solved by least squares and then passed to MUSIC. This replaces four receivers with one detector.
 \item[Find then steer.] A control loop: listen at 64 settings, rebuild the covariance, find the direction with MUSIC, steer to the nearest available phase state, and hold.
-\item[Calibration.] One measurement against a source at broadside measures the unequal phase and gain of the channels so that they can be removed in software.
+\item[Calibration.] \cite{mano} One measurement against a source at broadside measures the unequal phase and gain of the channels so that they can be removed in software.
 \end{description}
 The equations for each are given in Section~\ref{sec:method}.
 
@@ -121,7 +130,7 @@ The equations for each are given in Section~\ref{sec:method}.
 Every result in this report comes from the same procedure, implemented in MATLAB.\footnote{The scripts are in the matlab folder of the project repository, and the saved output tables are in the experiments folder. The main scripts are named ura\_method\_comparison, ura\_power\_only\_doa, ura\_find\_then\_steer, ura\_2x2\_switched\_line\_steering, ura\_2x2\_beam\_steering and ura\_spacing\_tolerance.} A steering vector for the true direction is built from the array geometry. Two hundred snapshots are generated by multiplying the steering vector by a random signal and adding complex Gaussian noise at a stated signal to noise ratio per antenna. The sample covariance matrix is formed, an estimator is run over a grid of directions, and the peak is refined to 0.0005 degrees. The estimated direction is compared with the truth. Seeds are fixed so every run can be repeated exactly.
 
 \subsection{Estimators}
-Let $\mathbf{R}$ be the sample covariance matrix, $\mathbf{R}=\frac{1}{K}\sum_k \mathbf{x}(k)\mathbf{x}(k)^{H}$, and $\mathbf{a}(\theta)$ the steering vector. The three estimators are
+Let $\mathbf{R}$ be the sample covariance matrix, $\mathbf{R}=\frac{1}{K}\sum_k \mathbf{x}(k)\mathbf{x}(k)^{H}$, and $\mathbf{a}(\theta)$ the steering vector. The three estimators are~\cite{krim,vantrees}
 \begin{equation}
 P_{\text{beam}}=\frac{\mathbf{a}^{H}\mathbf{R}\,\mathbf{a}}{\mathbf{a}^{H}\mathbf{a}},\qquad
 P_{\text{MVDR}}=\frac{1}{\mathbf{a}^{H}\mathbf{R}^{-1}\mathbf{a}},\qquad
@@ -154,7 +163,7 @@ Parameter & Choice & Reason \\
 \midrule
 Frequency & 5.8 GHz & Half wavelength spacing is 25.8 mm, which fits a small board, and the required parts exist at this band. \\
 Spacing & 0.5 wavelength & Grating lobes appear above 0.536 wavelength for a source at 60 degrees. Failures rise from 0 percent to 76 percent between 0.625 and 0.75 wavelength. \\
-Array & 2x2 built, 4x4 later & The 2x2 gives azimuth and elevation with four elements. The 4x4 is 4.9 times more accurate but needs 16 elements. \\
+Array & 2x2 & The 2x2 gives azimuth and elevation with four elements and fits the \$100 limit: \$37 to \$98 including tax and shipping (Table~\ref{tab:budget}). A 4x4 is 4.9 times more accurate but needs 16 elements, and with two bit shifters it leaves gaps of 9.3 dB between beams, so it would need three bit shifters: 96 switches and about \$300 in the proposal, three times the limit. The 4x4 is simulated for comparison only. \\
 Elements & Patch antennas & Modelled with the MATLAB Antenna Toolbox at 8.87 dBi broadside gain for the 2x2 array. Produced by the antenna group. \\
 Phase control & Two bit switched lines & Cheapest path to steering: about \$124 in the proposal, against about \$1,122 for two coherent receivers. A Butler matrix at about \$116 is a hypothetical alternative. \\
 Estimator & MUSIC with forward backward averaging & Best resolution in the comparison, and it recovers coherent echoes. \\
@@ -284,7 +293,7 @@ Real channels have unequal phase and gain. With an amplitude spread of 0.5 dB, u
 \simfig{ura_channel_errors}{0.92}{Direction error and steering loss with channel errors, with and without broadside calibration.}
 
 \subsection{Phase shifters, steering and the power detector}\label{sec:hwsim}
-The planned phase shifter is a switched line on FR 4 (dielectric constant 4.4, thickness 1.6 mm). The 50 ohm line is 3.257 mm wide with an effective permittivity of 3.506 and a guided wavelength of 27.60 mm. A 5 mm reference line, an 11.90 mm line for 90 degrees and an 18.80 mm line for 180 degrees give the four states in Table~\ref{tab:shifter}. The simulated phase errors are 3.28 degrees for state 1 and 3.50 degrees for state 3, loss is 2.7 to 3.5 dB, and states 1 and 3 are poorly matched at about minus 8 dB return loss. A line length error of 0.1 mm moves the 90 degree state by 1.30 degrees and the 270 degree state by 2.61 degrees.
+The planned phase shifter is a switched line~\cite{pozar} on FR 4 (dielectric constant 4.4, thickness 1.6 mm). The 50 ohm line is 3.257 mm wide with an effective permittivity of 3.506 and a guided wavelength of 27.60 mm. A 5 mm reference line, an 11.90 mm line for 90 degrees and an 18.80 mm line for 180 degrees give the four states in Table~\ref{tab:shifter}. The simulated phase errors are 3.28 degrees for state 1 and 3.50 degrees for state 3, loss is 2.7 to 3.5 dB, and states 1 and 3 are poorly matched at about minus 8 dB return loss. A line length error of 0.1 mm moves the 90 degree state by 1.30 degrees and the 270 degree state by 2.61 degrees.
 \begin{table}[H]
 \centering\small
 \caption{Simulated switched line states at 5.8 GHz.}\label{tab:shifter}
@@ -302,7 +311,7 @@ State & Phase (deg) & Phase error (deg) & Loss (dB) & Return loss (dB)\\
 \simfig{phase_shifter_sparams}{0.95}{Simulated scattering parameters of the four switched line states: phase, insertion loss and return loss across frequency, with the 5.8 GHz band shaded.}
 \simfig{phase_shifter_tolerance}{0.92}{Phase shifter tolerance to dielectric constant and line length error.}
 
-Steering by rounding each element phase to the nearest state costs 0.77 dB on average, across 50 directions with azimuth from minus 60 to 60 degrees at elevations of 0 and 20 degrees, and 1.44 dB at the worst angle on average. The steering loop of listening, rebuilding the covariance, finding the direction, steering and holding matches the best possible two bit choice exactly, so the loss is the price of four phase states and not of the direction estimate. MUSIC error after calibration averages 0.074 degrees.
+Steering by rounding each element phase to the nearest state~\cite{mailloux} costs 0.77 dB on average, across 50 directions with azimuth from minus 60 to 60 degrees at elevations of 0 and 20 degrees, and 1.44 dB at the worst angle on average. The steering loop of listening, rebuilding the covariance, finding the direction, steering and holding matches the best possible two bit choice exactly, so the loss is the price of four phase states and not of the direction estimate. MUSIC error after calibration averages 0.074 degrees.
 \simfig{find_then_steer_example}{0.92}{One pass of the find then steer loop on one direction.}
 \simfig{find_then_steer_loss}{0.95}{Steering loss across directions for the find then steer loop, calibrated and uncalibrated.}
 
@@ -321,6 +330,43 @@ A Vivaldi stand in element lowered the broadside gain to 6.70 dBi for the 2x2 ar
 \simfig{ura_vivaldi_element}{0.92}{Pattern of the Vivaldi stand in element.}
 \simfig{ura_vivaldi_arrays}{0.92}{2x2 and 4x4 arrays built from the Vivaldi stand in element.}
 \simfig{ura_vivaldi_doa}{0.92}{Direction finding error with the Vivaldi stand in element against the ideal element.}
+
+\subsection{Bandpass filter before the detector}\label{sec:filter}
+The AD8318 responds to anything from 1 MHz to 8 GHz, so without a filter it measures 2.4 GHz Wi-Fi as well as the beacon. If a low noise amplifier is placed before it, the detector also measures that amplifier's noise across its whole 0.5 to 8 GHz band. A bandpass filter between the amplifier and the detector removes both. It is designed on the same FR 4 board as the phase shifters, where a resonator has an unloaded quality factor of about 52. That loss sets the trade: the insertion loss rises roughly with the number of resonators divided by the bandwidth (Table~\ref{tab:filter}, Figure~\ref{fig:filterresp}).
+\begin{table}[H]
+\centering\small
+\caption{Simulated 0.1 dB Chebyshev~\cite{pozar} bandpass filters on FR 4, circuit model. Rejection is relative to the passband. Range is for a 0 dBm beacon with a 10 dB margin, as described in the text.}\label{tab:filter}
+\begin{tabular}{*{8}{>{\centering\arraybackslash}p{0.62in}}}
+\toprule
+Reso\-nators & Band\-width & Loss at 5.8 GHz & Rejection at 2.44 GHz & Rejection at 5.18 GHz & Noise bandwidth & Worst loss, $\varepsilon_r$ 4.2--4.7 & Range\\
+\midrule
+3 & 5\% & 5.2 dB & 86 dB & 30 dB & 379 MHz & 8.4 dB & 52 m\\
+3 & 10\% & 2.7 dB & 71 dB & 14 dB & 778 MHz & 3.0 dB & 36 m\\
+3 & 15\% & 1.8 dB & 61 dB & 5 dB & 1188 MHz & 1.9 dB & 29 m\\
+3 & 20\% & 1.3 dB & 54 dB & 1 dB & 1601 MHz & 1.4 dB & 25 m\\
+5 & 10\% & 5.8 dB & 131 dB & 36 dB & 529 MHz & 6.7 dB & 44 m\\
+None & & & & & & & 12 m\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{bandpass_filter_response}
+\caption{Simulation output. Transmission of three and five resonator filters at 5 to 20 percent bandwidth on FR 4, with the 5.8 GHz band shaded and the 2.4 and 5 GHz Wi-Fi bands marked.}\label{fig:filterresp}
+\end{figure}
+Every design rejects 2.4 GHz Wi-Fi by more than 50 dB, so three resonators are enough. No filter can remove Wi-Fi channels 149 to 165 (5.735 to 5.835 GHz), which lie inside our own band.
+
+The dielectric constant of FR 4 varies between boards. Over 4.2 to 4.7 the filter centre moves from 5.93 to 5.62 GHz. A 5 percent filter then loses up to 8.4 dB at 5.8 GHz, while a 10 percent filter changes by less than 0.4 dB.
+
+For range, the model places two PMA3-83LN+ amplifiers~\cite{pma3} (38 dB in total) before the filter, with a 0 dBm beacon, 2 dBi antennas, 6 dB array gain, 4 dB board loss, free space and a 10 dB margin. With that much amplifier gain, the noise floor is thermal noise in the filter bandwidth, not the detector. The filter lowers the floor from $-73$ dBm to $-83$ dBm and roughly triples the range, from 12 m to 36 m for the 10 percent design.
+\simfig{bandpass_filter_tolerance_range}{0.95}{Left: loss at 5.8 GHz against the actual FR 4 dielectric constant. Right: range with a 10 dB margin for each design, at the nominal and the worst dielectric constant.}
+
+A printed three resonator coupled line filter with 10 percent bandwidth was solved in an electromagnetic model with the MATLAB RF PCB Toolbox~\cite{mw_rfpcb}. The line widths are 2.18, 2.93, 2.93 and 2.18 mm, the gaps 0.29, 1.42, 1.42 and 0.29 mm, and each section is 6.59 mm long, after scaling the lengths by 0.922 to move the centre from about 5.35 GHz to 5.8 GHz. At 5.8 GHz the loss is 4.9 dB and the return loss 14.4 dB, with the lowest loss, 4.6 dB, at 5.85 GHz. This is about 2 dB worse than the circuit model and the passband is narrower, because the circuit model leaves out radiation and coupled line effects (Figure~\ref{fig:filterem}). The 0.29 mm end gaps are the tightest feature on the board and must be checked against what the mill can hold.
+\begin{figure}[H]
+\centering\includegraphics[width=0.7\textwidth]{bandpass_filter_em}
+\caption{Simulation output. Printed three resonator, 10 percent coupled line filter on 1.6 mm FR 4: electromagnetic model against the circuit model.}\label{fig:filterem}
+\end{figure}
+The chosen design is three resonators at about 10 percent bandwidth. It rejects 2.4 GHz Wi-Fi by 70 dB, loses about 3 dB in the circuit model and about 5 dB printed, and holds within 0.4 dB across the FR 4 spread.
+\openitem{Not modelled: the second passband of a coupled line filter near 11.6 GHz (the amplifier rolls off by 8 GHz, but the detector reads up to 8 GHz), the connectors, and the real board. The filter will be measured on the network analyzer.}
 
 \subsection{Butler matrix (hypothetical)}\label{sec:butler}
 A Butler matrix is not part of the planned build. It is included because it is a realistic alternative that could replace the phase shifters, and the simulations show what it would provide. It is a fixed passive network that turns four antenna signals into four beams, one per port, so that choosing the strongest port finds the quadrant of the source. For the 2x2 array a source at 30 degrees azimuth and 20 degrees elevation puts about 3.75 of a possible 4 into port 1, about 0.24 into port 2 and almost nothing into ports 3 and 4. With 1000 trials the correct port is chosen in essentially every trial down to minus 10 dB per antenna SNR, about 94 percent at minus 12 dB and about 39 percent at minus 20 dB (Figure~\ref{fig:butler}).\footnote{These percentages were read from the saved plot. No data file was written for this run.} With illustrative path errors of up to 20 degrees phase and 3 dB loss the winning port does not change. A Butler matrix gives a quadrant, not an angle, so it would complement the power method and not replace it. A version at 5.8 GHz would have to be designed from scratch, since earlier notes assumed 2.45 GHz.
@@ -356,10 +402,14 @@ One comparison does not line up fully. Listening 64 times longer would predict a
 
 \section{Hardware Implementation and Budget}\label{sec:hw}
 \subsection{Signal path}
-The planned signal path is: four 5.8 GHz patch antennas, SMA connectors and RG316 cable, one two bit switched line phase shifter per element built from SKY13587 switches, a combiner, an AD8318 power detector, and an STM32 NUCLEO F446RE that reads the detector and drives the 20 switch lines. A 5.8 GHz beacon is the test source. Phase shifter line lengths and board properties are those in Section~\ref{sec:hwsim}. The combiner has not been designed or simulated. The patch antennas come from the antenna group; the other hardware is on hand as a proof of concept.
+The planned signal path is: four 5.8 GHz patch antennas, SMA connectors and RG316 cable, one two bit switched line phase shifter per element built from SKY13587 switches~\cite{sky13587}, a combiner, a three resonator bandpass filter at 5.8 GHz (Section~\ref{sec:filter}), an AD8318 power detector~\cite{ad8318}, and an STM32 NUCLEO F446RE~\cite{nucleo} that reads the detector and drives the 16 switch control lines (four antennas, two bits each, two lines per bit). A 5.8 GHz beacon is the test source. Figure~\ref{fig:block} shows the path.
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{signal_chain_block_diagram.png}
+\caption{Block diagram of the planned signal path. Each antenna feeds a two bit switched line phase shifter: a 90 degree stage and a 180 degree stage, each a pair of RF switches choosing a reference trace or a longer delay line. Three two way Wilkinson combiners~\cite{pozar} sum the four paths into the AD8318 detector, whose output voltage the STM32 reads; the STM32 sets every switch. All RF parts are passive, so the same board transmits when a signal source drives the combiner port.}\label{fig:block}
+\end{figure} Phase shifter line lengths and board properties are those in Section~\ref{sec:hwsim}. The bandpass filter between the combiner and the detector is not drawn in the figure. The combiner has not been designed or simulated. The patch antennas come from the antenna group; the other hardware is on hand as a proof of concept.
 
 \subsection{Budget}
-The course limit is \$100. Parts follow the project spreadsheet, with prices from October 5, 8.25 percent tax and \$7 shipping. Printed circuit boards, patch antennas and the beacon cost nothing in the spreadsheet because they are supplied in house, by the antenna group or by the lab.
+The course limit is \$100~\cite{course}. Parts follow the project spreadsheet, with prices from October 5, 8.25 percent tax and \$7 shipping. Printed circuit boards, patch antennas and the beacon cost nothing in the spreadsheet because they are supplied in house, by the antenna group or by the lab.
 \begin{table}[H]
 \centering\small
 \caption{Parts list and totals from the project spreadsheet.}\label{tab:budget}
@@ -416,9 +466,18 @@ December 11 & Final report, 25 percent of the course grade.\\
 \end{table}
 Hardware testing will proceed in this order: measure each phase shifter state on the network analyzer and compare with Table~\ref{tab:shifter}; measure channel phase and gain and run the broadside calibration; record detector response and settling time; find the direction of a fixed beacon at known angles and compare with the simulated error; move the beacon to test tracking speed against the 0.68 ms per setting requirement; add a reflector to test echoes; and finally mount the beacon on a moving platform.
 
-\subsection{Future work}
-The simulation gaps in Section~\ref{sec:limits} become the software design work: a detection threshold study, a source count estimator, a coupling and polarization model, and a motion model for the steering loop. Once hardware data exists, the simulation parameters will be replaced with measured values so that the software can be tuned for a drone mounted beacon. The 4x4 array and the Butler matrix are the extensions to revisit if time and budget allow.
+\subsection{Final deliverables}
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.1em]
+\item A working 2x2 receive and steer system: four patch antennas from the antenna group, the two bit switched line phase shifter board, the combiner, the AD8318 detector and the STM32 controller.
+\item STM32 firmware for the broadside calibration and the listen, rebuild, find, steer loop.
+\item Network analyzer measurements of every phase shifter state (phase and loss through it, and reflection at its input), compared with Table~\ref{tab:shifter}.
+\item Measured direction finding error for a beacon at known angles, and a demonstrated steered beam, each compared with simulation.
+\item The MATLAB simulation suite and saved data in the project repository, with measured values replacing the simulation assumptions.
+\item The final presentation on December 7 and the final report on December 11.
+\end{enumerate}
 
+\subsection{Future work}
+The simulation gaps in Section~\ref{sec:limits} become the software design work: a detection threshold study, a source count estimator, a coupling and polarization model, and a motion model for the steering loop. Once hardware data exists, the simulation parameters will be replaced with measured values so that the software can be tuned for a drone mounted beacon.
 
 \appendix
 \section{Simulation Catalogue}\label{app:cat}
@@ -436,6 +495,7 @@ Two sources & Separation, layout, method & 100 trials, 200 snapshots\\
 Method comparison & Snapshots, correlation, source count, array errors, runtime & 20 trials for the snapshot sweep\\
 Echoes & Independent, coherent, forward backward, spatial smoothing & 200 trials\\
 Switched line shifter & Line lengths, dielectric constant, length tolerance & Deterministic\\
+Bandpass filter & Resonators, bandwidth, dielectric constant, electromagnetic check & Deterministic\\
 Power only direction finding & SNR, beacon type, array errors, two source separation & See run audit\\
 Find then steer & 50 directions & One pass per direction\\
 Quantized steering & Bits 0 to 4, target direction & Deterministic\\
@@ -445,6 +505,32 @@ Butler matrix (hypothetical) & SNR, path phase and loss & 1000 trials, 200 snaps
 \end{table}
 
 
-\section{Sources}
-Sources are to be attached. Items to cite: the course document for the project requirements and schedule; the MATLAB Antenna Toolbox documentation for the patch element model; the data sheets for the SKY13587 switch, the AD8318 detector and the NUCLEO F446RE board; and the original references for the beamscan, MVDR, MUSIC, forward backward averaging and spatial smoothing methods and for the Butler matrix.
+\section{Sources}\label{sec:sources}
+\begingroup
+\renewcommand{\section}[2]{}%
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.15em}
+\bibitem{course} UTD RIDE, ``Sub-6 GHz RF Beamforming,'' course document, Fall 2026. In the project repository under course/.
+\bibitem{schmidt} R. O. Schmidt, ``Multiple emitter location and signal parameter estimation,'' \emph{IEEE Trans. Antennas Propag.}, vol. 34, no. 3, pp. 276--280, Mar. 1986, doi:10.1109/TAP.1986.1143830.
+\bibitem{capon} J. Capon, ``High-resolution frequency-wavenumber spectrum analysis,'' \emph{Proc. IEEE}, vol. 57, no. 8, pp. 1408--1418, Aug. 1969, doi:10.1109/PROC.1969.7278.
+\bibitem{bartlett} M. S. Bartlett, ``Periodogram analysis and continuous spectra,'' \emph{Biometrika}, vol. 37, no. 1--2, pp. 1--16, 1950.
+\bibitem{krim} H. Krim and M. Viberg, ``Two decades of array signal processing research: The parametric approach,'' \emph{IEEE Signal Process. Mag.}, vol. 13, no. 4, pp. 67--94, Jul. 1996, doi:10.1109/79.526899.
+\bibitem{vantrees} H. L. Van Trees, \emph{Optimum Array Processing}, Part IV of \emph{Detection, Estimation, and Modulation Theory}. New York, NY, USA: Wiley, 2002.
+\bibitem{pillai} S. U. Pillai and B. H. Kwon, ``Forward/backward spatial smoothing techniques for coherent signal identification,'' \emph{IEEE Trans. Acoust., Speech, Signal Process.}, vol. 37, no. 1, pp. 8--15, Jan. 1989, doi:10.1109/29.17496.
+\bibitem{shan} T.-J. Shan, M. Wax, and T. Kailath, ``On spatial smoothing for direction-of-arrival estimation of coherent signals,'' \emph{IEEE Trans. Acoust., Speech, Signal Process.}, vol. 33, no. 4, pp. 806--811, Aug. 1985, doi:10.1109/TASSP.1985.1164649.
+\bibitem{liu} Y. Liu, Y. Yan, L. You, W. Wang, and H. Duan, ``Spatial covariance matrix reconstruction for DOA estimation in hybrid massive MIMO systems with multiple radio frequency chains,'' arXiv:2106.10709, 2021.
+\bibitem{maddio} S. Maddio, M. Passafiume, A. Cidronali, and G. Manes, ``A closed-form formula for RSSI-based DoA estimation with switched beam antennas,'' in \emph{Proc. 12th European Radar Conf. (EuRAD)}, Paris, France, 2015, pp. 341--344, doi:10.1109/EuRAD.2015.7346307.
+\bibitem{mano} S. Mano and T. Katagi, ``A method for measuring amplitude and phase of each radiating element of a phased array antenna,'' \emph{Electron. Commun. Japan}, vol. 65-B, no. 5, pp. 58--64, 1982.
+\bibitem{butler} J. Butler and R. Lowe, ``Beam-forming matrix simplifies design of electronically scanned antennas,'' \emph{Electronic Design}, vol. 9, pp. 170--173, Apr. 1961.
+\bibitem{mailloux} R. J. Mailloux, \emph{Phased Array Antenna Handbook}, 2nd ed. Norwood, MA, USA: Artech House, 2005.
+\bibitem{pozar} D. M. Pozar, \emph{Microwave Engineering}, 4th ed. Hoboken, NJ, USA: Wiley, 2012.
+\bibitem{mw_antenna} The MathWorks, Inc., ``Antenna Toolbox documentation,'' MATLAB, 2026.
+\bibitem{mw_rfpcb} The MathWorks, Inc., ``RF PCB Toolbox documentation,'' MATLAB, 2026.
+\bibitem{sky13587} Skyworks Solutions, ``SKY13587-378LF: 0.1 to 6.0 GHz SPDT switch,'' data sheet.
+\bibitem{ad8318} Analog Devices, ``AD8318: 1 MHz to 8 GHz, 70 dB logarithmic detector/controller,'' data sheet.
+\bibitem{nucleo} STMicroelectronics, ``UM1724: STM32 Nucleo-64 boards (MB1136),'' user manual.
+\bibitem{pma3} Mini-Circuits, ``PMA3-83LN+: low noise MMIC amplifier, 0.5 to 8 GHz,'' data sheet.
+\end{thebibliography}
+\endgroup
 \end{document}
