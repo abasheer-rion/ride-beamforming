@@ -1,0 +1,1528 @@
+\section{Simulation Data Tables}
+Every output table saved from the simulations is reproduced here, rounded to three significant figures. Column names are the names used in the saved files. A value of n/a means the quantity was not defined for that row.
+
+{\tiny\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrrrrrrr}
+\caption{URA 2x2 SNR sweep. One source against SNR, 2x2 array (source at 30 degrees azimuth, 20 degrees elevation, 300 trials).}\\
+\toprule
+snr db & az deg & el deg & n trials & rmse az grid deg & rmse el grid deg & rmse az deg & rmse el deg & rmse angle deg & fails pct \\ \midrule \endfirsthead
+\toprule
+snr db & az deg & el deg & n trials & rmse az grid deg & rmse el grid deg & rmse az deg & rmse el deg & rmse angle deg & fails pct \\ \midrule \endhead
+\bottomrule \endfoot
+$-$10 & 30 & 20 & 300 & 9.58 & 7.57 & 9.59 & 7.58 & 11.7 & 73.3 \\
+$-$5 & 30 & 20 & 300 & 2.9 & 2.29 & 2.88 & 2.3 & 3.55 & 11.7 \\
+0 & 30 & 20 & 300 & 1.27 & 1.13 & 1.27 & 1.12 & 1.63 & 0 \\
+5 & 30 & 20 & 300 & 0.671 & 0.565 & 0.65 & 0.548 & 0.821 & 0 \\
+10 & 30 & 20 & 300 & 0.398 & 0.343 & 0.356 & 0.307 & 0.454 & 0 \\
+15 & 30 & 20 & 300 & 0.216 & 0.168 & 0.198 & 0.166 & 0.249 & 0 \\
+20 & 30 & 20 & 300 & 0.108 & 0.0816 & 0.123 & 0.101 & 0.153 & 0 \\
+25 & 30 & 20 & 300 & 0 & 0 & 0.0631 & 0.0558 & 0.0815 & 0 \\
+30 & 30 & 20 & 300 & 0 & 0 & 0.0344 & 0.0314 & 0.0451 & 0 \\
+\end{longtable}}
+
+{\tiny\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrrrrrrr}
+\caption{URA 4x4 SNR sweep. One source against SNR, 4x4 array (same source, 300 trials).}\\
+\toprule
+snr db & az deg & el deg & n trials & rmse az grid deg & rmse el grid deg & rmse az deg & rmse el deg & rmse angle deg & fails pct \\ \midrule \endfirsthead
+\toprule
+snr db & az deg & el deg & n trials & rmse az grid deg & rmse el grid deg & rmse az deg & rmse el deg & rmse angle deg & fails pct \\ \midrule \endhead
+\bottomrule \endfoot
+$-$25 & 30 & 20 & 300 & 56 & 39 & 56 & 39 & 62.2 & 98.7 \\
+$-$20 & 30 & 20 & 300 & 47.1 & 30.5 & 47.1 & 30.5 & 51.4 & 87.3 \\
+$-$15 & 30 & 20 & 300 & 4.53 & 5.4 & 4.53 & 5.41 & 6.89 & 22 \\
+$-$10 & 30 & 20 & 300 & 1.06 & 0.912 & 1.05 & 0.904 & 1.34 & 0 \\
+$-$5 & 30 & 20 & 300 & 0.543 & 0.444 & 0.51 & 0.434 & 0.646 & 0 \\
+0 & 30 & 20 & 300 & 0.265 & 0.222 & 0.239 & 0.195 & 0.298 & 0 \\
+5 & 30 & 20 & 300 & 0.161 & 0.126 & 0.152 & 0.131 & 0.194 & 0 \\
+10 & 30 & 20 & 300 & 0.0289 & 0 & 0.0847 & 0.0699 & 0.106 & 0 \\
+15 & 30 & 20 & 300 & 0 & 0 & 0.0446 & 0.0399 & 0.0579 & 0 \\
+20 & 30 & 20 & 300 & 0 & 0 & 0.0243 & 0.0209 & 0.031 & 0 \\
+25 & 30 & 20 & 300 & 0 & 0 & 0.0133 & 0.012 & 0.0174 & 0 \\
+30 & 30 & 20 & 300 & 0 & 0 & 0.00855 & 0.00663 & 0.0104 & 0 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrrrr}
+\caption{SNR all arrays all algorithms. One source against SNR for the four element line, 2x2 and 4x4 arrays with all three algorithms, 300 trials, search on a half degree grid.}\\
+\toprule
+array & snr db & algorithm & n trials & rmse deg & gross failures & gross fail pct \\ \midrule \endfirsthead
+\toprule
+array & snr db & algorithm & n trials & rmse deg & gross failures & gross fail pct \\ \midrule \endhead
+\bottomrule \endfoot
+ULA & $-$25 & beamscan & 300 & 46.3 & 266 & 88.7 \\
+ULA & $-$25 & mvdr & 300 & 47.7 & 267 & 89 \\
+ULA & $-$25 & music & 300 & 46.9 & 266 & 88.7 \\
+ULA & $-$20 & beamscan & 300 & 43.4 & 259 & 86.3 \\
+ULA & $-$20 & mvdr & 300 & 43.5 & 262 & 87.3 \\
+ULA & $-$20 & music & 300 & 45.6 & 263 & 87.7 \\
+ULA & $-$15 & beamscan & 300 & 29.9 & 181 & 60.3 \\
+ULA & $-$15 & mvdr & 300 & 30.4 & 182 & 60.7 \\
+ULA & $-$15 & music & 300 & 31.9 & 193 & 64.3 \\
+ULA & $-$10 & beamscan & 300 & 2.89 & 28 & 9.33 \\
+ULA & $-$10 & mvdr & 300 & 2.95 & 30 & 10 \\
+ULA & $-$10 & music & 300 & 3.04 & 25 & 8.33 \\
+ULA & $-$5 & beamscan & 300 & 1.11 & 0 & 0 \\
+ULA & $-$5 & mvdr & 300 & 1.11 & 0 & 0 \\
+ULA & $-$5 & music & 300 & 1.13 & 0 & 0 \\
+ULA & 0 & beamscan & 300 & 0.574 & 0 & 0 \\
+ULA & 0 & mvdr & 300 & 0.586 & 0 & 0 \\
+ULA & 0 & music & 300 & 0.573 & 0 & 0 \\
+ULA & 5 & beamscan & 300 & 0.31 & 0 & 0 \\
+ULA & 5 & mvdr & 300 & 0.311 & 0 & 0 \\
+ULA & 5 & music & 300 & 0.312 & 0 & 0 \\
+ULA & 10 & beamscan & 300 & 0.143 & 0 & 0 \\
+ULA & 10 & mvdr & 300 & 0.153 & 0 & 0 \\
+ULA & 10 & music & 300 & 0.145 & 0 & 0 \\
+ULA & 15 & beamscan & 300 & 0.0243 & 0 & 0 \\
+ULA & 15 & mvdr & 300 & 0.0243 & 0 & 0 \\
+ULA & 15 & music & 300 & 0.0243 & 0 & 0 \\
+ULA & 20 & beamscan & 300 & 0.0243 & 0 & 0 \\
+ULA & 20 & mvdr & 300 & 0.0243 & 0 & 0 \\
+ULA & 20 & music & 300 & 0.0243 & 0 & 0 \\
+ULA & 25 & beamscan & 300 & 0.0243 & 0 & 0 \\
+ULA & 25 & mvdr & 300 & 0.0243 & 0 & 0 \\
+ULA & 25 & music & 300 & 0.0243 & 0 & 0 \\
+ULA & 30 & beamscan & 300 & 0.0243 & 0 & 0 \\
+ULA & 30 & mvdr & 300 & 0.0243 & 0 & 0 \\
+ULA & 30 & music & 300 & 0.0243 & 0 & 0 \\
+2x2 & $-$25 & beamscan & 300 & 64.1 & 295 & 98.3 \\
+2x2 & $-$25 & mvdr & 300 & 64.3 & 296 & 98.7 \\
+2x2 & $-$25 & music & 300 & 64.1 & 294 & 98 \\
+2x2 & $-$20 & beamscan & 300 & 61.6 & 299 & 99.7 \\
+2x2 & $-$20 & mvdr & 300 & 61.2 & 300 & 100 \\
+2x2 & $-$20 & music & 300 & 63.2 & 298 & 99.3 \\
+2x2 & $-$15 & beamscan & 300 & 40.8 & 288 & 96 \\
+2x2 & $-$15 & mvdr & 300 & 42 & 288 & 96 \\
+2x2 & $-$15 & music & 300 & 43.2 & 289 & 96.3 \\
+2x2 & $-$10 & beamscan & 300 & 9.85 & 212 & 70.7 \\
+2x2 & $-$10 & mvdr & 300 & 10.1 & 217 & 72.3 \\
+2x2 & $-$10 & music & 300 & 10.7 & 217 & 72.3 \\
+2x2 & $-$5 & beamscan & 300 & 3.66 & 46 & 15.3 \\
+2x2 & $-$5 & mvdr & 300 & 3.67 & 43 & 14.3 \\
+2x2 & $-$5 & music & 300 & 3.64 & 46 & 15.3 \\
+2x2 & 0 & beamscan & 300 & 1.62 & 0 & 0 \\
+2x2 & 0 & mvdr & 300 & 1.64 & 0 & 0 \\
+2x2 & 0 & music & 300 & 1.63 & 0 & 0 \\
+2x2 & 5 & beamscan & 300 & 0.885 & 0 & 0 \\
+2x2 & 5 & mvdr & 300 & 0.881 & 0 & 0 \\
+2x2 & 5 & music & 300 & 0.885 & 0 & 0 \\
+2x2 & 10 & beamscan & 300 & 0.505 & 0 & 0 \\
+2x2 & 10 & mvdr & 300 & 0.509 & 0 & 0 \\
+2x2 & 10 & music & 300 & 0.505 & 0 & 0 \\
+2x2 & 15 & beamscan & 300 & 0.302 & 0 & 0 \\
+2x2 & 15 & mvdr & 300 & 0.295 & 0 & 0 \\
+2x2 & 15 & music & 300 & 0.302 & 0 & 0 \\
+2x2 & 20 & beamscan & 300 & 0.0731 & 0 & 0 \\
+2x2 & 20 & mvdr & 300 & 0.0832 & 0 & 0 \\
+2x2 & 20 & music & 300 & 0.0731 & 0 & 0 \\
+2x2 & 25 & beamscan & 300 & 0 & 0 & 0 \\
+2x2 & 25 & mvdr & 300 & 0 & 0 & 0 \\
+2x2 & 25 & music & 300 & 0 & 0 & 0 \\
+2x2 & 30 & beamscan & 300 & 0 & 0 & 0 \\
+2x2 & 30 & mvdr & 300 & 0 & 0 & 0 \\
+2x2 & 30 & music & 300 & 0 & 0 & 0 \\
+4x4 & $-$25 & beamscan & 300 & 59.7 & 292 & 97.3 \\
+4x4 & $-$25 & mvdr & 300 & 57.6 & 288 & 96 \\
+4x4 & $-$25 & music & 300 & 63.6 & 295 & 98.3 \\
+4x4 & $-$20 & beamscan & 300 & 45.5 & 244 & 81.3 \\
+4x4 & $-$20 & mvdr & 300 & 46.5 & 247 & 82.3 \\
+4x4 & $-$20 & music & 300 & 50.7 & 267 & 89 \\
+4x4 & $-$15 & beamscan & 300 & 3.38 & 35 & 11.7 \\
+4x4 & $-$15 & mvdr & 300 & 3.56 & 39 & 13 \\
+4x4 & $-$15 & music & 300 & 9.25 & 67 & 22.3 \\
+4x4 & $-$10 & beamscan & 300 & 1.38 & 0 & 0 \\
+4x4 & $-$10 & mvdr & 300 & 1.39 & 0 & 0 \\
+4x4 & $-$10 & music & 300 & 1.39 & 0 & 0 \\
+4x4 & $-$5 & beamscan & 300 & 0.652 & 0 & 0 \\
+4x4 & $-$5 & mvdr & 300 & 0.683 & 0 & 0 \\
+4x4 & $-$5 & music & 300 & 0.644 & 0 & 0 \\
+4x4 & 0 & beamscan & 300 & 0.367 & 0 & 0 \\
+4x4 & 0 & mvdr & 300 & 0.381 & 0 & 0 \\
+4x4 & 0 & music & 300 & 0.371 & 0 & 0 \\
+4x4 & 5 & beamscan & 300 & 0.162 & 0 & 0 \\
+4x4 & 5 & mvdr & 300 & 0.18 & 0 & 0 \\
+4x4 & 5 & music & 300 & 0.162 & 0 & 0 \\
+4x4 & 10 & beamscan & 300 & 0 & 0 & 0 \\
+4x4 & 10 & mvdr & 300 & 0 & 0 & 0 \\
+4x4 & 10 & music & 300 & 0 & 0 & 0 \\
+4x4 & 15 & beamscan & 300 & 0 & 0 & 0 \\
+4x4 & 15 & mvdr & 300 & 0 & 0 & 0 \\
+4x4 & 15 & music & 300 & 0 & 0 & 0 \\
+4x4 & 20 & beamscan & 300 & 0 & 0 & 0 \\
+4x4 & 20 & mvdr & 300 & 0 & 0 & 0 \\
+4x4 & 20 & music & 300 & 0 & 0 & 0 \\
+4x4 & 25 & beamscan & 300 & 0 & 0 & 0 \\
+4x4 & 25 & mvdr & 300 & 0 & 0 & 0 \\
+4x4 & 25 & music & 300 & 0 & 0 & 0 \\
+4x4 & 30 & beamscan & 300 & 0 & 0 & 0 \\
+4x4 & 30 & mvdr & 300 & 0 & 0 & 0 \\
+4x4 & 30 & music & 300 & 0 & 0 & 0 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrrrrr}
+\caption{SNR sweep 30 degrees. Original four element line SNR sweep at 30 degrees.}\\
+\toprule
+snr db & rmse beamscan deg & rmse mvdr deg & rmse music deg & fails beamscan & fails mvdr & fails music & n trials \\ \midrule \endfirsthead
+\toprule
+snr db & rmse beamscan deg & rmse mvdr deg & rmse music deg & fails beamscan & fails mvdr & fails music & n trials \\ \midrule \endhead
+\bottomrule \endfoot
+$-$10 & 4.35 & 4.35 & 4.45 & 27 & 27 & 31 & 300 \\
+$-$5 & 1.11 & 1.12 & 1.11 & 0 & 0 & 0 & 300 \\
+0 & 0.525 & 0.531 & 0.525 & 0 & 0 & 0 & 300 \\
+5 & 0.272 & 0.272 & 0.272 & 0 & 0 & 0 & 300 \\
+10 & 0.147 & 0.148 & 0.147 & 0 & 0 & 0 & 300 \\
+15 & 0.089 & 0.089 & 0.089 & 0 & 0 & 0 & 300 \\
+20 & 0.051 & 0.051 & 0.051 & 0 & 0 & 0 & 300 \\
+25 & 0.029 & 0.028 & 0.029 & 0 & 0 & 0 & 300 \\
+30 & 0.015 & 0.015 & 0.015 & 0 & 0 & 0 & 300 \\
+\end{longtable}}
+
+{\tiny\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrrrrrrr}
+\caption{URA 2x2 angle sweep. One source against azimuth at 20 dB, 2x2 array, 300 trials.}\\
+\toprule
+az deg & el deg & snr db & n trials & rmse az grid deg & rmse el grid deg & rmse az deg & rmse el deg & rmse angle deg & fails pct \\ \midrule \endfirsthead
+\toprule
+az deg & el deg & snr db & n trials & rmse az grid deg & rmse el grid deg & rmse az deg & rmse el deg & rmse angle deg & fails pct \\ \midrule \endhead
+\bottomrule \endfoot
+$-$60 & 20 & 20 & 300 & 0.22 & 0.0645 & 0.198 & 0.0961 & 0.209 & 0 \\
+$-$45 & 20 & 20 & 300 & 0.155 & 0.0577 & 0.148 & 0.0953 & 0.169 & 0 \\
+$-$30 & 20 & 20 & 300 & 0.0707 & 0.05 & 0.112 & 0.104 & 0.148 & 0 \\
+$-$15 & 20 & 20 & 300 & 0.0577 & 0.0707 & 0.107 & 0.102 & 0.143 & 0 \\
+0 & 20 & 20 & 300 & 0.0645 & 0.05 & 0.0995 & 0.101 & 0.137 & 0 \\
+15 & 20 & 20 & 300 & 0.0577 & 0.0289 & 0.0999 & 0.0923 & 0.132 & 0 \\
+30 & 20 & 20 & 300 & 0.0957 & 0.0408 & 0.119 & 0.097 & 0.148 & 0 \\
+45 & 20 & 20 & 300 & 0.129 & 0.0289 & 0.141 & 0.0925 & 0.161 & 0 \\
+60 & 20 & 20 & 300 & 0.242 & 0.0707 & 0.207 & 0.0879 & 0.213 & 0 \\
+\end{longtable}}
+
+{\tiny\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrrrrrrr}
+\caption{URA 4x4 angle sweep. One source against azimuth at 20 dB, 4x4 array, 300 trials.}\\
+\toprule
+az deg & el deg & snr db & n trials & rmse az grid deg & rmse el grid deg & rmse az deg & rmse el deg & rmse angle deg & fails pct \\ \midrule \endfirsthead
+\toprule
+az deg & el deg & snr db & n trials & rmse az grid deg & rmse el grid deg & rmse az deg & rmse el deg & rmse angle deg & fails pct \\ \midrule \endhead
+\bottomrule \endfoot
+$-$60 & 20 & 20 & 300 & 0 & 0 & 0.0465 & 0.0207 & 0.0483 & 0 \\
+$-$45 & 20 & 20 & 300 & 0 & 0 & 0.0325 & 0.021 & 0.0371 & 0 \\
+$-$30 & 20 & 20 & 300 & 0 & 0 & 0.0262 & 0.0204 & 0.0319 & 0 \\
+$-$15 & 20 & 20 & 300 & 0 & 0 & 0.0212 & 0.0228 & 0.0303 & 0 \\
+0 & 20 & 20 & 300 & 0 & 0 & 0.0223 & 0.0204 & 0.0292 & 0 \\
+15 & 20 & 20 & 300 & 0 & 0 & 0.0208 & 0.0216 & 0.0292 & 0 \\
+30 & 20 & 20 & 300 & 0 & 0 & 0.024 & 0.0217 & 0.0313 & 0 \\
+45 & 20 & 20 & 300 & 0 & 0 & 0.0319 & 0.0228 & 0.0377 & 0 \\
+60 & 20 & 20 & 300 & 0 & 0 & 0.0439 & 0.0232 & 0.0473 & 0 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrr}
+\caption{Angle sweep SNR20. Original four element line angle sweep at 20 dB.}\\
+\toprule
+angle deg & rmse beamscan deg & rmse mvdr deg & rmse music deg \\ \midrule \endfirsthead
+\toprule
+angle deg & rmse beamscan deg & rmse mvdr deg & rmse music deg \\ \midrule \endhead
+\bottomrule \endfoot
+$-$60 & 0.086 & 0.085 & 0.086 \\
+$-$45 & 0.062 & 0.062 & 0.062 \\
+$-$30 & 0.05 & 0.051 & 0.05 \\
+$-$15 & 0.044 & 0.044 & 0.044 \\
+0 & 0.04 & 0.04 & 0.04 \\
+15 & 0.044 & 0.045 & 0.044 \\
+30 & 0.049 & 0.048 & 0.049 \\
+45 & 0.058 & 0.058 & 0.058 \\
+60 & 0.086 & 0.085 & 0.086 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrrrr}
+\caption{URA 2x2 sweeps. Early 2x2 sweeps with 50 trials per point.}\\
+\toprule
+sweep & parameter & value & rmse deg & fails pct & n trials & note \\ \midrule \endfirsthead
+\toprule
+sweep & parameter & value & rmse deg & fails pct & n trials & note \\ \midrule \endhead
+\bottomrule \endfoot
+angle & az deg & $-$60 & 0.24 & 0 & 50 & el fixed 20 deg 20dB SNR \\
+angle & az deg & $-$45 & 0.07 & 0 & 50 & n/a \\
+angle & az deg & $-$30 & 0.14 & 0 & 50 & n/a \\
+angle & az deg & $-$15 & 0 & 0 & 50 & grid floored \\
+angle & az deg & 0 & 0 & 0 & 50 & grid floored \\
+angle & az deg & 15 & 0 & 0 & 50 & grid floored \\
+angle & az deg & 30 & 0.1 & 0 & 50 & n/a \\
+angle & az deg & 45 & 0.07 & 0 & 50 & n/a \\
+angle & az deg & 60 & 0.23 & 0 & 50 & n/a \\
+snr & snr db & $-$10 & 9.65 & 73 & 100 & az 30 el 20 \\
+snr & snr db & $-$5 & 3.73 & 15 & 100 & n/a \\
+snr & snr db & 0 & 1.72 & 0 & 100 & n/a \\
+snr & snr db & 5 & 0.915 & 0 & 100 & n/a \\
+snr & snr db & 10 & 0.57 & 0 & 100 & n/a \\
+snr & snr db & 15 & 0.316 & 0 & 100 & n/a \\
+snr & snr db & 20 & 0.112 & 0 & 100 & n/a \\
+snr & snr db & 25 & 0 & 0 & 100 & grid floored \\
+snr & snr db & 30 & 0 & 0 & 100 & grid floored \\
+\end{longtable}}
+
+{\tiny\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrrrrrrrrr}
+\caption{URA spacing sweep. Beam width and accuracy against element spacing.}\\
+\toprule
+array & d over lambda & d mm & beamwidth 3db deg & worst leakage steered30 db & worst leakage az deg & snr a db & rmse angle a deg & fails a pct & snr b db & rmse angle b deg & fails b pct \\ \midrule \endfirsthead
+\toprule
+array & d over lambda & d mm & beamwidth 3db deg & worst leakage steered30 db & worst leakage az deg & snr a db & rmse angle a deg & fails a pct & snr b db & rmse angle b deg & fails b pct \\ \midrule \endhead
+\bottomrule \endfoot
+2x2 & 0.25 & 12.9 & 174 & n/a & n/a & 20 & 0.271 & 0 & 0 & 3.32 & 11.3 \\
+2x2 & 0.375 & 19.4 & 83.5 & $-$14.2 & $-$90 & 20 & 0.188 & 0 & 0 & 2.19 & 0 \\
+2x2 & 0.5 & 25.8 & 59.9 & $-$3.01 & $-$90 & 20 & 0.146 & 0 & 0 & 1.66 & 0.333 \\
+2x2 & 0.625 & 32.3 & 47.1 & $-$0.169 & $-$90 & 20 & 0.119 & 0 & 0 & 1.36 & 0 \\
+2x2 & 0.75 & 38.8 & 38.9 & 0 & $-$56.4 & 20 & 77.4 & 75.7 & 0 & 79.2 & 79 \\
+2x2 & 0.875 & 45.2 & 33.2 & 0 & $-$40 & 20 & 68.3 & 84.3 & 0 & 67.4 & 82 \\
+2x2 & 1 & 51.7 & 28.9 & 0 & $-$30 & 20 & 69 & 83.7 & 0 & 65.9 & 80.3 \\
+4x4 & 0.25 & 12.9 & 54.1 & $-$11.3 & $-$74.7 & 20 & 0.0639 & 0 & n/a & n/a & n/a \\
+4x4 & 0.375 & 19.4 & 35.3 & $-$11.3 & $-$28.4 & 20 & 0.0459 & 0 & n/a & n/a & n/a \\
+4x4 & 0.5 & 25.8 & 26.3 & $-$11.3 & $-$50.1 & 20 & 0.0315 & 0 & n/a & n/a & n/a \\
+4x4 & 0.625 & 32.3 & 21 & $-$0.856 & $-$90 & 20 & 0.0256 & 0 & n/a & n/a & n/a \\
+4x4 & 0.75 & 38.8 & 17.4 & 0 & $-$56.4 & 20 & 77.6 & 76 & n/a & n/a & n/a \\
+4x4 & 0.875 & 45.2 & 14.9 & 0 & $-$40 & 20 & 70.3 & 89 & n/a & n/a & n/a \\
+4x4 & 1 & 51.7 & 13.1 & 0 & $-$30 & 20 & 69.8 & 84 & n/a & n/a & n/a \\
+\end{longtable}}
+
+{\tiny\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrrrrrrrrr}
+\caption{URA spacing tolerance. Leakage and failures against spacing from 0.40 to 0.60 wavelength.}\\
+\toprule
+d over lambda & d mm & leak 2x2 steer30 db & leak 2x2 steer45 db & leak 2x2 steer60 db & leak 4x4 steer30 db & leak 4x4 steer45 db & leak 4x4 steer60 db & rmse az30 deg & fails az30 pct & rmse az60 deg & fails az60 pct \\ \midrule \endfirsthead
+\toprule
+d over lambda & d mm & leak 2x2 steer30 db & leak 2x2 steer45 db & leak 2x2 steer60 db & leak 4x4 steer30 db & leak 4x4 steer45 db & leak 4x4 steer60 db & rmse az30 deg & fails az30 pct & rmse az60 deg & fails az60 pct \\ \midrule \endhead
+\bottomrule \endfoot
+0.4 & 20.7 & $-$10.2 & $-$5.3 & $-$3.11 & $-$11.3 & $-$11.3 & $-$11.3 & 0.18 & 0 & 0.257 & 0 \\
+0.42 & 21.7 & $-$8.02 & $-$4.01 & $-$2.18 & $-$11.3 & $-$11.3 & $-$11.3 & 0.18 & 0 & 0.246 & 0 \\
+0.44 & 22.7 & $-$6.34 & $-$2.98 & $-$1.45 & $-$11.3 & $-$11.3 & $-$8.75 & 0.171 & 0 & 0.242 & 0 \\
+0.46 & 23.8 & $-$5 & $-$2.15 & $-$0.89 & $-$11.3 & $-$11.3 & $-$4.91 & 0.165 & 0 & 0.222 & 0 \\
+0.48 & 24.8 & $-$3.91 & $-$1.48 & $-$0.475 & $-$11.3 & $-$8.96 & $-$2.49 & 0.154 & 0 & 0.211 & 0 \\
+0.5 & 25.8 & $-$3.01 & $-$0.954 & $-$0.194 & $-$11.3 & $-$5.31 & $-$0.987 & 0.146 & 0 & 0.201 & 0 \\
+0.52 & 26.9 & $-$2.26 & $-$0.552 & $-$0.0378 & $-$11.3 & $-$2.92 & $-$0.19 & 0.144 & 0 & 0.197 & 0 \\
+0.54 & 27.9 & $-$1.65 & $-$0.265 & 0 & $-$10.3 & $-$1.36 & 0 & 0.142 & 0 & 130 & 85.3 \\
+0.56 & 28.9 & $-$1.15 & $-$0.0833 & 0 & $-$6.57 & $-$0.42 & 0 & 0.129 & 0 & 99.1 & 61 \\
+0.58 & 30 & $-$0.745 & $-$0.00418 & 0 & $-$4.04 & $-$0.0209 & 0 & 0.124 & 0 & 83.6 & 49.3 \\
+0.6 & 31 & $-$0.436 & 0 & 0 & $-$2.28 & 0 & 0 & 0.121 & 0 & 76.5 & 45.7 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrr}
+\caption{URA spacing mismatch. Angle bias when the board spacing differs from the spacing the software assumes.}\\
+\toprule
+d actual over lambda & spacing error mm & az true deg & bias music deg & bias formula deg \\ \midrule \endfirsthead
+\toprule
+d actual over lambda & spacing error mm & az true deg & bias music deg & bias formula deg \\ \midrule \endhead
+\bottomrule \endfoot
+0.4 & $-$5.17 & 0 & 0 & 0 \\
+0.42 & $-$4.14 & 0 & 0 & 0 \\
+0.44 & $-$3.1 & 0 & 0 & 0 \\
+0.46 & $-$2.07 & 0 & 0 & 0 \\
+0.48 & $-$1.03 & 0 & 0 & 0 \\
+0.5 & 0 & 0 & 0 & 0 \\
+0.52 & 1.03 & 0 & 0 & 0 \\
+0.54 & 2.07 & 0 & 0 & 0 \\
+0.56 & 3.1 & 0 & 0 & 0 \\
+0.58 & 4.14 & 0 & 0 & 0 \\
+0.6 & 5.17 & 0 & 0 & 0 \\
+0.4 & $-$5.17 & 5 & $-$1 & $-$1 \\
+0.42 & $-$4.14 & 5 & $-$0.801 & $-$0.802 \\
+0.44 & $-$3.1 & 5 & $-$0.602 & $-$0.601 \\
+0.46 & $-$2.07 & 5 & $-$0.401 & $-$0.401 \\
+0.48 & $-$1.03 & 5 & $-$0.201 & $-$0.2 \\
+0.5 & 0 & 5 & 0 & 0 \\
+0.52 & 1.03 & 5 & 0.201 & 0.201 \\
+0.54 & 2.07 & 5 & 0.401 & 0.401 \\
+0.56 & 3.1 & 5 & 0.602 & 0.602 \\
+0.58 & 4.14 & 5 & 0.802 & 0.803 \\
+0.6 & 5.17 & 5 & 1 & 1 \\
+0.4 & $-$5.17 & 10 & $-$2.01 & $-$2.01 \\
+0.42 & $-$4.14 & 10 & $-$1.61 & $-$1.61 \\
+0.44 & $-$3.1 & 10 & $-$1.21 & $-$1.21 \\
+0.46 & $-$2.07 & 10 & $-$0.807 & $-$0.807 \\
+0.48 & $-$1.03 & 10 & $-$0.404 & $-$0.404 \\
+0.5 & 0 & 10 & 0 & 0 \\
+0.52 & 1.03 & 10 & 0.405 & 0.404 \\
+0.54 & 2.07 & 10 & 0.809 & 0.809 \\
+0.56 & 3.1 & 10 & 1.21 & 1.21 \\
+0.58 & 4.14 & 10 & 1.62 & 1.62 \\
+0.6 & 5.17 & 10 & 2.03 & 2.03 \\
+0.4 & $-$5.17 & 15 & $-$3.05 & $-$3.05 \\
+0.42 & $-$4.14 & 15 & $-$2.44 & $-$2.44 \\
+0.44 & $-$3.1 & 15 & $-$1.83 & $-$1.83 \\
+0.46 & $-$2.07 & 15 & $-$1.23 & $-$1.22 \\
+0.48 & $-$1.03 & 15 & $-$0.613 & $-$0.613 \\
+0.5 & 0 & 15 & 0 & 0 \\
+0.52 & 1.03 & 15 & 0.615 & 0.615 \\
+0.54 & 2.07 & 15 & 1.23 & 1.23 \\
+0.56 & 3.1 & 15 & 1.85 & 1.85 \\
+0.58 & 4.14 & 15 & 2.47 & 2.47 \\
+0.6 & 5.17 & 15 & 3.09 & 3.09 \\
+0.4 & $-$5.17 & 20 & $-$4.12 & $-$4.12 \\
+0.42 & $-$4.14 & 20 & $-$3.3 & $-$3.3 \\
+0.44 & $-$3.1 & 20 & $-$2.48 & $-$2.48 \\
+0.46 & $-$2.07 & 20 & $-$1.66 & $-$1.66 \\
+0.48 & $-$1.03 & 20 & $-$0.832 & $-$0.832 \\
+0.5 & 0 & 20 & 0 & 0 \\
+0.52 & 1.03 & 20 & 0.837 & 0.836 \\
+0.54 & 2.07 & 20 & 1.68 & 1.68 \\
+0.56 & 3.1 & 20 & 2.52 & 2.52 \\
+0.58 & 4.14 & 20 & 3.37 & 3.37 \\
+0.6 & 5.17 & 20 & 4.23 & 4.23 \\
+0.4 & $-$5.17 & 25 & $-$5.24 & $-$5.24 \\
+0.42 & $-$4.14 & 25 & $-$4.21 & $-$4.21 \\
+0.44 & $-$3.1 & 25 & $-$3.17 & $-$3.17 \\
+0.46 & $-$2.07 & 25 & $-$2.12 & $-$2.12 \\
+0.48 & $-$1.03 & 25 & $-$1.06 & $-$1.06 \\
+0.5 & 0 & 25 & 0 & 0 \\
+0.52 & 1.03 & 25 & 1.07 & 1.07 \\
+0.54 & 2.07 & 25 & 2.16 & 2.16 \\
+0.56 & 3.1 & 25 & 3.25 & 3.25 \\
+0.58 & 4.14 & 25 & 4.36 & 4.36 \\
+0.6 & 5.17 & 25 & 5.47 & 5.47 \\
+0.4 & $-$5.17 & 30 & $-$6.42 & $-$6.42 \\
+0.42 & $-$4.14 & 30 & $-$5.17 & $-$5.17 \\
+0.44 & $-$3.1 & 30 & $-$3.9 & $-$3.9 \\
+0.46 & $-$2.07 & 30 & $-$2.61 & $-$2.61 \\
+0.48 & $-$1.03 & 30 & $-$1.31 & $-$1.31 \\
+0.5 & 0 & 30 & 0 & 0 \\
+0.52 & 1.03 & 30 & 1.33 & 1.33 \\
+0.54 & 2.07 & 30 & 2.68 & 2.68 \\
+0.56 & 3.1 & 30 & 4.06 & 4.06 \\
+0.58 & 4.14 & 30 & 5.45 & 5.45 \\
+0.6 & 5.17 & 30 & 6.87 & 6.87 \\
+0.4 & $-$5.17 & 35 & $-$7.69 & $-$7.69 \\
+0.42 & $-$4.14 & 35 & $-$6.2 & $-$6.2 \\
+0.44 & $-$3.1 & 35 & $-$4.69 & $-$4.69 \\
+0.46 & $-$2.07 & 35 & $-$3.15 & $-$3.15 \\
+0.48 & $-$1.03 & 35 & $-$1.59 & $-$1.59 \\
+0.5 & 0 & 35 & 0 & 0 \\
+0.52 & 1.03 & 35 & 1.62 & 1.62 \\
+0.54 & 2.07 & 35 & 3.28 & 3.28 \\
+0.56 & 3.1 & 35 & 4.97 & 4.97 \\
+0.58 & 4.14 & 35 & 6.71 & 6.71 \\
+0.6 & 5.17 & 35 & 8.49 & 8.5 \\
+0.4 & $-$5.17 & 40 & $-$9.05 & $-$9.05 \\
+0.42 & $-$4.14 & 40 & $-$7.32 & $-$7.32 \\
+0.44 & $-$3.1 & 40 & $-$5.55 & $-$5.55 \\
+0.46 & $-$2.07 & 40 & $-$3.75 & $-$3.75 \\
+0.48 & $-$1.03 & 40 & $-$1.9 & $-$1.9 \\
+0.5 & 0 & 40 & 0 & 0 \\
+0.52 & 1.03 & 40 & 1.95 & 1.95 \\
+0.54 & 2.07 & 40 & 3.96 & 3.96 \\
+0.56 & 3.1 & 40 & 6.05 & 6.05 \\
+0.58 & 4.14 & 40 & 8.21 & 8.21 \\
+0.6 & 5.17 & 40 & 10.5 & 10.5 \\
+0.4 & $-$5.17 & 45 & $-$10.6 & $-$10.6 \\
+0.42 & $-$4.14 & 45 & $-$8.56 & $-$8.56 \\
+0.44 & $-$3.1 & 45 & $-$6.52 & $-$6.52 \\
+0.46 & $-$2.07 & 45 & $-$4.42 & $-$4.42 \\
+0.48 & $-$1.03 & 45 & $-$2.25 & $-$2.25 \\
+0.5 & 0 & 45 & 0 & 0 \\
+0.52 & 1.03 & 45 & 2.34 & 2.34 \\
+0.54 & 2.07 & 45 & 4.79 & 4.79 \\
+0.56 & 3.1 & 45 & 7.37 & 7.37 \\
+0.58 & 4.14 & 45 & 10.1 & 10.1 \\
+0.6 & 5.17 & 45 & 13.1 & 13.1 \\
+0.4 & $-$5.17 & 50 & $-$12.2 & $-$12.2 \\
+0.42 & $-$4.14 & 50 & $-$9.95 & $-$9.95 \\
+0.44 & $-$3.1 & 50 & $-$7.61 & $-$7.61 \\
+0.46 & $-$2.07 & 50 & $-$5.19 & $-$5.19 \\
+0.48 & $-$1.03 & 50 & $-$2.66 & $-$2.66 \\
+0.5 & 0 & 50 & 0 & 0 \\
+0.52 & 1.03 & 50 & 2.81 & 2.81 \\
+0.54 & 2.07 & 50 & 5.83 & 5.83 \\
+0.56 & 3.1 & 50 & 9.09 & 9.09 \\
+0.58 & 4.14 & 50 & 12.7 & 12.7 \\
+0.6 & 5.17 & 50 & 16.8 & 16.8 \\
+0.4 & $-$5.17 & 55 & $-$14.1 & $-$14.1 \\
+0.42 & $-$4.14 & 55 & $-$11.5 & $-$11.5 \\
+0.44 & $-$3.1 & 55 & $-$8.88 & $-$8.87 \\
+0.46 & $-$2.07 & 55 & $-$6.09 & $-$6.1 \\
+0.48 & $-$1.03 & 55 & $-$3.15 & $-$3.15 \\
+0.5 & 0 & 55 & 0 & 0 \\
+0.52 & 1.03 & 55 & 3.42 & 3.42 \\
+0.54 & 2.07 & 55 & 7.21 & 7.21 \\
+0.56 & 3.1 & 55 & 11.6 & 11.6 \\
+0.58 & 4.14 & 55 & 16.8 & 16.8 \\
+0.6 & 5.17 & 55 & 24.4 & 24.4 \\
+0.4 & $-$5.17 & 60 & $-$16.1 & $-$16.1 \\
+0.42 & $-$4.14 & 60 & $-$13.3 & $-$13.3 \\
+0.44 & $-$3.1 & 60 & $-$10.3 & $-$10.4 \\
+0.46 & $-$2.07 & 60 & $-$7.18 & $-$7.18 \\
+0.48 & $-$1.03 & 60 & $-$3.76 & $-$3.76 \\
+0.5 & 0 & 60 & 0 & 0 \\
+0.52 & 1.03 & 60 & 4.25 & 4.25 \\
+0.54 & 2.07 & 60 & 9.28 & 9.28 \\
+0.56 & 3.1 & 60 & 15.9 & 15.9 \\
+0.58 & 4.14 & 60 & $-$145 & n/a \\
+0.6 & 5.17 & 60 & $-$134 & n/a \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrr}
+\caption{URA gain vs spacing. Gain and directivity against element spacing.}\\
+\toprule
+array & d over lambda & array gain db & directivity dbi & directivity hand formula dbi \\ \midrule \endfirsthead
+\toprule
+array & d over lambda & array gain db & directivity dbi & directivity hand formula dbi \\ \midrule \endhead
+\bottomrule \endfoot
+2x2 & 0.25 & 6.02 & 1.81 & 1.82 \\
+2x2 & 0.375 & 6.02 & 4.13 & 4.14 \\
+2x2 & 0.5 & 6.02 & 7.07 & 7.08 \\
+2x2 & 0.625 & 6.02 & 8.84 & 8.86 \\
+2x2 & 0.75 & 6.02 & 8 & 8.02 \\
+2x2 & 0.875 & 6.02 & 6.61 & 6.62 \\
+2x2 & 1 & 6.02 & 5.77 & 5.78 \\
+4x4 & 0.25 & 12 & 7.88 & n/a \\
+4x4 & 0.375 & 12 & 10.9 & n/a \\
+4x4 & 0.5 & 12 & 13.5 & n/a \\
+4x4 & 0.625 & 12 & 14.7 & n/a \\
+4x4 & 0.75 & 12 & 16.2 & n/a \\
+4x4 & 0.875 & 12 & 14.5 & n/a \\
+4x4 & 1 & 12 & 10.8 & n/a \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrrrr}
+\caption{URA gain vs bits. Beam coverage and gain against phase shifter bit count.}\\
+\toprule
+array & bits & beams per axis & worst drop array db & worst drop with patch db & realised gain broadside dbi & realised gain worst dbi \\ \midrule \endfirsthead
+\toprule
+array & bits & beams per axis & worst drop array db & worst drop with patch db & realised gain broadside dbi & realised gain worst dbi \\ \midrule \endhead
+\bottomrule \endfoot
+2x2 & 2 & 3 & 1.52 & 7.54 & 8.87 & 1.33 \\
+2x2 & 3 & 7 & 0.167 & 6.17 & 7.67 & 1.5 \\
+2x2 & 4 & 15 & 0.0415 & 6.02 & 6.47 & 0.449 \\
+4x4 & 2 & 3 & 9.3 & 15.3 & 14.4 & $-$0.926 \\
+4x4 & 3 & 7 & 0.851 & 6.76 & 13.2 & 6.44 \\
+4x4 & 4 & 15 & 0.208 & 6.02 & 12 & 5.97 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrrrrr}
+\caption{URA 4x4 tapering. Amplitude taper patterns on the 4x4 array.}\\
+\toprule
+window & steer az deg & beamwidth 3db deg & highest sidelobe db & highest sidelobe az deg & worst outside main lobe db & worst outside main lobe az deg & taper loss db \\ \midrule \endfirsthead
+\toprule
+window & steer az deg & beamwidth 3db deg & highest sidelobe db & highest sidelobe az deg & worst outside main lobe db & worst outside main lobe az deg & taper loss db \\ \midrule \endhead
+\bottomrule \endfoot
+uniform & 0 & 26.3 & $-$11.3 & $-$47.1 & $-$11.3 & $-$47.1 & 0 \\
+Hamming & 0 & 46.7 & n/a & n/a & n/a & n/a & $-$4.4 \\
+Taylor (nbar 2,  30 dB) & 0 & 31.6 & $-$25.4 & $-$55.3 & $-$25.4 & $-$55.3 & $-$1.02 \\
+Chebyshev  20 dB & 0 & 30 & $-$20 & $-$52.1 & $-$20 & $-$52.1 & $-$0.607 \\
+Chebyshev  30 dB & 0 & 32.5 & $-$30 & $-$58 & $-$30 & $-$58 & $-$1.29 \\
+Chebyshev  40 dB & 0 & 33.8 & $-$40 & $-$63.4 & $-$40 & $-$63.4 & $-$1.63 \\
+uniform & 30 & 30.8 & $-$11.3 & $-$50.1 & $-$11.3 & $-$50.1 & 0 \\
+Hamming & 30 & 57.8 & n/a & n/a & $-$4.82 & $-$90 & $-$4.4 \\
+Taylor (nbar 2,  30 dB) & 30 & 37.3 & $-$25.4 & $-$18.8 & $-$12.1 & $-$90 & $-$1.02 \\
+Chebyshev  20 dB & 30 & 35.4 & $-$20 & $-$16.8 & $-$14.4 & $-$90 & $-$0.607 \\
+Chebyshev  30 dB & 30 & 38.5 & $-$30 & $-$20.4 & $-$11 & $-$90 & $-$1.29 \\
+Chebyshev  40 dB & 30 & 40.1 & $-$40 & $-$37.3 & $-$9.85 & $-$90 & $-$1.63 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrr}
+\caption{URA 4x4 tapering weak source. Tapering effect on a weak source next to a strong one on the 4x4 array.}\\
+\toprule
+weak az deg & method & weak seen at az deg & bias deg & weak peak db \\ \midrule \endfirsthead
+\toprule
+weak az deg & method & weak seen at az deg & bias deg & weak peak db \\ \midrule \endhead
+\bottomrule \endfoot
+60 & beamscan, uniform & n/a & n/a & n/a \\
+60 & beamscan, Taylor (nbar 2,  30 dB) & 56.5 & $-$3.55 & $-$18.7 \\
+60 & beamscan, Chebyshev  30 dB & 58.8 & $-$1.2 & $-$19.3 \\
+60 & beamscan, Chebyshev  40 dB & 60.8 & 0.8 & $-$19.6 \\
+60 & MUSIC & 60 & 0 & $-$30.3 \\
+65 & beamscan, uniform & n/a & n/a & n/a \\
+65 & beamscan, Taylor (nbar 2,  30 dB) & 57.6 & $-$7.4 & $-$18.8 \\
+65 & beamscan, Chebyshev  30 dB & 60.8 & $-$4.2 & $-$19.3 \\
+65 & beamscan, Chebyshev  40 dB & 64.6 & $-$0.4 & $-$19.6 \\
+65 & MUSIC & 65 & 0 & $-$31.5 \\
+70 & beamscan, uniform & n/a & n/a & n/a \\
+70 & beamscan, Taylor (nbar 2,  30 dB) & 58.5 & $-$11.4 & $-$18.9 \\
+70 & beamscan, Chebyshev  30 dB & 62.8 & $-$7.2 & $-$19.4 \\
+70 & beamscan, Chebyshev  40 dB & 68.6 & $-$1.4 & $-$19.6 \\
+70 & MUSIC & 70 & 0 & $-$27.3 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrr}
+\caption{Two source resolution. Original four element line two source resolution.}\\
+\toprule
+separation deg & resolved beamscan & resolved mvdr & resolved music & n trials \\ \midrule \endfirsthead
+\toprule
+separation deg & resolved beamscan & resolved mvdr & resolved music & n trials \\ \midrule \endhead
+\bottomrule \endfoot
+5 & 0 & 0 & 0.98 & 100 \\
+8 & 0 & 0 & 1 & 100 \\
+10 & 0 & 0.78 & 1 & 100 \\
+12 & 0 & 1 & 1 & 100 \\
+15 & 0 & 1 & 1 & 100 \\
+20 & 0 & 1 & 1 & 100 \\
+25 & 0 & 1 & 1 & 100 \\
+30 & 0.42 & 1 & 1 & 100 \\
+40 & 1 & 1 & 1 & 100 \\
+\end{longtable}}
+
+{\tiny\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrrrrrrrr}
+\caption{URA 2x2 two source. Two source resolution on the 2x2 array, 100 trials.}\\
+\toprule
+layout & sep param deg & az1 deg & el1 deg & az2 deg & el2 deg & true sep deg & resolved beamscan & resolved mvdr & resolved music & n trials \\ \midrule \endfirsthead
+\toprule
+layout & sep param deg & az1 deg & el1 deg & az2 deg & el2 deg & true sep deg & resolved beamscan & resolved mvdr & resolved music & n trials \\ \midrule \endhead
+\bottomrule \endfoot
+A same elevation & 10 & $-$5 & 0 & 5 & 0 & 10 & 0 & 0 & 0.01 & 100 \\
+A same elevation & 20 & $-$10 & 0 & 10 & 0 & 20 & 0 & 0 & 0.02 & 100 \\
+A same elevation & 30 & $-$15 & 0 & 15 & 0 & 30 & 0 & 0 & 0 & 100 \\
+A same elevation & 40 & $-$20 & 0 & 20 & 0 & 40 & 0 & 0 & 0.01 & 100 \\
+A same elevation & 50 & $-$25 & 0 & 25 & 0 & 50 & 0 & 0 & 0.02 & 100 \\
+A same elevation & 60 & $-$30 & 0 & 30 & 0 & 60 & 0 & 0 & 0.01 & 100 \\
+A same elevation & 80 & $-$40 & 0 & 40 & 0 & 80 & 0 & 0 & 0 & 100 \\
+A same elevation & 100 & $-$50 & 0 & 50 & 0 & 100 & 0 & 0 & 0 & 100 \\
+B diagonal & 10 & $-$5 & $-$5 & 5 & 5 & 14.1 & 0 & 0 & 1 & 100 \\
+B diagonal & 20 & $-$10 & $-$10 & 10 & 10 & 28.2 & 0 & 1 & 1 & 100 \\
+B diagonal & 30 & $-$15 & $-$15 & 15 & 15 & 42.2 & 0 & 1 & 1 & 100 \\
+B diagonal & 40 & $-$20 & $-$20 & 20 & 20 & 56 & 0.06 & 1 & 1 & 100 \\
+B diagonal & 50 & $-$25 & $-$25 & 25 & 25 & 69.6 & 1 & 1 & 1 & 100 \\
+B diagonal & 60 & $-$30 & $-$30 & 30 & 30 & 82.8 & 1 & 1 & 1 & 100 \\
+B diagonal & 80 & $-$40 & $-$40 & 40 & 40 & 108 & 1 & 1 & 1 & 100 \\
+B diagonal & 100 & $-$50 & $-$50 & 50 & 50 & 131 & 0.82 & 0.97 & 0.99 & 100 \\
+C same grid column & 10 & 20 & 0 & 20.3 & 10 & 10 & 0 & 0 & 0.29 & 100 \\
+C same grid column & 20 & 20 & 0 & 21.3 & 20 & 20 & 0 & 0 & 0.05 & 100 \\
+C same grid column & 30 & 20 & 0 & 23.3 & 30 & 30.2 & 0 & 0 & 0 & 100 \\
+C same grid column & 40 & 20 & 0 & 26.5 & 40 & 40.4 & 0 & 0 & 0 & 100 \\
+C same grid column & 50 & 20 & 0 & 32.1 & 50 & 51.1 & 0 & 0 & 0 & 100 \\
+C same grid column & 60 & 20 & 0 & 43.2 & 60 & 62.6 & 0 & 0 & 0.02 & 100 \\
+\end{longtable}}
+
+{\tiny\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrrrrrrrr}
+\caption{URA 4x4 two source. Two source resolution on the 4x4 array, 100 trials.}\\
+\toprule
+layout & sep param deg & az1 deg & el1 deg & az2 deg & el2 deg & true sep deg & resolved beamscan & resolved mvdr & resolved music & n trials \\ \midrule \endfirsthead
+\toprule
+layout & sep param deg & az1 deg & el1 deg & az2 deg & el2 deg & true sep deg & resolved beamscan & resolved mvdr & resolved music & n trials \\ \midrule \endhead
+\bottomrule \endfoot
+A same elevation & 4 & $-$2 & 0 & 2 & 0 & 4 & 0 & 0 & 0.99 & 100 \\
+A same elevation & 6 & $-$3 & 0 & 3 & 0 & 6 & 0 & 0.22 & 1 & 100 \\
+A same elevation & 8 & $-$4 & 0 & 4 & 0 & 8 & 0 & 1 & 1 & 100 \\
+A same elevation & 10 & $-$5 & 0 & 5 & 0 & 10 & 0 & 1 & 1 & 100 \\
+A same elevation & 15 & $-$7.5 & 0 & 7.5 & 0 & 15 & 0 & 1 & 1 & 100 \\
+A same elevation & 20 & $-$10 & 0 & 10 & 0 & 20 & 0 & 1 & 1 & 100 \\
+A same elevation & 30 & $-$15 & 0 & 15 & 0 & 30 & 1 & 1 & 1 & 100 \\
+A same elevation & 40 & $-$20 & 0 & 20 & 0 & 40 & 1 & 1 & 1 & 100 \\
+A same elevation & 60 & $-$30 & 0 & 30 & 0 & 60 & 1 & 1 & 1 & 100 \\
+A same elevation & 100 & $-$50 & 0 & 50 & 0 & 100 & 0.66 & 1 & 1 & 100 \\
+B diagonal & 4 & $-$2 & $-$2 & 2 & 2 & 5.66 & 0 & 1 & 1 & 100 \\
+B diagonal & 6 & $-$3 & $-$3 & 3 & 3 & 8.48 & 0 & 1 & 1 & 100 \\
+B diagonal & 8 & $-$4 & $-$4 & 4 & 4 & 11.3 & 0 & 1 & 1 & 100 \\
+B diagonal & 10 & $-$5 & $-$5 & 5 & 5 & 14.1 & 0 & 1 & 1 & 100 \\
+B diagonal & 15 & $-$7.5 & $-$7.5 & 7.5 & 7.5 & 21.2 & 0 & 1 & 1 & 100 \\
+B diagonal & 20 & $-$10 & $-$10 & 10 & 10 & 28.2 & 0.99 & 1 & 1 & 100 \\
+B diagonal & 30 & $-$15 & $-$15 & 15 & 15 & 42.2 & 1 & 1 & 1 & 100 \\
+B diagonal & 40 & $-$20 & $-$20 & 20 & 20 & 56 & 1 & 1 & 1 & 100 \\
+B diagonal & 60 & $-$30 & $-$30 & 30 & 30 & 82.8 & 1 & 1 & 1 & 100 \\
+B diagonal & 100 & $-$50 & $-$50 & 50 & 50 & 131 & 1 & 1 & 1 & 100 \\
+C same grid column & 4 & 20 & 0 & 20.1 & 4 & 4 & 0 & 0 & 0.91 & 100 \\
+C same grid column & 6 & 20 & 0 & 20.1 & 6 & 6 & 0 & 0.19 & 1 & 100 \\
+C same grid column & 8 & 20 & 0 & 20.2 & 8 & 8 & 0 & 1 & 1 & 100 \\
+C same grid column & 10 & 20 & 0 & 20.3 & 10 & 10 & 0 & 1 & 1 & 100 \\
+C same grid column & 15 & 20 & 0 & 20.7 & 15 & 15 & 0 & 1 & 1 & 100 \\
+C same grid column & 20 & 20 & 0 & 21.3 & 20 & 20 & 0 & 1 & 1 & 100 \\
+C same grid column & 30 & 20 & 0 & 23.3 & 30 & 30.2 & 1 & 1 & 1 & 100 \\
+C same grid column & 40 & 20 & 0 & 26.5 & 40 & 40.4 & 1 & 1 & 1 & 100 \\
+C same grid column & 60 & 20 & 0 & 43.2 & 60 & 62.6 & 0.94 & 1 & 1 & 100 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrr}
+\caption{URA 2x2 multipath. Coherent echo on the 2x2 array, 200 trials.}\\
+\toprule
+Row & resolved beamscan & resolved mvdr & resolved music & n trials \\ \midrule \endfirsthead
+\toprule
+Row & resolved beamscan & resolved mvdr & resolved music & n trials \\ \midrule \endhead
+\bottomrule \endfoot
+independent & 0.115 & 1 & 1 & 200 \\
+coherent & 0 & 0 & 0.135 & 200 \\
+coherent+FB & 0 & 0.89 & 0.985 & 200 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrr}
+\caption{URA 4x4 multipath. Coherent echo on the 4x4 array, 200 trials.}\\
+\toprule
+Row & resolved beamscan & resolved mvdr & resolved music & n trials \\ \midrule \endfirsthead
+\toprule
+Row & resolved beamscan & resolved mvdr & resolved music & n trials \\ \midrule \endhead
+\bottomrule \endfoot
+independent & 1 & 1 & 1 & 200 \\
+coherent & 1 & 1 & 0.96 & 200 \\
+coherent+FB & 1 & 1 & 0.995 & 200 \\
+coherent+SS & 1 & 1 & 1 & 200 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrrrr}
+\caption{Method comparison snapshots. Method comparison against snapshot count.}\\
+\toprule
+snapshots & rmse one source Beamforming & rmse one source MVDR & rmse one source MUSIC & resolved two sources Beamforming & resolved two sources MVDR & resolved two sources MUSIC \\ \midrule \endfirsthead
+\toprule
+snapshots & rmse one source Beamforming & rmse one source MVDR & rmse one source MUSIC & resolved two sources Beamforming & resolved two sources MVDR & resolved two sources MUSIC \\ \midrule \endhead
+\bottomrule \endfoot
+4 & 3.87 & 6.48 & 3.87 & 0 & 0.02 & 0.07 \\
+6 & 3.07 & 3.88 & 3.07 & 0 & 0.02 & 0.19 \\
+10 & 2.24 & 2.56 & 2.24 & 0 & 0.01 & 0.33 \\
+20 & 1.64 & 1.77 & 1.63 & 0 & 0 & 0.56 \\
+50 & 0.985 & 0.997 & 0.985 & 0 & 0 & 0.94 \\
+100 & 0.691 & 0.695 & 0.691 & 0 & 0 & 0.99 \\
+200 & 0.449 & 0.454 & 0.449 & 0 & 0 & 1 \\
+500 & 0.296 & 0.296 & 0.296 & 0 & 0 & 1 \\
+1000 & 0.202 & 0.203 & 0.202 & 0 & 0 & 1 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrrrr}
+\caption{Method comparison correlation. Method comparison against source correlation (fraction of trials resolved).}\\
+\toprule
+correlation & plain Beamforming & plain MVDR & plain MUSIC & fb Beamforming & fb MVDR & fb MUSIC \\ \midrule \endfirsthead
+\toprule
+correlation & plain Beamforming & plain MVDR & plain MUSIC & fb Beamforming & fb MVDR & fb MUSIC \\ \midrule \endhead
+\bottomrule \endfoot
+0 & 0 & 1 & 1 & 0 & 1 & 1 \\
+0.3 & 0 & 0.99 & 1 & 0 & 0.99 & 1 \\
+0.5 & 0 & 0.76 & 1 & 0 & 0.77 & 1 \\
+0.7 & 0 & 0.58 & 1 & 0 & 0.76 & 1 \\
+0.8 & 0 & 0.35 & 1 & 0 & 0.71 & 1 \\
+0.9 & 0 & 0.28 & 1 & 0.01 & 0.67 & 1 \\
+0.95 & 0 & 0.28 & 1 & 0 & 0.65 & 1 \\
+0.99 & 0 & 0.05 & 0.78 & 0.01 & 0.63 & 0.99 \\
+1 & 0 & 0 & 0.01 & 0.01 & 0.57 & 0.92 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrr}
+\caption{Method comparison resolution. Method comparison against source separation at three SNRs.}\\
+\toprule
+snr db & separation deg & method & fraction resolved \\ \midrule \endfirsthead
+\toprule
+snr db & separation deg & method & fraction resolved \\ \midrule \endhead
+\bottomrule \endfoot
+0 & 6 & Beamforming & 0 \\
+0 & 6 & MVDR & 0 \\
+0 & 6 & MUSIC & 0 \\
+0 & 8 & Beamforming & 0 \\
+0 & 8 & MVDR & 0 \\
+0 & 8 & MUSIC & 0 \\
+0 & 10 & Beamforming & 0 \\
+0 & 10 & MVDR & 0 \\
+0 & 10 & MUSIC & 0.01 \\
+0 & 14 & Beamforming & 0 \\
+0 & 14 & MVDR & 0 \\
+0 & 14 & MUSIC & 0.02 \\
+0 & 20 & Beamforming & 0 \\
+0 & 20 & MVDR & 0 \\
+0 & 20 & MUSIC & 0.35 \\
+0 & 30 & Beamforming & 0 \\
+0 & 30 & MVDR & 0 \\
+0 & 30 & MUSIC & 0.97 \\
+0 & 40 & Beamforming & 0 \\
+0 & 40 & MVDR & 0 \\
+0 & 40 & MUSIC & 1 \\
+0 & 60 & Beamforming & 0.27 \\
+0 & 60 & MVDR & 1 \\
+0 & 60 & MUSIC & 1 \\
+0 & 80 & Beamforming & 1 \\
+0 & 80 & MVDR & 1 \\
+0 & 80 & MUSIC & 1 \\
+10 & 6 & Beamforming & 0 \\
+10 & 6 & MVDR & 0 \\
+10 & 6 & MUSIC & 0.05 \\
+10 & 8 & Beamforming & 0 \\
+10 & 8 & MVDR & 0 \\
+10 & 8 & MUSIC & 0.15 \\
+10 & 10 & Beamforming & 0 \\
+10 & 10 & MVDR & 0 \\
+10 & 10 & MUSIC & 0.4 \\
+10 & 14 & Beamforming & 0 \\
+10 & 14 & MVDR & 0 \\
+10 & 14 & MUSIC & 0.88 \\
+10 & 20 & Beamforming & 0 \\
+10 & 20 & MVDR & 0 \\
+10 & 20 & MUSIC & 1 \\
+10 & 30 & Beamforming & 0 \\
+10 & 30 & MVDR & 0.55 \\
+10 & 30 & MUSIC & 1 \\
+10 & 40 & Beamforming & 0 \\
+10 & 40 & MVDR & 1 \\
+10 & 40 & MUSIC & 1 \\
+10 & 60 & Beamforming & 0.24 \\
+10 & 60 & MVDR & 1 \\
+10 & 60 & MUSIC & 1 \\
+10 & 80 & Beamforming & 1 \\
+10 & 80 & MVDR & 1 \\
+10 & 80 & MUSIC & 1 \\
+20 & 6 & Beamforming & 0 \\
+20 & 6 & MVDR & 0 \\
+20 & 6 & MUSIC & 0.34 \\
+20 & 8 & Beamforming & 0 \\
+20 & 8 & MVDR & 0 \\
+20 & 8 & MUSIC & 0.95 \\
+20 & 10 & Beamforming & 0 \\
+20 & 10 & MVDR & 0 \\
+20 & 10 & MUSIC & 1 \\
+20 & 14 & Beamforming & 0 \\
+20 & 14 & MVDR & 0 \\
+20 & 14 & MUSIC & 1 \\
+20 & 20 & Beamforming & 0 \\
+20 & 20 & MVDR & 1 \\
+20 & 20 & MUSIC & 1 \\
+20 & 30 & Beamforming & 0 \\
+20 & 30 & MVDR & 1 \\
+20 & 30 & MUSIC & 1 \\
+20 & 40 & Beamforming & 0 \\
+20 & 40 & MVDR & 1 \\
+20 & 40 & MUSIC & 1 \\
+20 & 60 & Beamforming & 0.28 \\
+20 & 60 & MVDR & 1 \\
+20 & 60 & MUSIC & 1 \\
+20 & 80 & Beamforming & 1 \\
+20 & 80 & MVDR & 1 \\
+20 & 80 & MUSIC & 1 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rr}
+\caption{Method comparison wrong l. MUSIC with the wrong source count.}\\
+\toprule
+music L & fraction resolved \\ \midrule \endfirsthead
+\toprule
+music L & fraction resolved \\ \midrule \endhead
+\bottomrule \endfoot
+1 & 0 \\
+2 & 1 \\
+3 & 0.91 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrr}
+\caption{Method comparison path errors. Method comparison with per channel phase errors.}\\
+\toprule
+phase spread deg & resolved Beamforming & resolved MVDR & resolved MUSIC \\ \midrule \endfirsthead
+\toprule
+phase spread deg & resolved Beamforming & resolved MVDR & resolved MUSIC \\ \midrule \endhead
+\bottomrule \endfoot
+0 & 0 & 0.66 & 0.83 \\
+2 & 0 & 0.59 & 0.83 \\
+5 & 0 & 0.5 & 0.65 \\
+10 & 0 & 0.44 & 0.45 \\
+15 & 0 & 0.22 & 0.23 \\
+20 & 0 & 0.19 & 0.19 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrr}
+\caption{Method comparison runtime. Runtime per estimate.}\\
+\toprule
+Row & ms Beamforming & ms MVDR & ms MUSIC \\ \midrule \endfirsthead
+\toprule
+Row & ms Beamforming & ms MVDR & ms MUSIC \\ \midrule \endhead
+\bottomrule \endfoot
+2x2 & 5.96 & 5.16 & 2.02 \\
+4x4 & 17.4 & 17.4 & 9.75 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrrr}
+\caption{URA channel errors direction finding. Direction error with channel errors, with and without broadside calibration.}\\
+\toprule
+phase spread deg & amp spread db & rmse uncal deg & fails uncal pct & rmse cal deg & fails cal pct \\ \midrule \endfirsthead
+\toprule
+phase spread deg & amp spread db & rmse uncal deg & fails uncal pct & rmse cal deg & fails cal pct \\ \midrule \endhead
+\bottomrule \endfoot
+0 & 0.5 & 0.138 & 0 & 0.147 & 0 \\
+2 & 0.5 & 1.07 & 0 & 0.142 & 0 \\
+5 & 0.5 & 2.4 & 2 & 0.153 & 0 \\
+10 & 0.5 & 5.12 & 37 & 0.157 & 0 \\
+15 & 0.5 & 7.76 & 63.5 & 0.142 & 0 \\
+20 & 0.5 & 10.4 & 74 & 0.159 & 0 \\
+30 & 0.5 & 17.6 & 92 & 0.152 & 0 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrr}
+\caption{URA channel errors steering. Steering loss with channel errors and two bit shifters.}\\
+\toprule
+phase spread deg & amp spread db & mean loss db & worst angle loss db & worst angle 95pct board loss db \\ \midrule \endfirsthead
+\toprule
+phase spread deg & amp spread db & mean loss db & worst angle loss db & worst angle 95pct board loss db \\ \midrule \endhead
+\bottomrule \endfoot
+0 & 0.5 & 0.714 & 1.33 & 1.74 \\
+5 & 0.5 & 0.744 & 1.37 & 1.86 \\
+10 & 0.5 & 0.817 & 1.48 & 2.3 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrrrrr}
+\caption{Phase shifter lines. Switched line dimensions on FR 4.}\\
+\toprule
+epsilon r & height mm & width 50ohm mm & epsilon eff & guided lambda mm & ref line mm & line 90 mm & line 180 mm \\ \midrule \endfirsthead
+\toprule
+epsilon r & height mm & width 50ohm mm & epsilon eff & guided lambda mm & ref line mm & line 90 mm & line 180 mm \\ \midrule \endhead
+\bottomrule \endfoot
+4.4 & 1.6 & 3.26 & 3.51 & 27.6 & 5 & 11.9 & 18.8 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrrrr}
+\caption{Phase shifter states. Simulated phase shifter states at 5.8 GHz.}\\
+\toprule
+state & target deg & phase deg & error deg & insertion loss db & s11 db & worst error in band deg \\ \midrule \endfirsthead
+\toprule
+state & target deg & phase deg & error deg & insertion loss db & s11 db & worst error in band deg \\ \midrule \endhead
+\bottomrule \endfoot
+0 & 0 & 0 & 0 & 3.25 & $-$20.3 & 0 \\
+1 & 90 & 86.7 & $-$3.28 & 2.69 & $-$8.17 & 4.63 \\
+2 & 180 & 180 & $-$0.0673 & 3.5 & $-$19.8 & 2.18 \\
+3 & 270 & 267 & $-$3.5 & 2.94 & $-$8.15 & 6.98 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrr}
+\caption{Phase shifter tolerance. Phase shifter tolerance to dielectric constant and line length error.}\\
+\toprule
+epsilon r & length error mm & err 90 deg & err 180 deg & err 270 deg \\ \midrule \endfirsthead
+\toprule
+epsilon r & length error mm & err 90 deg & err 180 deg & err 270 deg \\ \midrule \endhead
+\bottomrule \endfoot
+4.2 & $-$0.3 & $-$5.79 & $-$7.75 & $-$13.5 \\
+4.2 & $-$0.2 & $-$4.51 & $-$6.48 & $-$11 \\
+4.2 & $-$0.1 & $-$3.24 & $-$5.2 & $-$8.44 \\
+4.2 & 0 & $-$1.96 & $-$3.93 & $-$5.89 \\
+4.2 & 0.1 & $-$0.688 & $-$2.65 & $-$3.34 \\
+4.2 & 0.2 & 0.588 & $-$1.38 & $-$0.787 \\
+4.2 & 0.3 & 1.86 & $-$0.0997 & 1.76 \\
+4.3 & $-$0.3 & $-$4.85 & $-$5.83 & $-$10.7 \\
+4.3 & $-$0.2 & $-$3.56 & $-$4.54 & $-$8.1 \\
+4.3 & $-$0.1 & $-$2.27 & $-$3.25 & $-$5.52 \\
+4.3 & 0 & $-$0.981 & $-$1.96 & $-$2.94 \\
+4.3 & 0.1 & 0.309 & $-$0.673 & $-$0.364 \\
+4.3 & 0.2 & 1.6 & 0.617 & 2.22 \\
+4.3 & 0.3 & 2.89 & 1.91 & 4.8 \\
+4.4 & $-$0.3 & $-$3.91 & $-$3.91 & $-$7.82 \\
+4.4 & $-$0.2 & $-$2.61 & $-$2.61 & $-$5.22 \\
+4.4 & $-$0.1 & $-$1.3 & $-$1.3 & $-$2.61 \\
+4.4 & 0 & 0 & 0 & 0 \\
+4.4 & 0.1 & 1.3 & 1.3 & 2.61 \\
+4.4 & 0.2 & 2.61 & 2.61 & 5.22 \\
+4.4 & 0.3 & 3.91 & 3.91 & 7.82 \\
+4.5 & $-$0.3 & $-$2.97 & $-$1.99 & $-$4.97 \\
+4.5 & $-$0.2 & $-$1.66 & $-$0.676 & $-$2.33 \\
+4.5 & $-$0.1 & $-$0.338 & 0.642 & 0.305 \\
+4.5 & 0 & 0.98 & 1.96 & 2.94 \\
+4.5 & 0.1 & 2.3 & 3.28 & 5.58 \\
+4.5 & 0.2 & 3.62 & 4.6 & 8.21 \\
+4.5 & 0.3 & 4.94 & 5.92 & 10.9 \\
+4.6 & $-$0.3 & $-$2.04 & $-$0.0776 & $-$2.12 \\
+4.6 & $-$0.2 & $-$0.705 & 1.25 & 0.55 \\
+4.6 & $-$0.1 & 0.627 & 2.59 & 3.21 \\
+4.6 & 0 & 1.96 & 3.92 & 5.88 \\
+4.6 & 0.1 & 3.29 & 5.25 & 8.55 \\
+4.6 & 0.2 & 4.63 & 6.59 & 11.2 \\
+4.6 & 0.3 & 5.96 & 7.92 & 13.9 \\
+4.7 & $-$0.3 & $-$1.1 & 1.84 & 0.736 \\
+4.7 & $-$0.2 & 0.245 & 3.18 & 3.43 \\
+4.7 & $-$0.1 & 1.59 & 4.53 & 6.12 \\
+4.7 & 0 & 2.94 & 5.88 & 8.82 \\
+4.7 & 0.1 & 4.29 & 7.22 & 11.5 \\
+4.7 & 0.2 & 5.63 & 8.57 & 14.2 \\
+4.7 & 0.3 & 6.98 & 9.92 & 16.9 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrr}
+\caption{Power only SNR. Power only direction finding against SNR for two beacon types.}\\
+\toprule
+beacon & snr db & method & rmse deg & fails pct \\ \midrule \endfirsthead
+\toprule
+beacon & snr db & method & rmse deg & fails pct \\ \midrule \endhead
+\bottomrule \endfoot
+random & $-$10 & sweep & 21.2 & 100 \\
+random & $-$10 & BF full & 9.56 & 65 \\
+random & $-$10 & MVDR full & 9.51 & 63 \\
+random & $-$10 & MUSIC full & 10.1 & 71 \\
+random & $-$10 & BF power & 4.29 & 26 \\
+random & $-$10 & MVDR power & 4.29 & 26 \\
+random & $-$10 & MUSIC power & 4.31 & 28 \\
+random & $-$5 & sweep & 12.9 & 100 \\
+random & $-$5 & BF full & 3.58 & 16 \\
+random & $-$5 & MVDR full & 3.6 & 15 \\
+random & $-$5 & MUSIC full & 3.59 & 16 \\
+random & $-$5 & BF power & 1.74 & 0 \\
+random & $-$5 & MVDR power & 1.74 & 0 \\
+random & $-$5 & MUSIC power & 1.73 & 0 \\
+random & 0 & sweep & 11.8 & 100 \\
+random & 0 & BF full & 1.55 & 0 \\
+random & 0 & MVDR full & 1.56 & 0 \\
+random & 0 & MUSIC full & 1.55 & 0 \\
+random & 0 & BF power & 0.92 & 0 \\
+random & 0 & MVDR power & 0.92 & 0 \\
+random & 0 & MUSIC power & 0.921 & 0 \\
+random & 5 & sweep & 11.4 & 100 \\
+random & 5 & BF full & 0.86 & 0 \\
+random & 5 & MVDR full & 0.859 & 0 \\
+random & 5 & MUSIC full & 0.861 & 0 \\
+random & 5 & BF power & 0.723 & 0 \\
+random & 5 & MVDR power & 0.723 & 0 \\
+random & 5 & MUSIC power & 0.723 & 0 \\
+random & 10 & sweep & 11.3 & 100 \\
+random & 10 & BF full & 0.497 & 0 \\
+random & 10 & MVDR full & 0.501 & 0 \\
+random & 10 & MUSIC full & 0.497 & 0 \\
+random & 10 & BF power & 0.668 & 0 \\
+random & 10 & MVDR power & 0.694 & 0 \\
+random & 10 & MUSIC power & 0.669 & 0 \\
+random & 20 & sweep & 11.1 & 100 \\
+random & 20 & BF full & 0.148 & 0 \\
+random & 20 & MVDR full & 0.149 & 0 \\
+random & 20 & MUSIC full & 0.148 & 0 \\
+random & 20 & BF power & 0.62 & 0 \\
+random & 20 & MVDR power & 0.676 & 0 \\
+random & 20 & MUSIC power & 0.62 & 0 \\
+random & 30 & sweep & 11.1 & 100 \\
+random & 30 & BF full & 0.046 & 0 \\
+random & 30 & MVDR full & 0.0464 & 0 \\
+random & 30 & MUSIC full & 0.046 & 0 \\
+random & 30 & BF power & 0.589 & 0 \\
+random & 30 & MVDR power & 0.668 & 0 \\
+random & 30 & MUSIC power & 0.589 & 0 \\
+cw & $-$10 & sweep & 24.7 & 100 \\
+cw & $-$10 & BF full & 8.87 & 67 \\
+cw & $-$10 & MVDR full & 8.88 & 67 \\
+cw & $-$10 & MUSIC full & 9.08 & 66 \\
+cw & $-$10 & BF power & 4.08 & 21 \\
+cw & $-$10 & MVDR power & 4.09 & 21 \\
+cw & $-$10 & MUSIC power & 4.09 & 22 \\
+cw & $-$5 & sweep & 12.6 & 100 \\
+cw & $-$5 & BF full & 3.54 & 16 \\
+cw & $-$5 & MVDR full & 3.57 & 16 \\
+cw & $-$5 & MUSIC full & 3.54 & 15 \\
+cw & $-$5 & BF power & 1.75 & 0 \\
+cw & $-$5 & MVDR power & 1.75 & 0 \\
+cw & $-$5 & MUSIC power & 1.76 & 0 \\
+cw & 0 & sweep & 10.8 & 100 \\
+cw & 0 & BF full & 1.51 & 0 \\
+cw & 0 & MVDR full & 1.52 & 0 \\
+cw & 0 & MUSIC full & 1.51 & 0 \\
+cw & 0 & BF power & 0.689 & 0 \\
+cw & 0 & MVDR power & 0.688 & 0 \\
+cw & 0 & MUSIC power & 0.689 & 0 \\
+cw & 5 & sweep & 10.8 & 100 \\
+cw & 5 & BF full & 0.825 & 0 \\
+cw & 5 & MVDR full & 0.83 & 0 \\
+cw & 5 & MUSIC full & 0.824 & 0 \\
+cw & 5 & BF power & 0.36 & 0 \\
+cw & 5 & MVDR power & 0.36 & 0 \\
+cw & 5 & MUSIC power & 0.36 & 0 \\
+cw & 10 & sweep & 10.8 & 100 \\
+cw & 10 & BF full & 0.439 & 0 \\
+cw & 10 & MVDR full & 0.437 & 0 \\
+cw & 10 & MUSIC full & 0.439 & 0 \\
+cw & 10 & BF power & 0.198 & 0 \\
+cw & 10 & MVDR power & 0.198 & 0 \\
+cw & 10 & MUSIC power & 0.198 & 0 \\
+cw & 20 & sweep & 10.8 & 100 \\
+cw & 20 & BF full & 0.145 & 0 \\
+cw & 20 & MVDR full & 0.145 & 0 \\
+cw & 20 & MUSIC full & 0.145 & 0 \\
+cw & 20 & BF power & 0.0646 & 0 \\
+cw & 20 & MVDR power & 0.0649 & 0 \\
+cw & 20 & MUSIC power & 0.0646 & 0 \\
+cw & 30 & sweep & 10.8 & 100 \\
+cw & 30 & BF full & 0.0411 & 0 \\
+cw & 30 & MVDR full & 0.0416 & 0 \\
+cw & 30 & MUSIC full & 0.0411 & 0 \\
+cw & 30 & BF power & 0.0195 & 0 \\
+cw & 30 & MVDR power & 0.0196 & 0 \\
+cw & 30 & MUSIC power & 0.0195 & 0 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrr}
+\caption{Power only path errors. Power only direction finding with channel errors, uncalibrated and calibrated.}\\
+\toprule
+method & rmse uncalibrated deg & rmse calibrated deg \\ \midrule \endfirsthead
+\toprule
+method & rmse uncalibrated deg & rmse calibrated deg \\ \midrule \endhead
+\bottomrule \endfoot
+sweep & 11.7 & 11.7 \\
+BF full & 5.37 & 0.149 \\
+MVDR full & 5.42 & 0.15 \\
+MUSIC full & 5.37 & 0.149 \\
+BF power & 5.37 & 0.0671 \\
+MVDR power & 6.19 & 0.0795 \\
+MUSIC power & 5.37 & 0.0672 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrr}
+\caption{Power only two source. Power only two source resolution.}\\
+\toprule
+separation deg & method & fraction resolved \\ \midrule \endfirsthead
+\toprule
+separation deg & method & fraction resolved \\ \midrule \endhead
+\bottomrule \endfoot
+6 & BF full & 0 \\
+6 & MVDR full & 0 \\
+6 & MUSIC full & 0.39 \\
+6 & BF power & 0 \\
+6 & MVDR power & 0 \\
+6 & MUSIC power & 0.02 \\
+8 & BF full & 0 \\
+8 & MVDR full & 0 \\
+8 & MUSIC full & 0.92 \\
+8 & BF power & 0 \\
+8 & MVDR power & 0 \\
+8 & MUSIC power & 0.53 \\
+10 & BF full & 0 \\
+10 & MVDR full & 0 \\
+10 & MUSIC full & 1 \\
+10 & BF power & 0 \\
+10 & MVDR power & 0 \\
+10 & MUSIC power & 0.94 \\
+14 & BF full & 0 \\
+14 & MVDR full & 0 \\
+14 & MUSIC full & 1 \\
+14 & BF power & 0 \\
+14 & MVDR power & 0 \\
+14 & MUSIC power & 1 \\
+20 & BF full & 0 \\
+20 & MVDR full & 1 \\
+20 & MUSIC full & 1 \\
+20 & BF power & 0 \\
+20 & MVDR power & 0 \\
+20 & MUSIC power & 1 \\
+30 & BF full & 0 \\
+30 & MVDR full & 1 \\
+30 & MUSIC full & 1 \\
+30 & BF power & 0 \\
+30 & MVDR power & 1 \\
+30 & MUSIC power & 1 \\
+40 & BF full & 0 \\
+40 & MVDR full & 1 \\
+40 & MUSIC full & 1 \\
+40 & BF power & 0 \\
+40 & MVDR power & 1 \\
+40 & MUSIC power & 1 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrrrrr}
+\caption{Find then steer. Find then steer loop over 50 directions.}\\
+\toprule
+az deg & el deg & loss cal mean db & loss cal worst db & loss oracle mean db & loss uncal mean db & loss uncal worst db & music rmse cal deg \\ \midrule \endfirsthead
+\toprule
+az deg & el deg & loss cal mean db & loss cal worst db & loss oracle mean db & loss uncal mean db & loss uncal worst db & music rmse cal deg \\ \midrule \endhead
+\bottomrule \endfoot
+$-$60 & 0 & 0.95 & 1.5 & 0.95 & 0.961 & 1.5 & 0.0995 \\
+$-$55 & 0 & 0.945 & 1.72 & 0.945 & 0.957 & 1.72 & 0.0909 \\
+$-$50 & 0 & 0.961 & 1.61 & 0.961 & 1.01 & 1.76 & 0.0779 \\
+$-$45 & 0 & 0.878 & 1.38 & 0.878 & 0.885 & 1.38 & 0.0737 \\
+$-$40 & 0 & 0.643 & 1.33 & 0.643 & 0.645 & 1.33 & 0.0759 \\
+$-$35 & 0 & 0.517 & 1.09 & 0.517 & 0.517 & 1.09 & 0.0611 \\
+$-$30 & 0 & 0.437 & 0.969 & 0.437 & 0.437 & 0.969 & 0.0671 \\
+$-$25 & 0 & 0.548 & 1.16 & 0.548 & 0.548 & 1.16 & 0.0644 \\
+$-$20 & 0 & 0.819 & 1.61 & 0.819 & 0.819 & 1.61 & 0.0627 \\
+$-$15 & 0 & 1.06 & 1.75 & 1.06 & 1.09 & 1.81 & 0.0635 \\
+$-$10 & 0 & 0.935 & 1.6 & 0.935 & 0.966 & 1.87 & 0.0601 \\
+$-$5 & 0 & 0.705 & 1.49 & 0.705 & 0.705 & 1.49 & 0.0647 \\
+0 & 0 & 0.652 & 1.35 & 0.652 & 0.652 & 1.35 & 0.0587 \\
+5 & 0 & 0.723 & 1.33 & 0.723 & 0.727 & 1.46 & 0.0537 \\
+10 & 0 & 0.839 & 1.36 & 0.839 & 0.84 & 1.36 & 0.0662 \\
+15 & 0 & 0.871 & 1.74 & 0.871 & 0.881 & 1.74 & 0.0637 \\
+20 & 0 & 0.566 & 1.6 & 0.566 & 0.578 & 1.6 & 0.0638 \\
+25 & 0 & 0.348 & 0.959 & 0.348 & 0.348 & 0.959 & 0.0744 \\
+30 & 0 & 0.386 & 0.963 & 0.386 & 0.386 & 0.963 & 0.0591 \\
+35 & 0 & 0.458 & 1.02 & 0.458 & 0.458 & 1.02 & 0.0797 \\
+40 & 0 & 0.689 & 1.39 & 0.689 & 0.689 & 1.39 & 0.0732 \\
+45 & 0 & 0.769 & 1.6 & 0.769 & 0.773 & 1.78 & 0.0779 \\
+50 & 0 & 1.02 & 1.8 & 1.02 & 1.05 & 1.8 & 0.0795 \\
+55 & 0 & 1.05 & 1.64 & 1.05 & 1.05 & 1.64 & 0.0972 \\
+60 & 0 & 0.916 & 1.98 & 0.916 & 0.921 & 2.23 & 0.116 \\
+$-$60 & 20 & 0.831 & 1.51 & 0.831 & 0.89 & 1.65 & 0.0904 \\
+$-$55 & 20 & 0.878 & 1.67 & 0.878 & 1.01 & 2.35 & 0.0751 \\
+$-$50 & 20 & 0.82 & 1.44 & 0.82 & 0.909 & 1.68 & 0.0817 \\
+$-$45 & 20 & 0.856 & 1.5 & 0.856 & 0.886 & 1.75 & 0.0739 \\
+$-$40 & 20 & 0.732 & 1.38 & 0.732 & 0.766 & 1.38 & 0.0831 \\
+$-$35 & 20 & 0.737 & 1.48 & 0.737 & 0.764 & 1.72 & 0.0797 \\
+$-$30 & 20 & 0.665 & 1.28 & 0.665 & 0.667 & 1.28 & 0.0744 \\
+$-$25 & 20 & 0.779 & 1.31 & 0.778 & 0.828 & 1.94 & 0.0708 \\
+$-$20 & 20 & 0.929 & 1.54 & 0.929 & 1.02 & 1.65 & 0.0658 \\
+$-$15 & 20 & 0.933 & 1.44 & 0.932 & 1.02 & 1.59 & 0.0583 \\
+$-$10 & 20 & 0.866 & 1.24 & 0.866 & 0.876 & 1.35 & 0.0616 \\
+$-$5 & 20 & 0.63 & 1.44 & 0.63 & 0.631 & 1.44 & 0.0641 \\
+0 & 20 & 0.579 & 1.27 & 0.579 & 0.58 & 1.27 & 0.0629 \\
+5 & 20 & 0.616 & 1.5 & 0.616 & 0.617 & 1.5 & 0.0718 \\
+10 & 20 & 0.734 & 1.33 & 0.734 & 0.795 & 1.33 & 0.0628 \\
+15 & 20 & 0.796 & 1.43 & 0.796 & 0.938 & 1.84 & 0.0683 \\
+20 & 20 & 0.795 & 1.58 & 0.795 & 0.895 & 1.83 & 0.0685 \\
+25 & 20 & 0.67 & 1.35 & 0.67 & 0.71 & 1.64 & 0.0572 \\
+30 & 20 & 0.723 & 1.24 & 0.723 & 0.723 & 1.24 & 0.075 \\
+35 & 20 & 0.747 & 1.52 & 0.747 & 0.751 & 1.52 & 0.0733 \\
+40 & 20 & 0.843 & 1.44 & 0.843 & 0.85 & 1.44 & 0.0819 \\
+45 & 20 & 0.955 & 1.67 & 0.955 & 1.04 & 2.03 & 0.0858 \\
+50 & 20 & 0.977 & 1.41 & 0.977 & 1.07 & 2.07 & 0.0835 \\
+55 & 20 & 0.988 & 1.57 & 0.988 & 1.05 & 1.87 & 0.0895 \\
+60 & 20 & 0.867 & 1.4 & 0.867 & 0.942 & 1.75 & 0.094 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrr}
+\caption{URA 2x2 beam steering. Quantized beam steering against bit count.}\\
+\toprule
+az target deg & el target deg & bits & pointing err deg & peak loss db \\ \midrule \endfirsthead
+\toprule
+az target deg & el target deg & bits & pointing err deg & peak loss db \\ \midrule \endhead
+\bottomrule \endfoot
+$-$60 & 20 & 0 & 0 & 0 \\
+$-$60 & 20 & 1 & 70.5 & 1.91 \\
+$-$60 & 20 & 2 & 24.3 & 0 \\
+$-$60 & 20 & 3 & 10.2 & 0 \\
+$-$60 & 20 & 4 & 10 & 0 \\
+$-$50 & 20 & 0 & 0 & 0 \\
+$-$50 & 20 & 1 & 74.5 & 1.91 \\
+$-$50 & 20 & 2 & 16.5 & 0 \\
+$-$50 & 20 & 3 & 5.58 & 0 \\
+$-$50 & 20 & 4 & 5.58 & 0 \\
+$-$40 & 20 & 0 & 0 & 0 \\
+$-$40 & 20 & 1 & 44 & 0 \\
+$-$40 & 20 & 2 & 10.8 & 0 \\
+$-$40 & 20 & 3 & 11.9 & 0 \\
+$-$40 & 20 & 4 & 3.07 & 0 \\
+$-$30 & 20 & 0 & 0 & 0 \\
+$-$30 & 20 & 1 & 35.5 & 0 \\
+$-$30 & 20 & 2 & 11.2 & 0 \\
+$-$30 & 20 & 3 & 11.2 & 0 \\
+$-$30 & 20 & 4 & 5.58 & 0 \\
+$-$20 & 20 & 0 & 0 & 0 \\
+$-$20 & 20 & 1 & 28 & 0 \\
+$-$20 & 20 & 2 & 17.2 & 0 \\
+$-$20 & 20 & 3 & 7.28 & 0 \\
+$-$20 & 20 & 4 & 4.24 & 0 \\
+$-$10 & 20 & 0 & 0 & 0 \\
+$-$10 & 20 & 1 & 22.3 & 0 \\
+$-$10 & 20 & 2 & 25.1 & 0 \\
+$-$10 & 20 & 3 & 7.28 & 0 \\
+$-$10 & 20 & 4 & 3.07 & 0.000171 \\
+0 & 20 & 0 & 0 & 0 \\
+0 & 20 & 1 & 20 & 0 \\
+0 & 20 & 2 & 20 & 0 \\
+0 & 20 & 3 & 10 & 0 \\
+0 & 20 & 4 & 5.5 & 0 \\
+10 & 20 & 0 & 0 & 0 \\
+10 & 20 & 1 & 22.3 & 0 \\
+10 & 20 & 2 & 25.1 & 0 \\
+10 & 20 & 3 & 7.28 & 0 \\
+10 & 20 & 4 & 3.07 & 0.000171 \\
+20 & 20 & 0 & 0 & 0 \\
+20 & 20 & 1 & 28 & 0 \\
+20 & 20 & 2 & 17.2 & 0 \\
+20 & 20 & 3 & 7.28 & 0 \\
+20 & 20 & 4 & 4.24 & 0 \\
+30 & 20 & 0 & 0 & 0 \\
+30 & 20 & 1 & 35.5 & 0 \\
+30 & 20 & 2 & 11.2 & 0 \\
+30 & 20 & 3 & 11.2 & 0 \\
+30 & 20 & 4 & 5.58 & 0 \\
+40 & 20 & 0 & 0 & 0 \\
+40 & 20 & 1 & 44 & 0 \\
+40 & 20 & 2 & 10.8 & 0 \\
+40 & 20 & 3 & 11.9 & 0 \\
+40 & 20 & 4 & 3.07 & 0 \\
+50 & 20 & 0 & 0 & 0 \\
+50 & 20 & 1 & 139 & 1.91 \\
+50 & 20 & 2 & 16.5 & 0 \\
+50 & 20 & 3 & 5.58 & 0 \\
+50 & 20 & 4 & 5.58 & 0 \\
+60 & 20 & 0 & 0 & 0 \\
+60 & 20 & 1 & 145 & 1.91 \\
+60 & 20 & 2 & 24.3 & 0 \\
+60 & 20 & 3 & 10.2 & 0 \\
+60 & 20 & 4 & 10 & 0 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrr}
+\caption{URA vivaldi element. Vivaldi element pattern.}\\
+\toprule
+angle deg & az cut db & el cut db \\ \midrule \endfirsthead
+\toprule
+angle deg & az cut db & el cut db \\ \midrule \endhead
+\bottomrule \endfoot
+$-$180 & $-$5.67 & n/a \\
+$-$178 & $-$5.72 & n/a \\
+$-$176 & $-$5.86 & n/a \\
+$-$174 & $-$6.12 & n/a \\
+$-$172 & $-$6.48 & n/a \\
+$-$170 & $-$6.98 & n/a \\
+$-$168 & $-$7.62 & n/a \\
+$-$166 & $-$8.46 & n/a \\
+$-$164 & $-$9.53 & n/a \\
+$-$162 & $-$10.9 & n/a \\
+$-$160 & $-$12.7 & n/a \\
+$-$158 & $-$15.2 & n/a \\
+$-$156 & $-$18.7 & n/a \\
+$-$154 & $-$22.1 & n/a \\
+$-$152 & $-$20.2 & n/a \\
+$-$150 & $-$16 & n/a \\
+$-$148 & $-$12.7 & n/a \\
+$-$146 & $-$10.3 & n/a \\
+$-$144 & $-$8.4 & n/a \\
+$-$142 & $-$6.91 & n/a \\
+$-$140 & $-$5.73 & n/a \\
+$-$138 & $-$4.81 & n/a \\
+$-$136 & $-$4.13 & n/a \\
+$-$134 & $-$3.65 & n/a \\
+$-$132 & $-$3.38 & n/a \\
+$-$130 & $-$3.31 & n/a \\
+$-$128 & $-$3.46 & n/a \\
+$-$126 & $-$3.85 & n/a \\
+$-$124 & $-$4.5 & n/a \\
+$-$122 & $-$5.46 & n/a \\
+$-$120 & $-$6.84 & n/a \\
+$-$118 & $-$8.75 & n/a \\
+$-$116 & $-$11.4 & n/a \\
+$-$114 & $-$15.1 & n/a \\
+$-$112 & $-$18.1 & n/a \\
+$-$110 & $-$15.5 & n/a \\
+$-$108 & $-$11.7 & n/a \\
+$-$106 & $-$8.95 & n/a \\
+$-$104 & $-$7.01 & n/a \\
+$-$102 & $-$5.66 & n/a \\
+$-$100 & $-$4.76 & n/a \\
+$-$98 & $-$4.23 & n/a \\
+$-$96 & $-$4.04 & n/a \\
+$-$94 & $-$4.18 & n/a \\
+$-$92 & $-$4.65 & n/a \\
+$-$90 & $-$5.47 & $-$4.17 \\
+$-$88 & $-$6.68 & $-$3.33 \\
+$-$86 & $-$8.33 & $-$2.58 \\
+$-$84 & $-$10.4 & $-$1.97 \\
+$-$82 & $-$12.2 & $-$1.51 \\
+$-$80 & $-$12.5 & $-$1.2 \\
+$-$78 & $-$10.9 & $-$1.05 \\
+$-$76 & $-$8.7 & $-$1.05 \\
+$-$74 & $-$6.83 & $-$1.2 \\
+$-$72 & $-$5.38 & $-$1.49 \\
+$-$70 & $-$4.31 & $-$1.93 \\
+$-$68 & $-$3.56 & $-$2.51 \\
+$-$66 & $-$3.1 & $-$3.21 \\
+$-$64 & $-$2.89 & $-$3.99 \\
+$-$62 & $-$2.92 & $-$4.8 \\
+$-$60 & $-$3.17 & $-$5.51 \\
+$-$58 & $-$3.63 & $-$5.98 \\
+$-$56 & $-$4.29 & $-$6.09 \\
+$-$54 & $-$5.12 & $-$5.81 \\
+$-$52 & $-$6.05 & $-$5.22 \\
+$-$50 & $-$6.97 & $-$4.48 \\
+$-$48 & $-$7.65 & $-$3.71 \\
+$-$46 & $-$7.86 & $-$2.97 \\
+$-$44 & $-$7.49 & $-$2.3 \\
+$-$42 & $-$6.7 & $-$1.72 \\
+$-$40 & $-$5.72 & $-$1.23 \\
+$-$38 & $-$4.74 & $-$0.821 \\
+$-$36 & $-$3.83 & $-$0.488 \\
+$-$34 & $-$3.04 & $-$0.223 \\
+$-$32 & $-$2.37 & $-$0.0183 \\
+$-$30 & $-$1.82 & 0.133 \\
+$-$28 & $-$1.36 & 0.239 \\
+$-$26 & $-$0.995 & 0.305 \\
+$-$24 & $-$0.706 & 0.34 \\
+$-$22 & $-$0.484 & 0.348 \\
+$-$20 & $-$0.316 & 0.335 \\
+$-$18 & $-$0.194 & 0.307 \\
+$-$16 & $-$0.109 & 0.268 \\
+$-$14 & $-$0.0538 & 0.222 \\
+$-$12 & $-$0.0202 & 0.174 \\
+$-$10 & $-$0.00256 & 0.128 \\
+$-$8 & 0.00446 & 0.0852 \\
+$-$6 & 0.00523 & 0.0494 \\
+$-$4 & 0.00325 & 0.0225 \\
+$-$2 & 0.000997 & 0.00569 \\
+0 & 0 & 0 \\
+2 & 0.000764 & 0.00569 \\
+4 & 0.00279 & 0.0225 \\
+6 & 0.00456 & 0.0494 \\
+8 & 0.00358 & 0.0852 \\
+10 & $-$0.00361 & 0.128 \\
+12 & $-$0.0214 & 0.174 \\
+14 & $-$0.0551 & 0.222 \\
+16 & $-$0.111 & 0.268 \\
+18 & $-$0.196 & 0.307 \\
+20 & $-$0.317 & 0.335 \\
+22 & $-$0.485 & 0.348 \\
+24 & $-$0.708 & 0.34 \\
+26 & $-$0.996 & 0.305 \\
+28 & $-$1.36 & 0.239 \\
+30 & $-$1.82 & 0.133 \\
+32 & $-$2.37 & $-$0.0183 \\
+34 & $-$3.04 & $-$0.223 \\
+36 & $-$3.83 & $-$0.488 \\
+38 & $-$4.74 & $-$0.821 \\
+40 & $-$5.72 & $-$1.23 \\
+42 & $-$6.7 & $-$1.72 \\
+44 & $-$7.5 & $-$2.3 \\
+46 & $-$7.87 & $-$2.97 \\
+48 & $-$7.67 & $-$3.71 \\
+50 & $-$6.98 & $-$4.48 \\
+52 & $-$6.07 & $-$5.22 \\
+54 & $-$5.13 & $-$5.81 \\
+56 & $-$4.31 & $-$6.09 \\
+58 & $-$3.65 & $-$5.98 \\
+60 & $-$3.19 & $-$5.51 \\
+62 & $-$2.94 & $-$4.8 \\
+64 & $-$2.91 & $-$3.99 \\
+66 & $-$3.12 & $-$3.21 \\
+68 & $-$3.58 & $-$2.51 \\
+70 & $-$4.32 & $-$1.93 \\
+72 & $-$5.4 & $-$1.49 \\
+74 & $-$6.85 & $-$1.2 \\
+76 & $-$8.72 & $-$1.05 \\
+78 & $-$10.9 & $-$1.05 \\
+80 & $-$12.5 & $-$1.2 \\
+82 & $-$12.2 & $-$1.51 \\
+84 & $-$10.4 & $-$1.97 \\
+86 & $-$8.34 & $-$2.58 \\
+88 & $-$6.69 & $-$3.33 \\
+90 & $-$5.48 & $-$4.17 \\
+92 & $-$4.66 & n/a \\
+94 & $-$4.2 & n/a \\
+96 & $-$4.06 & n/a \\
+98 & $-$4.25 & n/a \\
+100 & $-$4.77 & n/a \\
+102 & $-$5.68 & n/a \\
+104 & $-$7.03 & n/a \\
+106 & $-$8.98 & n/a \\
+108 & $-$11.7 & n/a \\
+110 & $-$15.5 & n/a \\
+112 & $-$18.1 & n/a \\
+114 & $-$15.1 & n/a \\
+116 & $-$11.4 & n/a \\
+118 & $-$8.76 & n/a \\
+120 & $-$6.85 & n/a \\
+122 & $-$5.49 & n/a \\
+124 & $-$4.52 & n/a \\
+126 & $-$3.87 & n/a \\
+128 & $-$3.49 & n/a \\
+130 & $-$3.35 & n/a \\
+132 & $-$3.42 & n/a \\
+134 & $-$3.7 & n/a \\
+136 & $-$4.18 & n/a \\
+138 & $-$4.87 & n/a \\
+140 & $-$5.8 & n/a \\
+142 & $-$6.98 & n/a \\
+144 & $-$8.49 & n/a \\
+146 & $-$10.4 & n/a \\
+148 & $-$12.9 & n/a \\
+150 & $-$16.2 & n/a \\
+152 & $-$20.3 & n/a \\
+154 & $-$21.9 & n/a \\
+156 & $-$18.4 & n/a \\
+158 & $-$15.1 & n/a \\
+160 & $-$12.6 & n/a \\
+162 & $-$10.8 & n/a \\
+164 & $-$9.46 & n/a \\
+166 & $-$8.4 & n/a \\
+168 & $-$7.58 & n/a \\
+170 & $-$6.94 & n/a \\
+172 & $-$6.46 & n/a \\
+174 & $-$6.1 & n/a \\
+176 & $-$5.85 & n/a \\
+178 & $-$5.71 & n/a \\
+180 & $-$5.67 & n/a \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrrr}
+\caption{URA vivaldi gain. Gain with a Vivaldi stand in against the patch model.}\\
+\toprule
+array & bits & element & realised gain broadside dbi & worst drop az db & worst drop el db \\ \midrule \endfirsthead
+\toprule
+array & bits & element & realised gain broadside dbi & worst drop az db & worst drop el db \\ \midrule \endhead
+\bottomrule \endfoot
+2x2 & 2 & Vivaldi (EM stand in) & 6.7 & 8.39 & 7.35 \\
+2x2 & 2 & patch model (6 dBi, cos) & 8.87 & 7.54 & 7.54 \\
+4x4 & 3 & Vivaldi (EM stand in) & 11 & 7.92 & 6.51 \\
+4x4 & 3 & patch model (6 dBi, cos) & 13.2 & 6.76 & 6.76 \\
+\end{longtable}}
+
+{\scriptsize\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{rrrrrrrr}
+\caption{URA vivaldi direction finding. Direction finding with the Vivaldi stand in.}\\
+\toprule
+sweep & angle deg & az deg & el deg & rmse ideal deg & rmse vivaldi deg & snr vivaldi db & fails vivaldi pct \\ \midrule \endfirsthead
+\toprule
+sweep & angle deg & az deg & el deg & rmse ideal deg & rmse vivaldi deg & snr vivaldi db & fails vivaldi pct \\ \midrule \endhead
+\bottomrule \endfoot
+azimuth & $-$60 & $-$59.7 & 0.13 & 0.205 & 0.306 & 16.8 & 0 \\
+azimuth & $-$45 & $-$44.7 & 0.13 & 0.149 & 0.356 & 12.4 & 0 \\
+azimuth & $-$30 & $-$29.7 & 0.13 & 0.145 & 0.169 & 18.2 & 0 \\
+azimuth & $-$15 & $-$14.7 & 0.13 & 0.13 & 0.127 & 19.9 & 0 \\
+azimuth & 0 & 0.27 & 0.13 & 0.136 & 0.136 & 20 & 0 \\
+azimuth & 15 & 15.3 & 0.13 & 0.132 & 0.129 & 19.9 & 0 \\
+azimuth & 30 & 30.3 & 0.13 & 0.148 & 0.176 & 18.1 & 0 \\
+azimuth & 45 & 45.3 & 0.13 & 0.165 & 0.395 & 12.3 & 0 \\
+azimuth & 60 & 60.3 & 0.13 & 0.206 & 0.304 & 16.8 & 0 \\
+elevation & $-$60 & 0.27 & $-$59.9 & 0.21 & 0.393 & 14.5 & 0 \\
+elevation & $-$45 & 0.27 & $-$44.9 & 0.164 & 0.224 & 17.4 & 0 \\
+elevation & $-$30 & 0.27 & $-$29.9 & 0.145 & 0.134 & 20.1 & 0 \\
+elevation & $-$15 & 0.27 & $-$14.9 & 0.13 & 0.129 & 20.2 & 0 \\
+elevation & 0 & 0.27 & 0.13 & 0.126 & 0.13 & 20 & 0 \\
+elevation & 15 & 0.27 & 15.1 & 0.131 & 0.117 & 20.2 & 0 \\
+elevation & 30 & 0.27 & 30.1 & 0.146 & 0.141 & 20.1 & 0 \\
+elevation & 45 & 0.27 & 45.1 & 0.157 & 0.212 & 17.3 & 0 \\
+elevation & 60 & 0.27 & 60.1 & 0.216 & 0.388 & 14.5 & 0 \\
+\end{longtable}}
