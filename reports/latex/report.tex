@@ -1,0 +1,450 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathptmx}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[bottom]{footmisc}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{longtable}
+\graphicspath{{figs/}}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\setstretch{1.08}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.5em}
+\titlespacing*{\subsection}{0pt}{1em}{0.3em}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\openitem}[1]{\par\smallskip\noindent\textit{Open item.} #1\par}
+
+\newcommand{\vizfig}[3]{\begin{figure}[H]\centering\includegraphics[width=#2\textwidth]{#1}\caption{Visualization of our simulation data. #3}\end{figure}}
+\newcommand{\simfig}[3]{\begin{figure}[H]\centering\includegraphics[width=#2\textwidth]{#1}\caption{Simulation output. #3}\end{figure}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Sub 6 GHz RF Beamforming\par}
+\vspace{0.3em}
+{\large Direction Finding and Beam Steering with a Small 5.8 GHz Array\par}
+\vspace{0.3em}
+{\large Midterm Report\par}
+\vspace{1.2em}
+Ayan Basheer \quad Dhruv Patel \quad Mamadou Balde\par
+\vspace{0.4em}
+{\small The University of Texas at Dallas, RIDE Program\par
+Rough draft, October 19, 2026\par}
+\end{center}
+\vspace{0.6em}
+\hrule
+\vspace{0.8em}
+\begin{center}\textbf{Abstract}\end{center}
+\begin{quote}\small
+This report documents the first half of a project to find the direction of a 5.8 GHz signal, and to steer a beam toward it, using a very small array of patch antennas. The intended application is locating a beacon carried on a drone. Using a fixed simulation procedure, we compare a four element line, a 2x2 array and a 4x4 array, and three estimation methods: beamscan, MVDR and MUSIC. At 20 dB signal to noise ratio the 2x2 array locates a single source to 0.15 degrees RMS and the 4x4 array to 0.031 degrees. The 2x2 array cannot separate two sources that share an axis of the array, and it loses a correlated echo unless forward backward averaging is applied. A hardware plan built on two bit switched line phase shifters and a single power detector is shown in simulation to recover direction from power measurements alone, to 0.065 degrees for a steady tone at 20 dB, and to steer with a mean loss of 0.77 dB. The antennas are being supplied by the antenna group and no measurement has yet been made. This report states the results, the exact ranges tested, the reasons for each design choice, the budget, and a roadmap through the final presentation on December 7 and the final report on December 11.
+\end{quote}
+\vspace{0.2em}\hrule
+\vspace{0.5em}
+{\small\textit{Draft status. This is a very rough draft. The explanations that accompany figures are brief and several need more in depth discussion. Sources have not yet been attached and are to be added. The saved data tables are not included here; they are kept as a separate tagged reference file.}\par}
+
+\section{Introduction}
+\subsection{Objective}
+The objective is to extract as much information as possible from a small array of antennas at 5.8 GHz, for two purposes at once. The first is steering: determining where a signal is, so that a beam can be pointed at it. The second is signal detection: determining whether a signal is present, how strong it is, how many sources there are, and whether part of it is an echo. We want every limitation of this approach established in simulation, then confirmed or corrected on physical hardware, so that software can be designed for use in a specific scope. The scope we design toward is locating a beacon carried on a drone.
+
+\subsection{Why an array can find a direction}
+A wave from a distant source reaches each antenna at a slightly different time. The difference appears as a phase difference between neighbouring antennas. For antennas spaced $d$ apart and a source at angle $\theta$ from broadside, the phase step is
+\begin{equation}
+\Delta\varphi = 360^\circ\,\frac{d}{\lambda}\,\sin\theta ,
+\end{equation}
+which equals $180^\circ\sin\theta$ at half wavelength spacing. At 5.8 GHz the wavelength is $\lambda = c/f = 51.688$ mm and half wavelength spacing is 25.844 mm. A source 30 degrees off broadside therefore produces a 90 degree phase step. Measuring those phase steps reveals the angle, and applying the opposite phase steps before summing the signals points a beam at that angle.
+
+\subsection{Antennas and hardware status}
+The antenna elements are patch antennas. Their patterns, and the array patterns built from them, were modelled with the MATLAB Antenna Toolbox, and the simulations use a patch model with 6 dBi element gain and a cosine pattern. A stand in for a tapered slot (Vivaldi) element was also simulated to see how a different element changes the results. The physical patch antennas are being produced by the antenna group and we are waiting on them. The remaining hardware is on hand as a proof of concept, so that the phase shifter board, detector and controller can be developed and tested while the antennas are completed. All results in this report are therefore from simulation.
+
+\subsection{Scope of this report}
+Three arrays are studied: a four element line, a 2x2 grid and a 4x4 grid. The 2x2 grid is the array we intend to build for the proof of concept. The 4x4 grid is the later target, once time and budget allow, and serves in this report as the reference for what additional elements would buy. A Butler matrix, a fixed passive network that forms beams without phase shifters, is outside the scope of the build. It is hypothetical for this project, but the simulations include it because it is a realistic alternative worth keeping in view.
+
+\subsection{Organization}
+Section~\ref{sec:arrays} defines the arrays and algorithms. Section~\ref{sec:method} describes the simulation method. Section~\ref{sec:design} states the design parameters and the reasons for them. Section~\ref{sec:results} gives the simulation results. Section~\ref{sec:relate} relates the results to one another. Section~\ref{sec:hw} describes the hardware implementation and budget. Section~\ref{sec:limits} lists limitations and open items. Section~\ref{sec:concl} gives the conclusion, the roadmap and future work. The appendix lists every simulation run. The saved data tables are kept in a separate reference file and are not part of this report. Figures labelled as visualizations are plots we made from the saved results of our simulations. Figures labelled as simulation output are the plots produced directly by the simulation scripts.
+
+\section{Arrays and Algorithms}\label{sec:arrays}
+\subsection{The three arrays}
+\textbf{ULA, the uniform linear array.} Antennas placed in a straight line at equal spacing. We simulated four elements at half wavelength spacing. A linear array is rotationally symmetric about its own axis, so it measures one angle only and cannot tell a source above it from one below it.
+
+\textbf{URA, the uniform rectangular array.} Antennas placed on a flat grid at equal spacing, here also half wavelength. Phase is measured along two axes, so both azimuth and elevation are recovered. A 2x2 URA has four elements and a 4x4 URA has sixteen.
+
+\begin{table}[H]
+\centering\small
+\caption{The three arrays compared, with simulated data. Accuracy values are for MUSIC on the half degree grid file at 20 dB, with failures at minus 10 dB.}\label{tab:arrays}
+\begin{tabular}{p{1.1in}p{1.6in}p{1.6in}p{1.6in}}
+\toprule
+ & ULA (4 elements) & URA 2x2 (4 elements) & URA 4x4 (16 elements)\\
+\midrule
+Angles measured & Azimuth only & Azimuth and elevation & Azimuth and elevation\\
+Array gain & 6.02 dB & 6.02 dB & 12.04 dB\\
+Beam width (azimuth, 3 dB) & 26 degrees & 60 degrees & 26.3 degrees\\
+Highest sidelobe & minus 11.3 dB & none (two elements per axis) & minus 11.3 dB\\
+Gross failures at minus 10 dB (MUSIC) & 8.3 percent & 72.3 percent & 0 percent\\
+Failures at minus 15 dB (MUSIC) & 64.3 percent & 96.3 percent & 22.3 percent\\
+Two source limit & one axis only & never resolves pairs that share an axis; diagonal pairs from 14.1 degrees & resolves same axis pairs from 4 degrees\\
+Echoes (coherent) & not tested & MUSIC 13.5 percent, 98.5 percent with forward backward averaging & MUSIC 96 percent\\
+Main advantage & Narrow beam for four elements; simplest & Two angles from four elements; no sidelobes; cheapest & Best accuracy and resolution; handles echoes\\
+Main disadvantage & No elevation & Wide beam; weak at low SNR; one source only & Sixteen elements, about four times the cost and size\\
+\bottomrule
+\end{tabular}
+\end{table}
+The 2x2 array has two elements per axis, so its beam is more than twice as wide as the four element line that was used first. It has no sidelobes at all, which means it is immune to off angle interference that leaks into the other two arrays at minus 11.3 dB. For a proof of concept where the source position is controlled this is a reasonable trade of resolution for immunity, and it is why the 2x2 is the build target. The 4x4 recovers the line array beam width in both axes.
+
+\subsection{Algorithms}
+Each algorithm turns the measured signals into a direction estimate. They all start from the sample covariance matrix $\mathbf{R}$, which records how every antenna signal relates to every other.
+\begin{description}[leftmargin=1.2em,itemsep=0.2em]
+\item[Beamscan]. Points a beam at each candidate direction and reads the power. The peak is the estimate. Robust and simple, limited by the beam width.
+\item[MVDR] (minimum variance distortionless response). A beam that passes the look direction and suppresses power from elsewhere. Sharper than beamscan, but it inverts the covariance and becomes unreliable with few snapshots or strongly correlated sources.
+\item[MUSIC] (multiple signal classification). Splits the covariance into a signal subspace and a noise subspace and searches for directions orthogonal to the noise. Very sharp peaks and the best two source resolution, but it requires the number of sources as an input and fails on fully correlated echoes unless corrected.
+\item[Forward backward averaging.] Averages the covariance with its mirrored, conjugated copy, which restores rank when two sources are correlated, as with an echo. Costs nothing in hardware.
+\item[Spatial smoothing.] Splits a larger array into overlapping subarrays and averages their covariances, with the same purpose. It needs spare elements, so it is possible on the 4x4 array and not on the 2x2.
+\item[Power only reconstruction.] A single power detector is used with many phase shifter settings. The detected power at each setting is a known function of the covariance, so the covariance can be solved by least squares and then passed to MUSIC. This replaces four receivers with one detector.
+\item[Find then steer.] A control loop: listen at 64 settings, rebuild the covariance, find the direction with MUSIC, steer to the nearest available phase state, and hold.
+\item[Calibration.] One measurement against a source at broadside measures the unequal phase and gain of the channels so that they can be removed in software.
+\end{description}
+The equations for each are given in Section~\ref{sec:method}.
+
+\section{Simulation Method}\label{sec:method}
+Every result in this report comes from the same procedure, implemented in MATLAB.\footnote{The scripts are in the matlab folder of the project repository, and the saved output tables are in the experiments folder. The main scripts are named ura\_method\_comparison, ura\_power\_only\_doa, ura\_find\_then\_steer, ura\_2x2\_switched\_line\_steering, ura\_2x2\_beam\_steering and ura\_spacing\_tolerance.} A steering vector for the true direction is built from the array geometry. Two hundred snapshots are generated by multiplying the steering vector by a random signal and adding complex Gaussian noise at a stated signal to noise ratio per antenna. The sample covariance matrix is formed, an estimator is run over a grid of directions, and the peak is refined to 0.0005 degrees. The estimated direction is compared with the truth. Seeds are fixed so every run can be repeated exactly.
+
+\subsection{Estimators}
+Let $\mathbf{R}$ be the sample covariance matrix, $\mathbf{R}=\frac{1}{K}\sum_k \mathbf{x}(k)\mathbf{x}(k)^{H}$, and $\mathbf{a}(\theta)$ the steering vector. The three estimators are
+\begin{equation}
+P_{\text{beam}}=\frac{\mathbf{a}^{H}\mathbf{R}\,\mathbf{a}}{\mathbf{a}^{H}\mathbf{a}},\qquad
+P_{\text{MVDR}}=\frac{1}{\mathbf{a}^{H}\mathbf{R}^{-1}\mathbf{a}},\qquad
+P_{\text{MUSIC}}=\frac{1}{\mathbf{a}^{H}\mathbf{E}_n\mathbf{E}_n^{H}\mathbf{a}} ,
+\end{equation}
+where $\mathbf{E}_n$ holds the noise subspace eigenvectors of $\mathbf{R}$. When an echo makes two sources fully correlated, forward backward averaging replaces $\mathbf{R}$ with
+\begin{equation}
+\mathbf{R}_{fb}=\tfrac12\left(\mathbf{R}+\mathbf{J}\mathbf{R}^{*}\mathbf{J}\right),
+\end{equation}
+where $\mathbf{J}$ is the exchange matrix.
+
+\subsection{Metrics}
+Accuracy is the root mean square error in degrees. A gross failure is a trial with error above 5 degrees. Two sources count as resolved when two peaks are found within tolerance of the true directions. Array gain is $10\log_{10}N$ dB for $N$ elements, 6.02 dB for four and 12.04 dB for sixteen. Trials per setting range from 20 to 1000, as listed in Appendix~\ref{app:cat}. Most sweeps refine the peak to 0.0005 degrees; the all arrays comparison file searches on a half degree grid, which sets a floor on its errors and gives slightly different failure rates at low SNR.\footnote{For the 2x2 array at minus 5 dB the grid based file gives 15.3 percent failures and the refined sweep gives 11.7 percent. This report quotes the refined sweep where both exist.}
+
+\subsection{Hardware models}
+Hardware effects were added step by step: a two bit switched line phase shifter model on FR 4 board material, per channel phase and gain errors with and without a calibration, a power detector in place of receivers, a patch antenna element model from the MATLAB Antenna Toolbox, a Vivaldi stand in element, and a Butler matrix network. The power only method uses one detector and 64 phase shifter settings. For setting vector $\mathbf{w}_m$ and detected power $p_m$,
+\begin{equation}
+p_m=\mathbf{w}_m^{H}\mathbf{R}\,\mathbf{w}_m,\qquad m=1,\dots,64 ,
+\end{equation}
+which is solved by least squares for the 13 unknowns of $\mathbf{R}$ in the 2x2 case. MUSIC is then run on the rebuilt matrix.
+
+\section{Design Parameters and Rationale}\label{sec:design}
+Table~\ref{tab:params} states each design decision with the evidence for it.
+\begin{table}[H]
+\centering\small
+\caption{Design decisions and the evidence behind them.}\label{tab:params}
+\begin{tabular}{p{1.05in}p{1.35in}p{3.7in}}
+\toprule
+Parameter & Choice & Reason \\
+\midrule
+Frequency & 5.8 GHz & Half wavelength spacing is 25.8 mm, which fits a small board, and the required parts exist at this band. \\
+Spacing & 0.5 wavelength & Grating lobes appear above 0.536 wavelength for a source at 60 degrees. Failures rise from 0 percent to 76 percent between 0.625 and 0.75 wavelength. \\
+Array & 2x2 built, 4x4 later & The 2x2 gives azimuth and elevation with four elements. The 4x4 is 4.9 times more accurate but needs 16 elements. \\
+Elements & Patch antennas & Modelled with the MATLAB Antenna Toolbox at 8.87 dBi broadside gain for the 2x2 array. Produced by the antenna group. \\
+Phase control & Two bit switched lines & Cheapest path to steering: about \$124 in the proposal, against about \$1,122 for two coherent receivers. A Butler matrix at about \$116 is a hypothetical alternative. \\
+Estimator & MUSIC with forward backward averaging & Best resolution in the comparison, and it recovers coherent echoes. \\
+Sensing & One power detector & Replaces four receivers by rebuilding the covariance from power at 64 settings. \\
+Calibration & One broadside measurement & Removes channel phase and gain spread in simulation. \\
+Board & FR 4 microstrip & Lowest cost. Its loss, 2.7 to 3.5 dB per shifter, is accepted. \\
+Controller and detector & STM32 NUCLEO F446RE, AD8318 & Low cost, with enough input and output lines for the switches. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Simulation Results}\label{sec:results}
+\subsection{One source}\label{sec:one}
+With one source, accuracy is set by SNR and aperture. Figure~\ref{fig:snr} shows RMS error against SNR at 30 degrees azimuth and 20 degrees elevation, 300 trials per point. At 20 dB the 2x2 array reaches 0.153 degrees and the 4x4 array 0.031 degrees. The 2x2 array has gross failures of 11.7 percent at minus 5 dB and 73.3 percent at minus 10 dB. The 4x4 array has none at minus 10 dB and 22 percent at minus 15 dB. Error across azimuth stays below 0.25 degrees for the 2x2 array across plus or minus 60 degrees at 20 dB, and below 0.05 degrees for the 4x4 array.
+\begin{figure}[H]
+\centering\includegraphics[width=0.78\textwidth]{f_snr.pdf}
+\caption{Visualization of our simulation data. Direction error against SNR, source at 30 degrees azimuth and 20 degrees elevation, MUSIC, 300 trials.}\label{fig:snr}
+\end{figure}
+The simulation outputs behind these numbers follow. The first shows the spectra of the three algorithms for one trial of the 2x2 array, the next two the error across angle for each array, and the remaining ones compare the arrays directly.
+\simfig{ura2x2_spectra_az30_el20_snr20}{0.92}{Spectra of beamscan, MVDR and MUSIC for one source at 30 degrees azimuth and 20 degrees elevation, 20 dB SNR, 2x2 array.}
+\simfig{ura2x2_angle_sweep_el20_snr20}{0.92}{Error across azimuth for the 2x2 array at 20 degrees elevation and 20 dB. Error is smallest near broadside and grows toward the edges because the phase step depends on the sine of the angle.}
+\simfig{ura4x4_angle_sweep_el20_snr20}{0.92}{The same angle sweep for the 4x4 array, with errors about four times smaller.}
+\simfig{ura4x4_vs_2x2_angle_sweep}{0.92}{Direct comparison of the 4x4 and 2x2 arrays across angle.}
+\simfig{ura4x4_vs_2x2_snr_sweep}{0.92}{Direct comparison of the 4x4 and 2x2 arrays across SNR. The 4x4 array holds its accuracy about 10 dB lower in SNR.}
+\simfig{ura2x2_vs_ula_snr_sweep}{0.92}{The 2x2 array against the four element line across SNR. The line array is more accurate in azimuth at low SNR because its beam is narrower in that axis, but it measures no elevation.}
+\simfig{snr_all_arrays}{0.92}{All three arrays with all three algorithms across SNR on the half degree grid search. At low SNR the algorithms differ little; the array matters far more than the algorithm.}
+
+\subsection{Beam width, spacing and tolerance}\label{sec:spacing}
+Beam width shrinks with aperture: 59.9 degrees for the 2x2 array and 26.3 degrees for the 4x4 array, against 60.0 degrees from the formula for the 2x2. The first sidelobe sits at minus 11.30 dB. Beam width keeps shrinking as spacing grows, but grating lobes appear once spacing exceeds
+\begin{equation}
+d_{\text{grating}}=\frac{\lambda}{1+\sin\theta_0},
+\end{equation}
+which is 0.667 wavelength at 30 degrees, 0.586 at 45 degrees and 0.536 at 60 degrees. Figure~\ref{fig:spacing} shows the effect on direction finding. For a source at 60 degrees, failures jump from zero to about 85 percent just above 0.536 wavelength. For a source at 30 degrees they stay at zero across 0.40 to 0.60 wavelength, and in the wider sweep they reach 75.7, 84.3 and 83.7 percent for the 2x2 array at 0.75, 0.875 and 1.0 wavelength. The beam widths at 0.25 to 1.0 wavelength are 173.7, 83.5, 59.9, 47.1, 38.9, 33.2 and 28.9 degrees for the 2x2 array, and 54.1, 35.3, 26.3, 21.0, 17.4, 14.9 and 13.1 degrees for the 4x4 array.
+
+If the board is built at a spacing different from the one the software assumes, the estimated angle is biased:
+\begin{equation}
+\sin\hat\theta=\frac{d_{\text{actual}}}{d_{\text{assumed}}}\sin\theta .
+\end{equation}
+A 1 mm spacing error turns a 60 degree source into 64.1 degrees. Board tolerance is therefore a calibration problem, treated in Section~\ref{sec:echo}.
+\begin{figure}[H]
+\centering\includegraphics[width=0.78\textwidth]{f_spacing.pdf}
+\caption{Visualization of our simulation data. Share of 2x2 trials with gross failure against spacing from 0.40 to 0.60 wavelength, two source angles.}\label{fig:spacing}
+\end{figure}
+\simfig{ura2x2_vs_4x4_vs_ula_beamwidth}{0.85}{Azimuth beam width of the 2x2 array, the 4x4 array and the four element line. The 2x2 beam is the widest and has no sidelobes.}
+\simfig{ura_spacing_patterns}{0.92}{Array patterns at different spacings. As spacing grows the main beam narrows and extra lobes appear.}
+\simfig{ura_spacing_doa}{0.92}{Direction finding error against spacing for the 2x2 and 4x4 arrays.}
+\simfig{ura_spacing_tolerance}{0.92}{Spacing tolerance from 0.40 to 0.60 wavelength: leakage into the wrong direction when the beam is steered, and direction finding failures.}
+\simfig{ura_spacing_mismatch}{0.92}{Angle bias when the board is built at a spacing different from the spacing assumed in software. The bias is a fixed fraction of the sine of the angle.}
+\simfig{ura2x2_grating_lobes_pattern_cut}{0.85}{Cut through the 2x2 pattern showing a grating lobe at full wavelength spacing.}
+\simfig{ura2x2_grating_lobes_music_maps}{0.92}{MUSIC maps for the 2x2 array showing the false direction that appears at full wavelength spacing.}
+\simfig{ura_gain_vs_spacing}{0.85}{Array gain and directivity against spacing. Array gain stays at 6.02 dB for four elements while directivity grows with spacing.}
+\simfig{ura_gain_and_coverage}{0.85}{Gain and beam coverage against phase shifter bit count.}
+
+Amplitude weighting of the 4x4 array lowers sidelobes at the cost of a wider main beam and some gain, as Table~\ref{tab:taper} shows.
+\begin{table}[H]
+\centering\small
+\caption{Amplitude tapering on the 4x4 array, steered to broadside.}\label{tab:taper}
+\begin{tabular}{lccc}
+\toprule
+Window & Beam width (deg) & Highest sidelobe (dB) & Taper loss (dB)\\
+\midrule
+Uniform & 26.3 & $-$11.3 & 0\\
+Taylor, $-$30 dB & 31.6 & $-$25.4 & $-$1.02\\
+Chebyshev, $-$20 dB & 30.0 & $-$20.0 & $-$0.61\\
+Chebyshev, $-$30 dB & 32.5 & $-$30.0 & $-$1.29\\
+Chebyshev, $-$40 dB & 33.8 & $-$40.0 & $-$1.63\\
+Hamming & 46.7 & none seen & $-$4.40\\
+\bottomrule
+\end{tabular}
+\end{table}
+\simfig{ura4x4_tapering_patterns}{0.92}{Patterns of the 4x4 array under each taper.}
+\simfig{ura4x4_tapering_weak_source}{0.92}{Effect of tapering on a weak source close to a strong one. Beamscan with a taper sees the weak source with a bias of up to 3.55 degrees, while MUSIC places it correctly.}
+
+\subsection{Two sources}\label{sec:two}
+Two independent sources were placed at a range of separations in three layouts: the same elevation, the same grid column and a diagonal pair. The result is structural. A 2x2 array cannot separate sources that share an axis: MUSIC resolves at most 2 percent of same elevation pairs from 10 to 100 degrees apart and at most 29 percent of same column pairs. For diagonal pairs the 2x2 array resolves from 14.1 degrees with MUSIC, 28.2 degrees with MVDR and 69.6 degrees with beamscan. The 4x4 array resolves same row pairs from 4 degrees with MUSIC, 8 degrees with MVDR and 30 degrees with beamscan (Figure~\ref{fig:two} and Table~\ref{tab:two}). A 2x2 array is therefore a single beacon direction finder. Where a second transmitter or a strong reflection may appear, the 4x4 array or a different strategy is needed.
+\begin{figure}[H]
+\centering\includegraphics[width=0.78\textwidth]{f_two.pdf}
+\caption{Visualization of our simulation data. MUSIC resolution of two independent sources against their separation, 20 dB, 100 trials.}\label{fig:two}
+\end{figure}
+\begin{table}[H]
+\centering\small
+\caption{Smallest separation, in degrees, resolved in at least 90 percent of trials.}\label{tab:two}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{2x2 array} & \multicolumn{3}{c}{4x4 array}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Layout & MUSIC & MVDR & Beamscan & MUSIC & MVDR & Beamscan\\
+\midrule
+Same elevation & never & never & never & 4 & 8 & 30\\
+Same grid column & never & never & never & 4 & 8 & 30.2\\
+Diagonal & 14.1 & 28.2 & 69.6 & 5.7 & 5.7 & 28.2\\
+\bottomrule
+\end{tabular}
+\end{table}
+\simfig{ura2x2_two_source_resolution}{0.92}{Resolution of two sources by the 2x2 array for each layout and algorithm.}
+\simfig{ura2x2_two_source_music_maps}{0.92}{MUSIC maps for the 2x2 array with the two sources in the three layouts. Two peaks appear only for the diagonal pair.}
+\simfig{ura2x2_two_source_algorithm_spectra_one_example}{0.92}{Two sources 14.1 degrees apart on the diagonal, 2x2 array, 20 dB. Beamscan and MVDR show one broad peak; MUSIC shows two peaks at the true directions.}
+\simfig{ura4x4_two_source_music_maps}{0.92}{MUSIC maps for the 4x4 array in the same three layouts. Both sources are found in all of them.}
+\simfig{ura4x4_vs_2x2_two_source_resolution}{0.92}{The 4x4 array against the 2x2 array for two source resolution.}
+
+\subsection{Method comparison}\label{sec:method_comp}
+The three estimators were compared on identical data. With one source all three improve as one over the square root of the number of snapshots, from 3.9 degrees at 4 snapshots to 0.2 degrees at 1000. MVDR is the exception at very low counts, with 6.5 degrees at 4 snapshots, because it inverts a covariance estimated from too little data. For two sources MUSIC resolves 56 percent of pairs at 20 snapshots and 94 percent at 50. MVDR resolves 2 percent at 4 snapshots and none from 20 up. The design uses 200 snapshots.\footnote{The snapshot sweep used only 20 trials per point, so individual values are noisy. The trend is reliable.}
+
+MUSIC needs the source count. With two true sources, telling MUSIC there are one, two or three gives resolved fractions of 0, 1.00 and 0.91. Guessing high costs little and guessing low is fatal. MUSIC is also the cheapest to compute: 2.02 ms against 5.16 ms for MVDR and 5.96 ms for beamscan on the 2x2 array, and 9.75 ms against 17.39 and 17.37 ms on the 4x4 array. Phase spread across channels hurts both adaptive methods: with 10 degrees of spread, MVDR resolves 44 percent and MUSIC 45 percent, against 66 and 83 percent with none.
+
+Figure~\ref{fig:corr} shows the effect of correlation between two sources 30 degrees apart, which is the case for an echo of the beacon. Plain MUSIC holds to a correlation of 0.95, then falls to 78 percent at 0.99 and 1 percent at 1.0. Forward backward averaging keeps MUSIC at 92 percent for an identical echo. MVDR benefits less, reaching 57 percent.
+\begin{figure}[H]
+\centering\includegraphics[width=0.78\textwidth]{f_corr.pdf}
+\caption{Visualization of our simulation data. Share of trials resolving two sources against their correlation, 2x2 array.}\label{fig:corr}
+\end{figure}
+\simfig{method_comparison_resolution}{0.92}{Resolution against separation for each method at three SNRs. At 10 dB MUSIC resolves 88 percent of pairs 14 degrees apart; at 0 dB it needs about 30 degrees for 97 percent.}
+\simfig{method_comparison_correlation}{0.85}{Resolved fraction against source correlation, plain and with forward backward averaging.}
+\simfig{method_comparison_snapshots}{0.92}{Error and resolution against the number of snapshots.}
+\simfig{method_comparison_robustness}{0.92}{Robustness of each method to channel phase errors and to a wrong source count.}
+\simfig{method_comparison_runtime}{0.75}{Runtime per estimate for each method on the 2x2 and 4x4 arrays.}
+\simfig{method_comparison_spectra}{0.92}{Pseudo spectra of the three methods for the same data.}
+
+\subsection{Echoes and channel errors}\label{sec:echo}
+With 200 trials per case, a coherent echo drops the 2x2 array from 100 percent resolved to 13.5 percent for MUSIC and zero for beamscan and MVDR. Forward backward averaging restores 98.5 percent for MUSIC and 89 percent for MVDR. The 4x4 array stays above 96 percent in every condition, and spatial smoothing brings it to 100 percent.
+
+Real channels have unequal phase and gain. With an amplitude spread of 0.5 dB, uncalibrated error grows from 0.14 degrees to 17.7 degrees at 30 degrees of phase spread, and gross failures reach 37 percent at 10 degrees and 92 percent at 30 degrees. One calibration against a broadside source restores 0.14 to 0.16 degrees with no failures at every spread tested (Figure~\ref{fig:chan}). The same behaviour appears in every other study with array errors, which is why calibration, not the estimator, decides real accuracy.
+\begin{figure}[H]
+\centering\includegraphics[width=0.78\textwidth]{f_chan.pdf}
+\caption{Visualization of our simulation data. Direction error against per channel phase spread, 2x2 array, 20 dB, amplitude spread 0.5 dB.}\label{fig:chan}
+\end{figure}
+\simfig{ura4x4_vs_2x2_multipath}{0.92}{The 4x4 array against the 2x2 array under a coherent echo for each handling option. The 2x2 array fails without forward backward averaging; the 4x4 array does not.}
+\simfig{ura_channel_errors}{0.92}{Direction error and steering loss with channel errors, with and without broadside calibration.}
+
+\subsection{Phase shifters, steering and the power detector}\label{sec:hwsim}
+The planned phase shifter is a switched line on FR 4 (dielectric constant 4.4, thickness 1.6 mm). The 50 ohm line is 3.257 mm wide with an effective permittivity of 3.506 and a guided wavelength of 27.60 mm. A 5 mm reference line, an 11.90 mm line for 90 degrees and an 18.80 mm line for 180 degrees give the four states in Table~\ref{tab:shifter}. The simulated phase errors are 3.28 degrees for state 1 and 3.50 degrees for state 3, loss is 2.7 to 3.5 dB, and states 1 and 3 are poorly matched at about minus 8 dB return loss. A line length error of 0.1 mm moves the 90 degree state by 1.30 degrees and the 270 degree state by 2.61 degrees.
+\begin{table}[H]
+\centering\small
+\caption{Simulated switched line states at 5.8 GHz.}\label{tab:shifter}
+\begin{tabular}{ccccc}
+\toprule
+State & Phase (deg) & Phase error (deg) & Loss (dB) & Return loss (dB)\\
+\midrule
+0 & 0 & 0 & 3.25 & 20.3\\
+1 & 86.72 & 3.28 & 2.69 & 8.17\\
+2 & 179.93 & 0.07 & 3.50 & 19.8\\
+3 & 266.50 & 3.50 & 2.94 & 8.15\\
+\bottomrule
+\end{tabular}
+\end{table}
+\simfig{phase_shifter_sparams}{0.95}{Simulated scattering parameters of the four switched line states: phase, insertion loss and return loss across frequency, with the 5.8 GHz band shaded.}
+\simfig{phase_shifter_tolerance}{0.92}{Phase shifter tolerance to dielectric constant and line length error.}
+
+Steering by rounding each element phase to the nearest state costs 0.77 dB on average, across 50 directions with azimuth from minus 60 to 60 degrees at elevations of 0 and 20 degrees, and 1.44 dB at the worst angle on average. The steering loop of listening, rebuilding the covariance, finding the direction, steering and holding matches the best possible two bit choice exactly, so the loss is the price of four phase states and not of the direction estimate. MUSIC error after calibration averages 0.074 degrees.
+\simfig{find_then_steer_example}{0.92}{One pass of the find then steer loop on one direction.}
+\simfig{find_then_steer_loss}{0.95}{Steering loss across directions for the find then steer loop, calibrated and uncalibrated.}
+
+With one power detector and 64 settings, the direction is recovered without receivers (Figure~\ref{fig:power}). For a steady tone at 20 dB the power method reaches 0.065 degrees against 0.145 degrees for the full array. For a noise like beacon it reaches 0.62 degrees at 20 dB, and it is better than the full array at 5 dB and below. At minus 10 dB it is 4.3 degrees against 10.1 degrees. The comparison is not equal in time: the power method listens for 64 times as many snapshots. The earlier approach of sweeping a beam and taking the peak gives 11 to 25 degrees at every SNR. With two diagonal sources, power only MUSIC resolves from 10 degrees at 94 percent, against 6 degrees at 39 percent for the full array.
+\begin{figure}[H]
+\centering\includegraphics[width=0.78\textwidth]{f_power.pdf}
+\caption{Visualization of our simulation data. MUSIC error against SNR, full array and power only, two beacon types, 2x2 array.}\label{fig:power}
+\end{figure}
+\simfig{power_only_snr}{0.92}{Power only direction finding against SNR for the full array and the power method.}
+\simfig{power_only_two_source}{0.92}{Two source resolution with the power only method.}
+\simfig{power_only_path_errors}{0.92}{Power only direction finding with channel errors, uncalibrated and calibrated. Calibration again removes the error.}
+
+The pointing error from two bit rounding is large, 10 to 25 degrees at some targets, yet the corresponding peak gain loss is about 0.0001 dB. This combination is not yet explained.
+\openitem{The leading hypothesis is that a beam about 60 degrees wide has a flat top. This has not been checked.}
+A Vivaldi stand in element lowered the broadside gain to 6.70 dBi for the 2x2 array with two bit shifters, against 8.87 dBi for the patch model, and to 11.02 dBi against 13.19 dBi for the 4x4 array with three bits. Direction error at 60 degrees azimuth rises to about 0.31 degrees and at 45 degrees to 0.36 degrees. The patch is the element that will be built, so these figures show sensitivity to the element and not the expected result.
+\simfig{ura_vivaldi_element}{0.92}{Pattern of the Vivaldi stand in element.}
+\simfig{ura_vivaldi_arrays}{0.92}{2x2 and 4x4 arrays built from the Vivaldi stand in element.}
+\simfig{ura_vivaldi_doa}{0.92}{Direction finding error with the Vivaldi stand in element against the ideal element.}
+
+\subsection{Butler matrix (hypothetical)}\label{sec:butler}
+A Butler matrix is not part of the planned build. It is included because it is a realistic alternative that could replace the phase shifters, and the simulations show what it would provide. It is a fixed passive network that turns four antenna signals into four beams, one per port, so that choosing the strongest port finds the quadrant of the source. For the 2x2 array a source at 30 degrees azimuth and 20 degrees elevation puts about 3.75 of a possible 4 into port 1, about 0.24 into port 2 and almost nothing into ports 3 and 4. With 1000 trials the correct port is chosen in essentially every trial down to minus 10 dB per antenna SNR, about 94 percent at minus 12 dB and about 39 percent at minus 20 dB (Figure~\ref{fig:butler}).\footnote{These percentages were read from the saved plot. No data file was written for this run.} With illustrative path errors of up to 20 degrees phase and 3 dB loss the winning port does not change. A Butler matrix gives a quadrant, not an angle, so it would complement the power method and not replace it. A version at 5.8 GHz would have to be designed from scratch, since earlier notes assumed 2.45 GHz.
+\begin{figure}[H]
+\centering\includegraphics[width=0.7\textwidth]{f_butler.pdf}
+\caption{Visualization of our simulation data. Butler matrix beam selection reliability against SNR, 1000 trials (approximate values).}\label{fig:butler}
+\end{figure}
+\simfig{butler_ideal_patterns}{0.85}{Beam patterns of the ideal 2x2 Butler matrix.}
+\simfig{butler_port_powers}{0.92}{Power in each of the four ports for a source at 30 degrees azimuth and 20 degrees elevation.}
+\simfig{butler_noise_selection}{0.92}{Share of trials in which the correct port is chosen against SNR.}
+\simfig{butler_path_errors}{0.92}{Port powers with illustrative path phase and loss errors.}
+
+\section{How the Results Relate}\label{sec:relate}
+A small number of causes account for most of what was observed (Table~\ref{tab:drivers}).
+\begin{table}[H]
+\centering\small
+\caption{Common causes across the studies.}\label{tab:drivers}
+\begin{tabular}{p{1.2in}p{2.4in}p{2.5in}}
+\toprule
+Cause & Evidence & Implication\\
+\midrule
+Aperture & 4x4 error is 4.9 times lower than 2x2 at 20 dB. Same axis pairs resolve only on the 4x4. Echoes cost the 2x2 86 points and the 4x4 under 4. & Most limits are limits of four elements. The 4x4 removes them at four times the antenna count.\\
+Array gain & Gain is 6.02 dB for four elements and 12.04 dB for sixteen. The failure onset moves from near minus 5 dB to near minus 15 dB. & Six decibels of gain explains part of the ten decibel shift, not all of it.\\
+Channel phase error & A 10 degree spread gives about 5.4 degrees of error for every method, uncalibrated. Calibration restores 0.15 degrees. & Calibration decides real accuracy.\\
+Geometry error & Spacing error of 1 mm biases 60 degrees by 4.1 degrees, and is also 7 degrees of phase at 5.8 GHz. & Board tolerance is removed by the same calibration.\\
+Source correlation & Plain MUSIC fails at correlation 1. Forward backward averaging restores 92 to 98.5 percent. & A software fix with no hardware cost.\\
+Listening time & Error follows one over the square root of snapshots. Two source MUSIC needs about 50. & Sets the dwell time of each measurement.\\
+Phase quantization & 0.77 dB mean loss at two bits, 1.52 dB array only worst case. & The price of the cheapest shifter.\\
+\bottomrule
+\end{tabular}
+\end{table}
+One comparison does not line up fully. Listening 64 times longer would predict about 8 times lower error for the power method, but at 0 dB the gain is 1.7 times, and at high SNR for a noise like beacon the power method is worse. Averaging is therefore not the whole explanation.
+
+\section{Hardware Implementation and Budget}\label{sec:hw}
+\subsection{Signal path}
+The planned signal path is: four 5.8 GHz patch antennas, SMA connectors and RG316 cable, one two bit switched line phase shifter per element built from SKY13587 switches, a combiner, an AD8318 power detector, and an STM32 NUCLEO F446RE that reads the detector and drives the 20 switch lines. A 5.8 GHz beacon is the test source. Phase shifter line lengths and board properties are those in Section~\ref{sec:hwsim}. The combiner has not been designed or simulated. The patch antennas come from the antenna group; the other hardware is on hand as a proof of concept.
+
+\subsection{Budget}
+The course limit is \$100. Parts follow the project spreadsheet, with prices from October 5, 8.25 percent tax and \$7 shipping. Printed circuit boards, patch antennas and the beacon cost nothing in the spreadsheet because they are supplied in house, by the antenna group or by the lab.
+\begin{table}[H]
+\centering\small
+\caption{Parts list and totals from the project spreadsheet.}\label{tab:budget}
+\begin{tabular}{lr@{\hspace{2em}}lr}
+\toprule
+Item & Cost & Case & Total\\
+\midrule
+20 SKY13587 switches & \$15.72 & Lean & \$36.67\\
+SMA connectors, 10 pack & \$8.69 & Typical & \$64.38\\
+Small parts & \$3.00 & Buy everything & \$97.71\\
+AD8318 module & \$25.60 & & \\
+NUCLEO F446RE & \$18.82 & & \\
+RG316 cables & \$11.97 & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+The lean case assumes the lab lends the detector and cables and a team member already owns a NUCLEO board. The typical case buys the detector. The proposal prices the same two bit option at about \$124 with antennas at \$22.40, boards at about \$25 and connectors and cables at about \$20, a Butler matrix at about \$116, and two bladeRF receivers at about \$1,122. Larger 4x4 versions are about \$200, \$300 and \$4,500.
+\openitem{The two budgets differ mainly in whether antennas and boards are purchased or supplied. With the antennas coming from the antenna group, the lower figures apply. To be settled with the teaching assistant: whether board fabrication counts against the \$100, whether coherent receivers can be borrowed, and whether the network analyzer, signal generator and chamber can be booked.}
+
+\section{Limitations and Open Items}\label{sec:limits}
+The simulations leave the following untested. Each is a requirement for real use on a drone.
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.1em]
+\item Detection thresholds. No false alarm or detection probability study has been run, so the detection half of the objective has no result yet.
+\item Source counting. MUSIC is told the number of sources. No estimator for that number has been tested.
+\item Mutual coupling between patches at half wavelength spacing.
+\item Polarization mismatch with a drone mounted antenna, and ground and structure reflections.
+\item Motion. A drone crossing at 20 m/s at 100 m range moves about 11.5 degrees per second. Holding the target inside 0.5 degrees during one 64 setting sweep requires the sweep to finish in under 44 ms, which is under 0.68 ms per setting. Whether the detector and controller can settle that fast is untested.
+\item Link margin. With an assumed 10 dBm beacon, 0 dBi gains, 1 MHz bandwidth and a 5 dB noise figure, free space path loss of 20 $\log_{10}(4\pi d/\lambda)$ gives per antenna SNR near 31 dB at 100 m, 11 dB at 1 km and 2 dB at 3 km. These assumptions are placeholders until the beacon is specified.
+\item Hardware effects: real phase shifter loss and error, detector dynamic range and settling time, and platform vibration.
+\item The pointing error of two bit steering, noted in Section~\ref{sec:hwsim}, is unexplained.
+\end{enumerate}
+\openitem{The snapshot sweep used only 20 trials per point, and the Butler matrix results were illustrative and not saved as data files. Both are to be rerun if the results are relied on.}
+
+\section{Conclusion, Roadmap and Future Work}\label{sec:concl}
+\subsection{Conclusion}
+In simulation, a 2x2 array of patch antennas at 5.8 GHz locates a single beacon to about 0.15 degrees at 20 dB and works down to near 0 dB, a 4x4 array extends that to near minus 10 dB, and a single power detector with two bit phase shifters recovers direction and steers with a mean loss of 0.77 dB. Calibration against a broadside source removes the main real world error. A 2x2 array is a single beacon device, and forward backward averaging is required if echoes are present. The hardware design, parts list and budget are defined, the patch antennas are in production with the antenna group, and the proof of concept hardware is on hand. No measurement has yet been made. A Butler matrix remains a hypothetical alternative outside the scope of the build.
+
+\subsection{Roadmap}
+\begin{table}[H]
+\centering\small
+\caption{Schedule.}
+\begin{tabular}{p{1.4in}p{4.7in}}
+\toprule
+When & Milestone\\
+\midrule
+October 20 & Midterm presentation.\\
+Late October & Freeze the board design (lines, switches, combiner), receive the patch antennas from the antenna group, settle the budget.\\
+Early November, week 10 & Fabrication and parts ordering.\\
+Weeks 11 to 14 & Assembly, bench test, calibration, and the listen, rebuild, find, steer loop on hardware.\\
+December 7 & Final presentation, 40 percent of the course grade.\\
+December 11 & Final report, 25 percent of the course grade.\\
+\bottomrule
+\end{tabular}
+\end{table}
+Hardware testing will proceed in this order: measure each phase shifter state on the network analyzer and compare with Table~\ref{tab:shifter}; measure channel phase and gain and run the broadside calibration; record detector response and settling time; find the direction of a fixed beacon at known angles and compare with the simulated error; move the beacon to test tracking speed against the 0.68 ms per setting requirement; add a reflector to test echoes; and finally mount the beacon on a moving platform.
+
+\subsection{Future work}
+The simulation gaps in Section~\ref{sec:limits} become the software design work: a detection threshold study, a source count estimator, a coupling and polarization model, and a motion model for the steering loop. Once hardware data exists, the simulation parameters will be replaced with measured values so that the software can be tuned for a drone mounted beacon. The 4x4 array and the Butler matrix are the extensions to revisit if time and budget allow.
+
+
+\appendix
+\section{Simulation Catalogue}\label{app:cat}
+Every study uses fixed seeds, complex Gaussian noise at a per antenna SNR and a peak search refined to 0.0005 degrees unless stated.
+\begin{table}[H]
+\centering\small
+\caption{Studies, variations and trial counts.}
+\begin{tabular}{p{1.5in}p{2.7in}p{1.9in}}
+\toprule
+Study & Varied & Trials and snapshots\\
+\midrule
+One source, SNR and angle & SNR, azimuth, elevation, array (line, 2x2, 4x4) & 300 trials, 200 snapshots\\
+Spacing and tolerance & Spacing 0.25 to 1.0 wavelength, board error & See run audit in the repository\\
+Two sources & Separation, layout, method & 100 trials, 200 snapshots\\
+Method comparison & Snapshots, correlation, source count, array errors, runtime & 20 trials for the snapshot sweep\\
+Echoes & Independent, coherent, forward backward, spatial smoothing & 200 trials\\
+Switched line shifter & Line lengths, dielectric constant, length tolerance & Deterministic\\
+Power only direction finding & SNR, beacon type, array errors, two source separation & See run audit\\
+Find then steer & 50 directions & One pass per direction\\
+Quantized steering & Bits 0 to 4, target direction & Deterministic\\
+Butler matrix (hypothetical) & SNR, path phase and loss & 1000 trials, 200 snapshots\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Sources}
+Sources are to be attached. Items to cite: the course document for the project requirements and schedule; the MATLAB Antenna Toolbox documentation for the patch element model; the data sheets for the SKY13587 switch, the AD8318 detector and the NUCLEO F446RE board; and the original references for the beamscan, MVDR, MUSIC, forward backward averaging and spatial smoothing methods and for the Butler matrix.
+\end{document}
