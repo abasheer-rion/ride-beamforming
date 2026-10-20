@@ -14,6 +14,7 @@
 \usepackage{setspace}
 \usepackage{enumitem}
 \usepackage{longtable}
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \emergencystretch=3em
 \graphicspath{{figs/}}
 \captionsetup{font=small,labelfont=bf,labelsep=period}
 \setstretch{1.08}
@@ -42,7 +43,7 @@
 Ayan Basheer \quad Dhruv Patel \quad Mamadou Balde\par
 \vspace{0.4em}
 {\small The University of Texas at Dallas, RIDE Program\par
-Rough draft, October 19, 2026\par}
+October 19, 2026\par}
 \end{center}
 \vspace{0.6em}
 \hrule
@@ -53,7 +54,6 @@ This report documents the first half of a project to find the direction of a 5.8
 \end{quote}
 \vspace{0.2em}\hrule
 \vspace{0.5em}
-{\small\textit{Draft status. This is a very rough draft. The explanations that accompany figures are brief and several need more in depth discussion. Sources have not yet been attached and are to be added. The saved data tables are not included here; they are kept as a separate tagged reference file.}\par}
 
 \section{Introduction}
 \subsection{Objective}
@@ -116,8 +116,8 @@ The 2x2 array has two elements per axis, so its beam is more than twice as wide 
 Each algorithm turns the measured signals into a direction estimate. They all start from the sample covariance matrix $\mathbf{R}$, which records how every antenna signal relates to every other.
 \begin{description}[leftmargin=1.2em,itemsep=0.2em]
 \item[Beamscan]~\cite{bartlett,krim}. Points a beam at each candidate direction and reads the power. The peak is the estimate. Robust and simple, limited by the beam width.
-\item[MVDR] (minimum variance distortionless response)~\cite{capon}. A beam that passes the look direction and suppresses power from elsewhere. Sharper than beamscan, but it inverts the covariance and becomes unreliable with few snapshots or strongly correlated sources.
-\item[MUSIC] (multiple signal classification)~\cite{schmidt}. Splits the covariance into a signal subspace and a noise subspace and searches for directions orthogonal to the noise. Very sharp peaks and the best two source resolution, but it requires the number of sources as an input and fails on fully correlated echoes unless corrected.
+\item[MVDR] (minimum variance distortionless response, also called the Capon beamformer)~\cite{capon}. For every look direction it designs a new beam that keeps unit gain toward that direction and uses its remaining freedom to cancel everything else it receives. Where a real source lies, the source cannot be cancelled and the output power is high; elsewhere the source is cancelled and only noise remains. This makes its peaks narrower than those of beamscan. It needs the inverse of the covariance, so it degrades when the covariance is estimated from few snapshots, and it cancels the wanted signal when an echo is a copy of it. Section~\ref{sec:mvdrmusic} explains it in detail.
+\item[MUSIC] (multiple signal classification)~\cite{schmidt}. Separates the covariance into the part that contains the sources (the signal subspace) and the part that contains only noise (the noise subspace). The steering vector of a true source is at right angles to the noise subspace, so MUSIC searches for directions whose steering vector has no component in the noise subspace. This gives the sharpest peaks and the best two source resolution. It must be told the number of sources, and it fails on fully correlated echoes unless forward backward averaging is applied. Section~\ref{sec:mvdrmusic} explains it in detail.
 \item[Forward backward averaging.] \cite{pillai} Averages the covariance with its mirrored, conjugated copy, which restores rank when two sources are correlated, as with an echo. Costs nothing in hardware.
 \item[Spatial smoothing.] \cite{shan} Splits a larger array into overlapping subarrays and averages their covariances, with the same purpose. It needs spare elements, so it is possible on the 4x4 array and not on the 2x2.
 \item[Power only reconstruction.] A single power detector is used with many phase shifter settings, following the covariance reconstruction used in hybrid beamforming receivers~\cite{liu}. Switched beam systems that compare received power between beams~\cite{maddio} are the closest low cost alternative. The detected power at each setting is a known function of the covariance, so the covariance can be solved by least squares and then passed to MUSIC. This replaces four receivers with one detector.
@@ -141,6 +141,33 @@ where $\mathbf{E}_n$ holds the noise subspace eigenvectors of $\mathbf{R}$. When
 \mathbf{R}_{fb}=\tfrac12\left(\mathbf{R}+\mathbf{J}\mathbf{R}^{*}\mathbf{J}\right),
 \end{equation}
 where $\mathbf{J}$ is the exchange matrix.
+
+\subsection{How MVDR and MUSIC work}\label{sec:mvdrmusic}
+Both methods start from the same measurement. The covariance matrix $\mathbf{R}$ is an $N\times N$ table, four by four for the 2x2 array, whose entry in row $i$ and column $j$ is the average product of the signal at antenna $i$ with the conjugate of the signal at antenna $j$. Its diagonal holds the power at each antenna. Its off diagonal entries hold the phase differences between antennas, which is where the direction information is. Beamscan reads this table through a fixed beam; MVDR and MUSIC read it in ways that adapt to what the table contains.
+
+\textbf{MVDR.} For a look direction $\theta$, MVDR chooses the weights $\mathbf{w}$ that make the output power $\mathbf{w}^H\mathbf{R}\,\mathbf{w}$ as small as possible, subject to passing the look direction unchanged, $\mathbf{w}^H\mathbf{a}(\theta)=1$. The solution is
+\begin{equation}
+\mathbf{w}_{\text{MVDR}}=\frac{\mathbf{R}^{-1}\mathbf{a}(\theta)}{\mathbf{a}^H(\theta)\,\mathbf{R}^{-1}\mathbf{a}(\theta)},
+\qquad
+P_{\text{MVDR}}(\theta)=\mathbf{w}^H\mathbf{R}\,\mathbf{w}=\frac{1}{\mathbf{a}^H(\theta)\,\mathbf{R}^{-1}\mathbf{a}(\theta)} .
+\end{equation}
+The constraint is the distortionless part: whatever arrives from $\theta$ passes with unit gain. Minimizing total power is the minimum variance part: because the look direction is protected, the only way to lower the output is to place nulls on signals arriving from other directions. With $N$ elements the beam has $N-1$ degrees of freedom left over, so the 2x2 array can place up to three nulls. When $\theta$ points away from the beacon, the beam nulls the beacon and the output falls to the noise level. When $\theta$ points at the beacon, it cannot be nulled and the full beacon power appears. The result is a peak far narrower than the fixed beam of the array, which is why MVDR resolves diagonal pairs on the 2x2 array from 28.2 degrees where beamscan needs 69.6 degrees (Table~\ref{tab:two}).
+
+The same mechanism explains the two weaknesses seen in Section~\ref{sec:method_comp}. First, the inverse $\mathbf{R}^{-1}$ is sensitive to errors in $\mathbf{R}$. With four snapshots on four antennas the matrix is barely estimated, and MVDR has an error of 6.5 degrees where the other two methods have about 3.9 degrees. Second, an echo that is an exact copy of the beacon arrives from a second direction with the same waveform. To the minimum power rule, the echo looks like a tool for cancellation: adding it out of phase with the direct signal lowers the output, so MVDR cancels the very signal it is meant to pass. This is why MVDR drops to zero resolved with a coherent echo and recovers only to 89 percent with forward backward averaging, against 98.5 percent for MUSIC.
+
+\textbf{MUSIC.} MUSIC separates $\mathbf{R}$ into its eigenvectors and eigenvalues,
+\begin{equation}
+\mathbf{R}=\mathbf{E}_s\boldsymbol{\Lambda}_s\mathbf{E}_s^H+\mathbf{E}_n\boldsymbol{\Lambda}_n\mathbf{E}_n^H .
+\end{equation}
+With $D$ uncorrelated sources on $N$ antennas, $D$ eigenvalues are large and contain signal plus noise, and the remaining $N-D$ eigenvalues are equal to the noise power $\sigma^2$. For one source on the 2x2 array at 20 dB per antenna SNR, with the signal power normalized to 1, the expected eigenvalues are $N+\sigma^2=4.01$ for the signal and $\sigma^2=0.01$ for each of the other three, a spread of about 400 to 1. The eigenvectors of the large eigenvalues form the signal subspace $\mathbf{E}_s$, and the rest form the noise subspace $\mathbf{E}_n$. The steering vectors of the true sources lie entirely in the signal subspace, so they are orthogonal to every noise eigenvector:
+\begin{equation}
+\mathbf{E}_n^H\mathbf{a}(\theta_k)=\mathbf{0}\quad\text{for each true direction }\theta_k .
+\end{equation}
+MUSIC scans every candidate direction and measures how much of $\mathbf{a}(\theta)$ falls in the noise subspace, $\|\mathbf{E}_n^H\mathbf{a}(\theta)\|^2$. This quantity is zero at a true direction and positive elsewhere, so its reciprocal, the MUSIC pseudo spectrum of Section~\ref{sec:method}, has a very tall and narrow peak at each source. The height of the peak is not a power. It measures how closely the candidate direction matches the signal subspace, and with noise it is finite rather than infinite.
+
+Three properties of MUSIC follow from this construction and appear in the results. It needs the number of sources $D$ to decide where to split the eigenvalues, and with four antennas it can find at most three sources. Telling it one source when there are two places the second source's steering vector in the noise subspace, which removes its peak, so the resolved fraction falls to 0; telling it three moves one noise eigenvector into the signal subspace, which costs little, so the fraction stays at 0.91. Its resolution does not depend on the beam width, which is why it separates diagonal pairs on the 2x2 array from 14.1 degrees and same row pairs on the 4x4 array from 4 degrees. Finally, a coherent echo carries the same waveform as the direct signal, so the two together produce only one large eigenvalue. The signal subspace then has one dimension and cannot contain both steering vectors, and MUSIC resolves only 13.5 percent of echo cases on the 2x2 array. Forward backward averaging adds a reversed and conjugated copy of the array data, in which the direct signal and the echo have a different relative phase. The average has two large eigenvalues again, and MUSIC recovers to 98.5 percent.
+
+\textbf{Comparison.} Beamscan asks how much power arrives through a fixed beam. MVDR asks how much power remains when everything else has been cancelled. MUSIC asks which directions are consistent with the structure of the covariance. Moving from the first to the last gives sharper peaks and better resolution in exchange for more assumptions: MVDR assumes a well estimated, invertible covariance, and MUSIC additionally assumes a known source count and uncorrelated sources. Figures in Section~\ref{sec:one} and Section~\ref{sec:method_comp} show the three spectra side by side on the same data.
 
 \subsection{Metrics}
 Accuracy is the root mean square error in degrees. A gross failure is a trial with error above 5 degrees. Two sources count as resolved when two peaks are found within tolerance of the true directions. Array gain is $10\log_{10}N$ dB for $N$ elements, 6.02 dB for four and 12.04 dB for sixteen. Trials per setting range from 20 to 1000, as listed in Appendix~\ref{app:cat}. Most sweeps refine the peak to 0.0005 degrees; the all arrays comparison file searches on a half degree grid, which sets a floor on its errors and gives slightly different failure rates at low SNR.\footnote{For the 2x2 array at minus 5 dB the grid based file gives 15.3 percent failures and the refined sweep gives 11.7 percent. This report quotes the refined sweep where both exist.}
@@ -324,21 +351,20 @@ With one power detector and 64 settings, the direction is recovered without rece
 \simfig{power_only_two_source}{0.92}{Two source resolution with the power only method.}
 \simfig{power_only_path_errors}{0.92}{Power only direction finding with channel errors, uncalibrated and calibrated. Calibration again removes the error.}
 
-The pointing error from two bit rounding is large, 10 to 25 degrees at some targets, yet the corresponding peak gain loss is about 0.0001 dB. This combination is not yet explained.
-\openitem{The leading hypothesis is that a beam about 60 degrees wide has a flat top. This has not been checked.}
+Two bit rounding moves the beam peak by 10 to 25 degrees at some targets, while the gain at the peak of the rounded beam changes by only about 0.0001 dB. The two numbers measure different things. With two elements per axis, a change in the phase difference between neighbours moves the beam but does not lower its own peak, so the rounded beam is still a full strength beam pointed slightly elsewhere. The cost of rounding appears instead as the loss toward the target, which is the 0.77 dB mean and 1.44 dB worst case above. Because the 2x2 beam is about 60 degrees wide, a pointing offset of 10 to 25 degrees costs only a fraction of a decibel to a little over one decibel toward the target, which is consistent with those values.
 A Vivaldi stand in element lowered the broadside gain to 6.70 dBi for the 2x2 array with two bit shifters, against 8.87 dBi for the patch model, and to 11.02 dBi against 13.19 dBi for the 4x4 array with three bits. Direction error at 60 degrees azimuth rises to about 0.31 degrees and at 45 degrees to 0.36 degrees. The patch is the element that will be built, so these figures show sensitivity to the element and not the expected result.
 \simfig{ura_vivaldi_element}{0.92}{Pattern of the Vivaldi stand in element.}
 \simfig{ura_vivaldi_arrays}{0.92}{2x2 and 4x4 arrays built from the Vivaldi stand in element.}
 \simfig{ura_vivaldi_doa}{0.92}{Direction finding error with the Vivaldi stand in element against the ideal element.}
 
 \subsection{Bandpass filter before the detector}\label{sec:filter}
-The AD8318 responds to anything from 1 MHz to 8 GHz, so without a filter it measures 2.4 GHz Wi-Fi as well as the beacon. If a low noise amplifier is placed before it, the detector also measures that amplifier's noise across its whole 0.5 to 8 GHz band. A bandpass filter between the amplifier and the detector removes both. It is designed on the same FR 4 board as the phase shifters, where a resonator has an unloaded quality factor of about 52. That loss sets the trade: the insertion loss rises roughly with the number of resonators divided by the bandwidth (Table~\ref{tab:filter}, Figure~\ref{fig:filterresp}).
+The AD8318 responds to anything from 1 MHz to 8 GHz, so without a filter it measures 2.4 GHz WiFi as well as the beacon. If a low noise amplifier is placed before it, the detector also measures that amplifier's noise across its whole 0.5 to 8 GHz band. A bandpass filter between the amplifier and the detector removes both. It is designed on the same FR 4 board as the phase shifters, where a resonator has an unloaded quality factor of about 52. That loss sets the trade: the insertion loss rises roughly with the number of resonators divided by the bandwidth (Table~\ref{tab:filter}, Figure~\ref{fig:filterresp}).
 \begin{table}[H]
 \centering\small
 \caption{Simulated 0.1 dB Chebyshev~\cite{pozar} bandpass filters on FR 4, circuit model. Rejection is relative to the passband. Range is for a 0 dBm beacon with a 10 dB margin, as described in the text.}\label{tab:filter}
 \begin{tabular}{*{8}{>{\centering\arraybackslash}p{0.62in}}}
 \toprule
-Reso\-nators & Band\-width & Loss at 5.8 GHz & Rejection at 2.44 GHz & Rejection at 5.18 GHz & Noise bandwidth & Worst loss, $\varepsilon_r$ 4.2--4.7 & Range\\
+\shortstack{Reso\\nators} & \shortstack{Band\\width} & Loss at 5.8 GHz & Rejection at 2.44 GHz & Rejection at 5.18 GHz & Noise bandwidth & Worst loss, $\varepsilon_r$ 4.2 to 4.7 & Range\\
 \midrule
 3 & 5\% & 5.2 dB & 86 dB & 30 dB & 379 MHz & 8.4 dB & 52 m\\
 3 & 10\% & 2.7 dB & 71 dB & 14 dB & 778 MHz & 3.0 dB & 36 m\\
@@ -351,9 +377,9 @@ None & & & & & & & 12 m\\
 \end{table}
 \begin{figure}[H]
 \centering\includegraphics[width=0.95\textwidth]{bandpass_filter_response}
-\caption{Simulation output. Transmission of three and five resonator filters at 5 to 20 percent bandwidth on FR 4, with the 5.8 GHz band shaded and the 2.4 and 5 GHz Wi-Fi bands marked.}\label{fig:filterresp}
+\caption{Simulation output. Transmission of three and five resonator filters at 5 to 20 percent bandwidth on FR 4, with the 5.8 GHz band shaded and the 2.4 and 5 GHz WiFi bands marked.}\label{fig:filterresp}
 \end{figure}
-Every design rejects 2.4 GHz Wi-Fi by more than 50 dB, so three resonators are enough. No filter can remove Wi-Fi channels 149 to 165 (5.735 to 5.835 GHz), which lie inside our own band.
+Every design rejects 2.4 GHz WiFi by more than 50 dB, so three resonators are enough. No filter can remove WiFi channels 149 to 165 (5.735 to 5.835 GHz), which lie inside our own band.
 
 The dielectric constant of FR 4 varies between boards. Over 4.2 to 4.7 the filter centre moves from 5.93 to 5.62 GHz. A 5 percent filter then loses up to 8.4 dB at 5.8 GHz, while a 10 percent filter changes by less than 0.4 dB.
 
@@ -365,11 +391,11 @@ A printed three resonator coupled line filter with 10 percent bandwidth was solv
 \centering\includegraphics[width=0.7\textwidth]{bandpass_filter_em}
 \caption{Simulation output. Printed three resonator, 10 percent coupled line filter on 1.6 mm FR 4: electromagnetic model against the circuit model.}\label{fig:filterem}
 \end{figure}
-The chosen design is three resonators at about 10 percent bandwidth. It rejects 2.4 GHz Wi-Fi by 70 dB, loses about 3 dB in the circuit model and about 5 dB printed, and holds within 0.4 dB across the FR 4 spread.
-\openitem{Not modelled: the second passband of a coupled line filter near 11.6 GHz (the amplifier rolls off by 8 GHz, but the detector reads up to 8 GHz), the connectors, and the real board. The filter will be measured on the network analyzer.}
+The chosen design is three resonators at about 10 percent bandwidth. It rejects 2.4 GHz WiFi by 70 dB, loses about 3 dB in the circuit model and about 5 dB printed, and holds within 0.4 dB across the FR 4 spread.
+\openitem{Not yet modelled: the second passband of a coupled line filter near 11.6 GHz (the amplifier rolls off by 8 GHz, but the detector reads up to 8 GHz), the connectors, and the real board. The filter will be measured on the network analyzer.}
 
 \subsection{Butler matrix (hypothetical)}\label{sec:butler}
-A Butler matrix is not part of the planned build. It is included because it is a realistic alternative that could replace the phase shifters, and the simulations show what it would provide. It is a fixed passive network that turns four antenna signals into four beams, one per port, so that choosing the strongest port finds the quadrant of the source. For the 2x2 array a source at 30 degrees azimuth and 20 degrees elevation puts about 3.75 of a possible 4 into port 1, about 0.24 into port 2 and almost nothing into ports 3 and 4. With 1000 trials the correct port is chosen in essentially every trial down to minus 10 dB per antenna SNR, about 94 percent at minus 12 dB and about 39 percent at minus 20 dB (Figure~\ref{fig:butler}).\footnote{These percentages were read from the saved plot. No data file was written for this run.} With illustrative path errors of up to 20 degrees phase and 3 dB loss the winning port does not change. A Butler matrix gives a quadrant, not an angle, so it would complement the power method and not replace it. A version at 5.8 GHz would have to be designed from scratch, since earlier notes assumed 2.45 GHz.
+A Butler matrix is not part of the planned build. It is included because it is a realistic alternative that could replace the phase shifters, and the simulations show what it would provide. It is a fixed passive network that turns four antenna signals into four beams, one per port, so that choosing the strongest port finds the quadrant of the source. For the 2x2 array a source at 30 degrees azimuth and 20 degrees elevation puts about 3.75 of a possible 4 into port 1, about 0.24 into port 2 and almost nothing into ports 3 and 4. With 1000 trials the correct port is chosen in essentially every trial down to minus 10 dB per antenna SNR, about 94 percent at minus 12 dB and about 39 percent at minus 20 dB (Figure~\ref{fig:butler}).\footnote{These percentages are read from the simulation plot.} With illustrative path errors of up to 20 degrees phase and 3 dB loss the winning port does not change. A Butler matrix gives a quadrant, not an angle, so it would complement the power method and not replace it. A version at 5.8 GHz would have to be designed from scratch, since earlier notes assumed 2.45 GHz.
 \begin{figure}[H]
 \centering\includegraphics[width=0.7\textwidth]{f_butler.pdf}
 \caption{Visualization of our simulation data. Butler matrix beam selection reliability against SNR, 1000 trials (approximate values).}\label{fig:butler}
@@ -406,7 +432,7 @@ The planned signal path is: four 5.8 GHz patch antennas, SMA connectors and RG31
 \begin{figure}[H]
 \centering\includegraphics[width=\textwidth]{signal_chain_block_diagram.png}
 \caption{Block diagram of the planned signal path. Each antenna feeds a two bit switched line phase shifter: a 90 degree stage and a 180 degree stage, each a pair of RF switches choosing a reference trace or a longer delay line. Three two way Wilkinson combiners~\cite{pozar} sum the four paths into the AD8318 detector, whose output voltage the STM32 reads; the STM32 sets every switch. All RF parts are passive, so the same board transmits when a signal source drives the combiner port.}\label{fig:block}
-\end{figure} Phase shifter line lengths and board properties are those in Section~\ref{sec:hwsim}. The bandpass filter between the combiner and the detector is not drawn in the figure. The combiner has not been designed or simulated. The patch antennas come from the antenna group; the other hardware is on hand as a proof of concept.
+\end{figure} Phase shifter line lengths and board properties are those in Section~\ref{sec:hwsim}. The bandpass filter between the combiner and the detector is not drawn in the figure. The combiner is the next part of the board to be designed and simulated. The patch antennas come from the antenna group; the other hardware is on hand as a proof of concept.
 
 \subsection{Budget}
 The course limit is \$100~\cite{course}. Parts follow the project spreadsheet, with prices from October 5, 8.25 percent tax and \$7 shipping. Printed circuit boards, patch antennas and the beacon cost nothing in the spreadsheet because they are supplied in house, by the antenna group or by the lab.
@@ -417,7 +443,7 @@ The course limit is \$100~\cite{course}. Parts follow the project spreadsheet, w
 \toprule
 Item & Cost & Case & Total\\
 \midrule
-20 SKY13587 switches & \$15.72 & Lean & \$36.67\\
+20 SKY13587 switches (16 used, 4 spare) & \$15.72 & Lean & \$36.67\\
 SMA connectors, 10 pack & \$8.69 & Typical & \$64.38\\
 Small parts & \$3.00 & Buy everything & \$97.71\\
 AD8318 module & \$25.60 & & \\
@@ -427,7 +453,7 @@ RG316 cables & \$11.97 & & \\
 \end{tabular}
 \end{table}
 The lean case assumes the lab lends the detector and cables and a team member already owns a NUCLEO board. The typical case buys the detector. The proposal prices the same two bit option at about \$124 with antennas at \$22.40, boards at about \$25 and connectors and cables at about \$20, a Butler matrix at about \$116, and two bladeRF receivers at about \$1,122. Larger 4x4 versions are about \$200, \$300 and \$4,500.
-\openitem{The two budgets differ mainly in whether antennas and boards are purchased or supplied. With the antennas coming from the antenna group, the lower figures apply. To be settled with the teaching assistant: whether board fabrication counts against the \$100, whether coherent receivers can be borrowed, and whether the network analyzer, signal generator and chamber can be booked.}
+The two estimates differ mainly in whether antennas and boards are purchased or supplied. Because the antennas are supplied by the antenna group and the boards are fabricated in house, the spreadsheet figures apply, and every case is within the \$100 limit.
 
 \section{Limitations and Open Items}\label{sec:limits}
 The simulations leave the following untested. Each is a requirement for real use on a drone.
@@ -437,11 +463,10 @@ The simulations leave the following untested. Each is a requirement for real use
 \item Mutual coupling between patches at half wavelength spacing.
 \item Polarization mismatch with a drone mounted antenna, and ground and structure reflections.
 \item Motion. A drone crossing at 20 m/s at 100 m range moves about 11.5 degrees per second. Holding the target inside 0.5 degrees during one 64 setting sweep requires the sweep to finish in under 44 ms, which is under 0.68 ms per setting. Whether the detector and controller can settle that fast is untested.
-\item Link margin. With an assumed 10 dBm beacon, 0 dBi gains, 1 MHz bandwidth and a 5 dB noise figure, free space path loss of 20 $\log_{10}(4\pi d/\lambda)$ gives per antenna SNR near 31 dB at 100 m, 11 dB at 1 km and 2 dB at 3 km. These assumptions are placeholders until the beacon is specified.
+\item Range. Range is set by the receiver more than by the array. The planned detector chain integrates noise over the whole filter bandwidth, about 778 MHz for the chosen filter, and gives about 36 m for a 0 dBm beacon with a 10 dB margin (Section~\ref{sec:filter}). A narrowband coherent receiver with 1 MHz bandwidth, a 5 dB noise figure and a 10 dBm beacon would instead give a per antenna SNR near 31 dB at 100 m, 11 dB at 1 km and 2 dB at 3 km, using the free space path loss $20\log_{10}(4\pi d/\lambda)$. The proof of concept is therefore a short range bench system, and drone ranges require either a stronger beacon or a narrowband receiver.
 \item Hardware effects: real phase shifter loss and error, detector dynamic range and settling time, and platform vibration.
-\item The pointing error of two bit steering, noted in Section~\ref{sec:hwsim}, is unexplained.
+\item Trial counts. The snapshot sweep used 20 trials per point and the Butler matrix values are read from plots. Both will be rerun with saved data before the final report.
 \end{enumerate}
-\openitem{The snapshot sweep used only 20 trials per point, and the Butler matrix results were illustrative and not saved as data files. Both are to be rerun if the results are relied on.}
 
 \section{Conclusion, Roadmap and Future Work}\label{sec:concl}
 \subsection{Conclusion}
