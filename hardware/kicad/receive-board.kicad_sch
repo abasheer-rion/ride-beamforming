@@ -4074,6 +4074,116 @@
 		)
 		(uuid "294940a4-ae64-5a54-ae16-c4a4e7239b31")
 	)
+	(text "Tests T3 T6 T7 T10. Reqs R2 R3 R5 R6 R7 R15. Sims: phase_shifter_matching.m. See hardware/test-plan.md."
+		(exclude_from_sim no)
+		(at 22.86 53.34 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left top)
+		)
+		(uuid "1f4cbf3b-afd7-5052-ae5c-2d4d4557309e")
+	)
+	(text "Tests T3 T6 T7 T10. Reqs R2 R3 R5 R6 R7 R15. Sims: phase_shifter_matching.m. See hardware/test-plan.md."
+		(exclude_from_sim no)
+		(at 22.86 142.24 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left top)
+		)
+		(uuid "a959c765-9f7b-50ee-94ff-bdbc8a218f33")
+	)
+	(text "Tests T3 T6 T7 T10. Reqs R2 R3 R5 R6 R7 R15. Sims: phase_shifter_matching.m. See hardware/test-plan.md."
+		(exclude_from_sim no)
+		(at 22.86 231.14 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left top)
+		)
+		(uuid "a75c2bde-0147-5eea-b366-f321a88073e6")
+	)
+	(text "Tests T3 T6 T7 T10. Reqs R2 R3 R5 R6 R7 R15. Sims: phase_shifter_matching.m. See hardware/test-plan.md."
+		(exclude_from_sim no)
+		(at 22.86 320.04 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left top)
+		)
+		(uuid "dd89e3b2-efd9-5cfc-a800-e920b70ded32")
+	)
+	(text "Tests T6 T9 T10. Reqs R12 R15 R16. Firmware: firmware/README.md. See hardware/test-plan.md."
+		(exclude_from_sim no)
+		(at 22.86 408.94 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left top)
+		)
+		(uuid "1b0f713c-2d0e-52ad-8af6-b31a94e918c4")
+	)
+	(text "Test T5. Req R22. See hardware/test-plan.md."
+		(exclude_from_sim no)
+		(at 177.8 408.94 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left top)
+		)
+		(uuid "90378c90-e0af-5c21-a7e9-a1b9389f0815")
+	)
+	(text "Tests T4 T7. Reqs R7 R9. Sims: wilkinson_combiner.m. See hardware/test-plan.md."
+		(exclude_from_sim no)
+		(at 337.82 53.34 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left top)
+		)
+		(uuid "53080866-1354-5aa3-834c-61ba799e60c3")
+	)
+	(text "Tests T2 T5 T8. Reqs R10 to R14. Sims: board_candidates.m, bandpass_filter.m. See hardware/test-plan.md."
+		(exclude_from_sim no)
+		(at 337.82 205.74 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left top)
+		)
+		(uuid "41e79b0e-f4ba-58ff-843b-71e5f65ba459")
+	)
+	(text "Test T3. Reqs R2 R3 R5 R6. Sims: phase-shifter-states-matched.csv. See hardware/test-plan.md."
+		(exclude_from_sim no)
+		(at 337.82 353.06 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left top)
+		)
+		(uuid "0f19d543-66f4-5c69-a7b1-09fb36bfaf2a")
+	)
+	(text "Tests T1 T2 T4. Reqs R9 R10 R11 R18 R20. See hardware/test-plan.md."
+		(exclude_from_sim no)
+		(at 337.82 441.96 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left top)
+		)
+		(uuid "c2d0fd8b-07f6-5c22-afdd-7842a9351255")
+	)
 	(rectangle
 		(start 20.32 45.72)
 		(end 322.58 129.54)
@@ -9758,6 +9868,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T7 T10 | R20 | midterm report, signal path"
+			(at 33.02 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "c03ed11b-a7b5-5422-8b3b-079003105b7c")
 		)
@@ -9875,6 +9994,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
+			(at 50.8 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "54415101-5696-5032-b60b-f51f29a4ebed")
 		)
@@ -9925,6 +10053,15 @@
 			)
 		)
 		(property "Datasheet" "https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/2201-2300/SKY13587_378LF_203489D.pdf"
+			(at 73.66 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T6 T10 | R2 R5 R15 | phase-shifter-states-matched.csv; hardware proposal"
 			(at 73.66 74.93 0)
 			(effects
 				(font
@@ -10061,6 +10198,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T6 T10 | R2 R5 R15 | phase-shifter-states-matched.csv; hardware proposal"
+			(at 129.54 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "3acbb49c-14e1-5e5f-8c7c-9e0458062889")
 		)
@@ -10180,6 +10326,15 @@
 			)
 		)
 		(property "Datasheet" "https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/2201-2300/SKY13587_378LF_203489D.pdf"
+			(at 185.42 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T6 T10 | R2 R5 R15 | phase-shifter-states-matched.csv; hardware proposal"
 			(at 185.42 74.93 0)
 			(effects
 				(font
@@ -10308,6 +10463,15 @@
 			)
 		)
 		(property "Datasheet" "https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/2201-2300/SKY13587_378LF_203489D.pdf"
+			(at 241.3 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T6 T10 | R2 R5 R15 | phase-shifter-states-matched.csv; hardware proposal"
 			(at 241.3 74.93 0)
 			(effects
 				(font
@@ -10445,6 +10609,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
+			(at 92.71 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "1ba71ddd-27c7-5994-9562-8f16c83752c3")
 		)
@@ -10521,6 +10694,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T10 | R2 R3 R6 | phase_shifter_matching.m; phase-shifter-states-matched.csv"
+			(at 110.49 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "1c706a28-4662-5f6a-b3ed-b504a55ef1fc")
 		)
@@ -10573,6 +10755,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 92.71 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
 			(at 92.71 85.09 0)
 			(effects
 				(font
@@ -10657,6 +10848,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T10 | R2 R3 R6 | phase_shifter_matching.m; phase-shifter-states-matched.csv"
+			(at 110.49 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "4e79b23f-dc2d-5e0b-94a7-e9a316af38e9")
 		)
@@ -10709,6 +10909,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 148.59 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
 			(at 148.59 74.93 0)
 			(effects
 				(font
@@ -10793,6 +11002,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 | R6 | phase_shifter_matching.m"
+			(at 166.37 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "9f10842f-e0b9-51e5-9b24-aa554ff8aa28")
 		)
@@ -10845,6 +11063,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 204.47 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
 			(at 204.47 64.77 0)
 			(effects
 				(font
@@ -10929,6 +11156,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T10 | R2 R3 R6 | phase_shifter_matching.m; phase-shifter-states-matched.csv"
+			(at 222.25 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "ef196942-d8f1-544b-9e2d-1740bd8aa771")
 		)
@@ -10981,6 +11217,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 204.47 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
 			(at 204.47 85.09 0)
 			(effects
 				(font
@@ -11065,6 +11310,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T10 | R2 R3 R6 | phase_shifter_matching.m; phase-shifter-states-matched.csv"
+			(at 222.25 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "cb023ea6-6495-5de6-acdf-4b81573b9297")
 		)
@@ -11117,6 +11371,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 260.35 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
 			(at 260.35 74.93 0)
 			(effects
 				(font
@@ -11201,6 +11464,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T7 T10 | R8 | calibration sims: ura-channel-errors-doa.csv"
+			(at 278.13 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "9a6c9b24-1758-5d60-bd9a-d973c895f3a7")
 		)
@@ -11253,6 +11525,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 60.96 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
 			(at 60.96 116.84 0)
 			(effects
 				(font
@@ -11378,6 +11659,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
+			(at 86.36 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "17fe5fd7-82fd-59dc-9c23-1c624741ea12")
 		)
@@ -11487,6 +11777,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 142.24 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
 			(at 142.24 116.84 0)
 			(effects
 				(font
@@ -11612,6 +11911,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
+			(at 116.84 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "2552b8ad-ed5b-5576-8f9a-690ae44c7a90")
 		)
@@ -11721,6 +12029,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 172.72 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
 			(at 172.72 116.84 0)
 			(effects
 				(font
@@ -11846,6 +12163,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
+			(at 198.12 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "b78e8389-da03-542b-8a72-e13e3ef70525")
 		)
@@ -11955,6 +12281,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 254.0 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
 			(at 254.0 116.84 0)
 			(effects
 				(font
@@ -12080,6 +12415,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
+			(at 228.6 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "9e297b2e-3116-5504-bd7d-90bb3752bc59")
 		)
@@ -12187,6 +12531,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 33.02 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T7 T10 | R20 | midterm report, signal path"
 			(at 33.02 163.83 0)
 			(effects
 				(font
@@ -12312,6 +12665,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
+			(at 50.8 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "0040ca91-f174-5280-9cba-c12672eba1a8")
 		)
@@ -12362,6 +12724,15 @@
 			)
 		)
 		(property "Datasheet" "https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/2201-2300/SKY13587_378LF_203489D.pdf"
+			(at 73.66 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T6 T10 | R2 R5 R15 | phase-shifter-states-matched.csv; hardware proposal"
 			(at 73.66 163.83 0)
 			(effects
 				(font
@@ -12498,6 +12869,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T6 T10 | R2 R5 R15 | phase-shifter-states-matched.csv; hardware proposal"
+			(at 129.54 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "ae32f490-bb66-524c-921e-775fa73f5b21")
 		)
@@ -12617,6 +12997,15 @@
 			)
 		)
 		(property "Datasheet" "https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/2201-2300/SKY13587_378LF_203489D.pdf"
+			(at 185.42 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T6 T10 | R2 R5 R15 | phase-shifter-states-matched.csv; hardware proposal"
 			(at 185.42 163.83 0)
 			(effects
 				(font
@@ -12745,6 +13134,15 @@
 			)
 		)
 		(property "Datasheet" "https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/2201-2300/SKY13587_378LF_203489D.pdf"
+			(at 241.3 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T6 T10 | R2 R5 R15 | phase-shifter-states-matched.csv; hardware proposal"
 			(at 241.3 163.83 0)
 			(effects
 				(font
@@ -12882,6 +13280,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
+			(at 92.71 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "6fc472bf-cf85-590c-bc22-57d8f70e6bee")
 		)
@@ -12958,6 +13365,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T10 | R2 R3 R6 | phase_shifter_matching.m; phase-shifter-states-matched.csv"
+			(at 110.49 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "f6fc22da-ecb7-5cd7-a3e7-a55f38b74fe9")
 		)
@@ -13010,6 +13426,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 92.71 173.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
 			(at 92.71 173.99 0)
 			(effects
 				(font
@@ -13094,6 +13519,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T10 | R2 R3 R6 | phase_shifter_matching.m; phase-shifter-states-matched.csv"
+			(at 110.49 173.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "1a8e2420-a525-5537-9428-b33230724d46")
 		)
@@ -13146,6 +13580,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 148.59 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
 			(at 148.59 163.83 0)
 			(effects
 				(font
@@ -13230,6 +13673,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 | R6 | phase_shifter_matching.m"
+			(at 166.37 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "6d35d709-ff1a-520a-bc0b-c635b56d381c")
 		)
@@ -13282,6 +13734,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 204.47 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
 			(at 204.47 153.67 0)
 			(effects
 				(font
@@ -13366,6 +13827,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T10 | R2 R3 R6 | phase_shifter_matching.m; phase-shifter-states-matched.csv"
+			(at 222.25 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "284f20ba-f661-59ff-80b6-a996e72327b1")
 		)
@@ -13418,6 +13888,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 204.47 173.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
 			(at 204.47 173.99 0)
 			(effects
 				(font
@@ -13502,6 +13981,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T10 | R2 R3 R6 | phase_shifter_matching.m; phase-shifter-states-matched.csv"
+			(at 222.25 173.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "cfb48a6c-389e-5a89-8d89-a32b298d5357")
 		)
@@ -13554,6 +14042,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 260.35 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
 			(at 260.35 163.83 0)
 			(effects
 				(font
@@ -13638,6 +14135,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T7 T10 | R8 | calibration sims: ura-channel-errors-doa.csv"
+			(at 278.13 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "7da66a38-84ea-5981-a463-e74184c8ada7")
 		)
@@ -13690,6 +14196,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 60.96 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
 			(at 60.96 205.74 0)
 			(effects
 				(font
@@ -13815,6 +14330,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
+			(at 86.36 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "e060c418-22ee-5583-9145-58fb35cce398")
 		)
@@ -13924,6 +14448,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 142.24 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
 			(at 142.24 205.74 0)
 			(effects
 				(font
@@ -14049,6 +14582,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
+			(at 116.84 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "31af17c6-57a8-5f21-a30a-dea9c537717e")
 		)
@@ -14158,6 +14700,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 172.72 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
 			(at 172.72 205.74 0)
 			(effects
 				(font
@@ -14283,6 +14834,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
+			(at 198.12 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "35dc8163-8f2e-58f6-ba04-b1149200b78c")
 		)
@@ -14392,6 +14952,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 254.0 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
 			(at 254.0 205.74 0)
 			(effects
 				(font
@@ -14517,6 +15086,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
+			(at 228.6 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "b4d252e0-afb2-5aa9-a4c2-171349d14855")
 		)
@@ -14624,6 +15202,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 33.02 252.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T7 T10 | R20 | midterm report, signal path"
 			(at 33.02 252.73 0)
 			(effects
 				(font
@@ -14749,6 +15336,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
+			(at 50.8 252.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "4f2b557c-2a85-5c2f-a5ca-8c3bdf6c175e")
 		)
@@ -14799,6 +15395,15 @@
 			)
 		)
 		(property "Datasheet" "https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/2201-2300/SKY13587_378LF_203489D.pdf"
+			(at 73.66 252.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T6 T10 | R2 R5 R15 | phase-shifter-states-matched.csv; hardware proposal"
 			(at 73.66 252.73 0)
 			(effects
 				(font
@@ -14935,6 +15540,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T6 T10 | R2 R5 R15 | phase-shifter-states-matched.csv; hardware proposal"
+			(at 129.54 252.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "c5d7a643-874a-57c2-b8b4-0a3f857051b9")
 		)
@@ -15054,6 +15668,15 @@
 			)
 		)
 		(property "Datasheet" "https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/2201-2300/SKY13587_378LF_203489D.pdf"
+			(at 185.42 252.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T6 T10 | R2 R5 R15 | phase-shifter-states-matched.csv; hardware proposal"
 			(at 185.42 252.73 0)
 			(effects
 				(font
@@ -15182,6 +15805,15 @@
 			)
 		)
 		(property "Datasheet" "https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/2201-2300/SKY13587_378LF_203489D.pdf"
+			(at 241.3 252.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T6 T10 | R2 R5 R15 | phase-shifter-states-matched.csv; hardware proposal"
 			(at 241.3 252.73 0)
 			(effects
 				(font
@@ -15319,6 +15951,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
+			(at 92.71 242.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "7f3d1954-00d3-5671-9513-462e2da7dfb9")
 		)
@@ -15395,6 +16036,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T10 | R2 R3 R6 | phase_shifter_matching.m; phase-shifter-states-matched.csv"
+			(at 110.49 242.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "875e061c-651b-5f82-9178-2cf9aea53312")
 		)
@@ -15447,6 +16097,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 92.71 262.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
 			(at 92.71 262.89 0)
 			(effects
 				(font
@@ -15531,6 +16190,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T10 | R2 R3 R6 | phase_shifter_matching.m; phase-shifter-states-matched.csv"
+			(at 110.49 262.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "8b185148-5057-5557-831f-38f7f84fe751")
 		)
@@ -15583,6 +16251,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 148.59 252.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
 			(at 148.59 252.73 0)
 			(effects
 				(font
@@ -15667,6 +16344,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 | R6 | phase_shifter_matching.m"
+			(at 166.37 252.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "e25697a0-714d-5b94-a432-9cdc5708492b")
 		)
@@ -15719,6 +16405,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 204.47 242.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
 			(at 204.47 242.57 0)
 			(effects
 				(font
@@ -15803,6 +16498,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T10 | R2 R3 R6 | phase_shifter_matching.m; phase-shifter-states-matched.csv"
+			(at 222.25 242.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "8a63f6da-2cb4-5ae5-b42e-ef93e35193cd")
 		)
@@ -15855,6 +16559,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 204.47 262.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
 			(at 204.47 262.89 0)
 			(effects
 				(font
@@ -15939,6 +16652,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T10 | R2 R3 R6 | phase_shifter_matching.m; phase-shifter-states-matched.csv"
+			(at 222.25 262.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "a1f6aa7f-b2ed-5038-8c5b-82376524195b")
 		)
@@ -15991,6 +16713,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 260.35 252.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
 			(at 260.35 252.73 0)
 			(effects
 				(font
@@ -16075,6 +16806,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T7 T10 | R8 | calibration sims: ura-channel-errors-doa.csv"
+			(at 278.13 252.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "bb8901a0-9755-5d5c-b2c8-3a95fdf70104")
 		)
@@ -16127,6 +16867,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 60.96 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
 			(at 60.96 294.64 0)
 			(effects
 				(font
@@ -16252,6 +17001,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
+			(at 86.36 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "69bb0efb-fce7-57d1-846e-489ba02d2e22")
 		)
@@ -16361,6 +17119,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 142.24 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
 			(at 142.24 294.64 0)
 			(effects
 				(font
@@ -16486,6 +17253,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
+			(at 116.84 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "99128e32-3132-5d4a-931a-eb751b47d17e")
 		)
@@ -16595,6 +17371,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 172.72 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
 			(at 172.72 294.64 0)
 			(effects
 				(font
@@ -16720,6 +17505,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
+			(at 198.12 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "f5ef0f3d-b9a1-56fa-995f-91792f0d2e82")
 		)
@@ -16829,6 +17623,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 254.0 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
 			(at 254.0 294.64 0)
 			(effects
 				(font
@@ -16954,6 +17757,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
+			(at 228.6 294.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "e0f49dc1-3e61-5f88-a042-3d30ab8ff918")
 		)
@@ -17061,6 +17873,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 33.02 341.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T7 T10 | R20 | midterm report, signal path"
 			(at 33.02 341.63 0)
 			(effects
 				(font
@@ -17186,6 +18007,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
+			(at 50.8 341.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "194beae9-83a8-5862-8720-bf34f796fe1f")
 		)
@@ -17236,6 +18066,15 @@
 			)
 		)
 		(property "Datasheet" "https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/2201-2300/SKY13587_378LF_203489D.pdf"
+			(at 73.66 341.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T6 T10 | R2 R5 R15 | phase-shifter-states-matched.csv; hardware proposal"
 			(at 73.66 341.63 0)
 			(effects
 				(font
@@ -17372,6 +18211,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T6 T10 | R2 R5 R15 | phase-shifter-states-matched.csv; hardware proposal"
+			(at 129.54 341.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "2e1253da-605d-51c1-96da-bdf7b9635020")
 		)
@@ -17491,6 +18339,15 @@
 			)
 		)
 		(property "Datasheet" "https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/2201-2300/SKY13587_378LF_203489D.pdf"
+			(at 185.42 341.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T6 T10 | R2 R5 R15 | phase-shifter-states-matched.csv; hardware proposal"
 			(at 185.42 341.63 0)
 			(effects
 				(font
@@ -17619,6 +18476,15 @@
 			)
 		)
 		(property "Datasheet" "https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/2201-2300/SKY13587_378LF_203489D.pdf"
+			(at 241.3 341.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T6 T10 | R2 R5 R15 | phase-shifter-states-matched.csv; hardware proposal"
 			(at 241.3 341.63 0)
 			(effects
 				(font
@@ -17756,6 +18622,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
+			(at 92.71 331.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "6fb63868-6c36-58f4-acb2-063aec354969")
 		)
@@ -17832,6 +18707,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T10 | R2 R3 R6 | phase_shifter_matching.m; phase-shifter-states-matched.csv"
+			(at 110.49 331.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "61850322-9630-5300-a9bb-3188b101f906")
 		)
@@ -17884,6 +18768,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 92.71 351.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
 			(at 92.71 351.79 0)
 			(effects
 				(font
@@ -17968,6 +18861,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T10 | R2 R3 R6 | phase_shifter_matching.m; phase-shifter-states-matched.csv"
+			(at 110.49 351.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "178f21b8-5d9e-5e32-82bc-ad678f8df8eb")
 		)
@@ -18020,6 +18922,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 148.59 341.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
 			(at 148.59 341.63 0)
 			(effects
 				(font
@@ -18104,6 +19015,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 | R6 | phase_shifter_matching.m"
+			(at 166.37 341.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "d8654cdf-73a1-528f-a7fd-ebdd55e95c9f")
 		)
@@ -18156,6 +19076,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 204.47 331.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
 			(at 204.47 331.47 0)
 			(effects
 				(font
@@ -18240,6 +19169,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T10 | R2 R3 R6 | phase_shifter_matching.m; phase-shifter-states-matched.csv"
+			(at 222.25 331.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "8deb4542-8656-541c-b761-10c40b48b74f")
 		)
@@ -18292,6 +19230,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 204.47 351.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
 			(at 204.47 351.79 0)
 			(effects
 				(font
@@ -18376,6 +19323,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 T10 | R2 R3 R6 | phase_shifter_matching.m; phase-shifter-states-matched.csv"
+			(at 222.25 351.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "2cd750e5-fd69-5f8a-89ae-28e257f94a54")
 		)
@@ -18428,6 +19384,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 260.35 341.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 T7 | R7 | SKY13587 data sheet: all RF pins DC blocked"
 			(at 260.35 341.63 0)
 			(effects
 				(font
@@ -18512,6 +19477,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T7 T10 | R8 | calibration sims: ura-channel-errors-doa.csv"
+			(at 278.13 341.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "3b38ef07-039c-5cdb-a7d3-db10b64111cc")
 		)
@@ -18564,6 +19538,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 60.96 383.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
 			(at 60.96 383.54 0)
 			(effects
 				(font
@@ -18689,6 +19672,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
+			(at 86.36 383.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "89e5a1c7-a630-57b1-a1ea-5a649dc05add")
 		)
@@ -18798,6 +19790,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 142.24 383.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
 			(at 142.24 383.54 0)
 			(effects
 				(font
@@ -18923,6 +19924,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
+			(at 116.84 383.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "30d0a8a9-23ea-5e3b-b2a0-c025746d83cc")
 		)
@@ -19032,6 +20042,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 172.72 383.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
 			(at 172.72 383.54 0)
 			(effects
 				(font
@@ -19157,6 +20176,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
+			(at 198.12 383.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "722967b9-384c-53a3-b74c-97adb43683e1")
 		)
@@ -19266,6 +20294,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 254.0 383.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
 			(at 254.0 383.54 0)
 			(effects
 				(font
@@ -19391,6 +20428,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T6 | R15 R17 | SKY13587 evaluation board"
+			(at 228.6 383.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "a7abb9c7-a683-518b-8f26-2156eaabbe42")
 		)
@@ -19498,6 +20544,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 71.12 452.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T6 T10 | R15 R16 | firmware/README.md"
 			(at 71.12 452.12 0)
 			(effects
 				(font
@@ -19788,6 +20843,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T9 T10 | R12 | AD8318 data sheet"
+			(at 50.8 518.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "51892a8f-71c6-5c16-9ed8-52250c36cf3d")
 		)
@@ -19897,6 +20961,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 205.74 439.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T5 | R22 | PMA3-83LN+ data sheet"
 			(at 205.74 439.42 0)
 			(effects
 				(font
@@ -20087,6 +21160,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T5 | R22 | PMA3-83LN+ data sheet"
+			(at 251.46 439.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "0ada7dba-c585-5c86-b2b4-2131f493a494")
 		)
@@ -20139,6 +21221,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 251.46 457.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T5 | R22 | PMA3-83LN+ data sheet"
 			(at 251.46 457.2 0)
 			(effects
 				(font
@@ -20318,6 +21409,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T5 | R22 | PMA3-83LN+ data sheet"
+			(at 276.86 439.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "94a42e70-7619-5159-9603-077774c8b9d4")
 		)
@@ -20421,6 +21521,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 297.18 439.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T5 | R22 | PMA3-83LN+ data sheet"
 			(at 297.18 439.42 0)
 			(effects
 				(font
@@ -20784,6 +21893,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T4 T7 | R7 R9 | wilkinson_combiner.m; wilkinson-combiner.csv"
+			(at 365.76 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "adc4dfea-3422-5e6a-83ab-77f540eece3a")
 		)
@@ -20860,6 +21978,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T4 T7 | R7 R9 | wilkinson_combiner.m; wilkinson-combiner.csv"
+			(at 365.76 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "cea0de18-2272-5e43-a404-2547cbf256d7")
 		)
@@ -20912,6 +22039,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 388.62 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T4 T7 | R7 R9 | wilkinson_combiner.m; wilkinson-combiner.csv"
 			(at 388.62 76.2 0)
 			(effects
 				(font
@@ -20996,6 +22132,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T4 T7 | R7 R9 | wilkinson_combiner.m; wilkinson-combiner.csv"
+			(at 365.76 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "0404f847-3349-59b4-b8ac-c0c9d4ee9782")
 		)
@@ -21072,6 +22217,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T4 T7 | R7 R9 | wilkinson_combiner.m; wilkinson-combiner.csv"
+			(at 365.76 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "90f66984-8619-5e85-a642-dfff85ccd379")
 		)
@@ -21124,6 +22278,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 388.62 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T4 T7 | R7 R9 | wilkinson_combiner.m; wilkinson-combiner.csv"
 			(at 388.62 121.92 0)
 			(effects
 				(font
@@ -21208,6 +22371,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T4 T7 | R7 R9 | wilkinson_combiner.m; wilkinson-combiner.csv"
+			(at 436.88 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "406959d9-a276-5bd3-820d-9f6393f7ed42")
 		)
@@ -21276,6 +22448,15 @@
 			)
 		)
 		(property "Length_mm" "10.00"
+			(at 436.88 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T4 T7 | R7 R9 | wilkinson_combiner.m; wilkinson-combiner.csv"
 			(at 436.88 121.92 0)
 			(effects
 				(font
@@ -21360,6 +22541,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T4 T7 | R7 R9 | wilkinson_combiner.m; wilkinson-combiner.csv"
+			(at 508.0 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "adea8fd4-66af-50b3-b020-56931f54d895")
 		)
@@ -21436,6 +22626,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T4 T7 | R7 R9 | wilkinson_combiner.m; wilkinson-combiner.csv"
+			(at 508.0 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "f13ce02c-a8d9-5a1b-b043-584b2e1bf752")
 		)
@@ -21488,6 +22687,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 530.86 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T4 T7 | R7 R9 | wilkinson_combiner.m; wilkinson-combiner.csv"
 			(at 530.86 99.06 0)
 			(effects
 				(font
@@ -21556,6 +22764,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T7 T8 | R7 R13 | test-plan.md"
+			(at 365.76 243.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "411c6ba6-4ffe-5b58-9f4f-d41a783be2ea")
 		)
@@ -21616,6 +22833,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T7 T8 | R7 R13 | test-plan.md"
+			(at 365.76 274.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "42f08f90-d985-5188-917c-02216860bf09")
 		)
@@ -21667,6 +22893,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 386.08 274.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T7 T8 | R7 R13 | test-plan.md"
 			(at 386.08 274.32 0)
 			(effects
 				(font
@@ -21782,6 +23017,15 @@
 			)
 		)
 		(property "Datasheet" "https://www.minicircuits.com/pdfs/PMA3-83LN+.pdf"
+			(at 424.18 243.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T5 T8 | R13 R14 R22 | board_candidates.m; PMA3-83LN+ data sheet Fig. 1"
 			(at 424.18 243.84 0)
 			(effects
 				(font
@@ -21940,6 +23184,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T5 T8 | R13 R14 R22 | board_candidates.m; PMA3-83LN+ data sheet Fig. 1"
+			(at 401.32 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "5a32f87a-f35d-5887-ba9d-194fc0919ea4")
 		)
@@ -22057,6 +23310,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T5 T8 | R13 R14 R22 | board_candidates.m; PMA3-83LN+ data sheet Fig. 1"
+			(at 449.58 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "eadcda4b-f56e-5347-a29a-8652edcadc5a")
 		)
@@ -22109,6 +23371,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 467.36 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T5 T8 | R13 R14 R22 | board_candidates.m; PMA3-83LN+ data sheet Fig. 1"
 			(at 467.36 276.86 0)
 			(effects
 				(font
@@ -22234,6 +23505,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T5 T8 | R13 R14 R22 | board_candidates.m; PMA3-83LN+ data sheet Fig. 1"
+			(at 480.06 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "4f66b4a1-020a-57c8-bd48-865ea8918d96")
 		)
@@ -22343,6 +23623,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 500.38 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T5 T8 | R13 R14 R22 | board_candidates.m; PMA3-83LN+ data sheet Fig. 1"
 			(at 500.38 276.86 0)
 			(effects
 				(font
@@ -22467,6 +23756,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T7 T8 | R7 R13 | test-plan.md"
+			(at 487.68 243.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "b062b94f-6250-5e61-8db2-c721e8bd3065")
 		)
@@ -22527,6 +23825,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T7 T8 | R7 R13 | test-plan.md"
+			(at 487.68 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "bf6e5d8c-2232-5db0-b683-4467c56ab1be")
 		)
@@ -22578,6 +23885,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 508.0 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T7 T8 | R7 R13 | test-plan.md"
 			(at 508.0 218.44 0)
 			(effects
 				(font
@@ -22701,6 +24017,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T2 T10 | R10 R11 | bandpass_filter.m; bandpass-filter-em.csv"
+			(at 525.78 243.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "8b7eef90-a08d-5c52-a910-6b09e2b5672f")
 		)
@@ -22752,6 +24077,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 563.88 243.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T9 T10 | R12 | AD8318 data sheet"
 			(at 563.88 243.84 0)
 			(effects
 				(font
@@ -22867,6 +24201,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 347.98 374.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
 			(at 347.98 374.65 0)
 			(effects
 				(font
@@ -22992,6 +24335,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
+			(at 365.76 374.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "cd8125eb-95ec-5221-a202-80a9703c6916")
 		)
@@ -23042,6 +24394,15 @@
 			)
 		)
 		(property "Datasheet" "https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/2201-2300/SKY13587_378LF_203489D.pdf"
+			(at 388.62 374.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
 			(at 388.62 374.65 0)
 			(effects
 				(font
@@ -23178,6 +24539,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
+			(at 444.5 374.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "49f198df-d223-5252-9b08-8a31f336881c")
 		)
@@ -23297,6 +24667,15 @@
 			)
 		)
 		(property "Datasheet" "https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/2201-2300/SKY13587_378LF_203489D.pdf"
+			(at 500.38 374.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
 			(at 500.38 374.65 0)
 			(effects
 				(font
@@ -23425,6 +24804,15 @@
 			)
 		)
 		(property "Datasheet" "https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/2201-2300/SKY13587_378LF_203489D.pdf"
+			(at 556.26 374.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
 			(at 556.26 374.65 0)
 			(effects
 				(font
@@ -23562,6 +24950,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
+			(at 407.67 364.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "7b77ccb4-3bb8-5fe6-bcb1-6fb4e1d0eb34")
 		)
@@ -23638,6 +25035,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
+			(at 425.45 364.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "73dff48d-e961-5af1-904b-38ad9617f123")
 		)
@@ -23690,6 +25096,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 407.67 384.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
 			(at 407.67 384.81 0)
 			(effects
 				(font
@@ -23774,6 +25189,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
+			(at 425.45 384.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "63224e6e-db3f-5b96-a361-ad576fda23ea")
 		)
@@ -23826,6 +25250,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 463.55 374.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
 			(at 463.55 374.65 0)
 			(effects
 				(font
@@ -23910,6 +25343,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
+			(at 481.33 374.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "772323f2-a305-5ff4-897d-7da68199a8fc")
 		)
@@ -23962,6 +25404,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 519.43 364.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
 			(at 519.43 364.49 0)
 			(effects
 				(font
@@ -24046,6 +25497,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
+			(at 537.21 364.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "4172e203-aa1c-5b32-ae35-37406a41c866")
 		)
@@ -24098,6 +25558,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 519.43 384.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
 			(at 519.43 384.81 0)
 			(effects
 				(font
@@ -24182,6 +25651,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
+			(at 537.21 384.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "52560cc9-bdd2-5ad3-bf02-67c8611d22a3")
 		)
@@ -24242,6 +25720,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
+			(at 575.31 374.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "5ef6a68d-ddee-5886-9119-4ad85f93afcb")
 		)
@@ -24293,6 +25780,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 594.36 374.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
 			(at 594.36 374.65 0)
 			(effects
 				(font
@@ -24418,6 +25914,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
+			(at 375.92 416.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "1d3a7643-dac2-5bcc-8dcc-6e329f2f1474")
 		)
@@ -24527,6 +26032,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 401.32 416.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
 			(at 401.32 416.56 0)
 			(effects
 				(font
@@ -24652,6 +26166,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
+			(at 457.2 416.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "8e4d3838-99f5-5965-925b-278141a39ea4")
 		)
@@ -24761,6 +26284,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 431.8 416.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
 			(at 431.8 416.56 0)
 			(effects
 				(font
@@ -24886,6 +26418,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
+			(at 487.68 416.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "1985465a-7d8f-53d4-8ad7-8d2d96baecf1")
 		)
@@ -24995,6 +26536,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 513.08 416.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
 			(at 513.08 416.56 0)
 			(effects
 				(font
@@ -25120,6 +26670,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
+			(at 568.96 416.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "37df24c2-4173-57f3-bd77-a37bdc0e25d3")
 		)
@@ -25237,6 +26796,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
+			(at 543.56 416.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "50bb056a-ac1e-5415-a8e0-1ddb241774b0")
 		)
@@ -25344,6 +26912,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 619.76 412.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T3 | R2 R3 R5 R6 | phase-shifter-states-matched.csv"
 			(at 619.76 412.75 0)
 			(effects
 				(font
@@ -25536,6 +27113,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T2 | R10 R11 | bandpass-filter-em.csv"
+			(at 350.52 464.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "9c234c4f-b5ee-58a6-8de4-d310af4df3fd")
 		)
@@ -25586,6 +27172,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 381.0 464.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T2 | R10 R11 | bandpass-filter-em.csv"
 			(at 381.0 464.82 0)
 			(effects
 				(font
@@ -25645,6 +27240,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 411.48 464.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T2 | R10 R11 | bandpass-filter-em.csv"
 			(at 411.48 464.82 0)
 			(effects
 				(font
@@ -25825,6 +27429,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T1 | R18 R20 | phase-shifter-lines.csv"
+			(at 350.52 500.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "4ae8add1-7700-5de2-853a-d9c62dae300d")
 		)
@@ -25901,6 +27514,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T1 | R18 R20 | phase-shifter-lines.csv"
+			(at 381.0 500.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "4868a744-1251-53d4-a0a6-fd5ad478414c")
 		)
@@ -25952,6 +27574,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 411.48 500.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T1 | R18 R20 | phase-shifter-lines.csv"
 			(at 411.48 500.38 0)
 			(effects
 				(font
@@ -26132,6 +27763,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T4 | R9 | wilkinson-combiner.csv"
+			(at 462.28 487.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "2baa1947-3939-50a6-9cc2-456cdc8ba2c9")
 		)
@@ -26265,6 +27905,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T4 | R9 | wilkinson-combiner.csv"
+			(at 495.3 480.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "3ec75ac3-cac0-5d4e-86bf-ce6b4d9a6350")
 		)
@@ -26341,6 +27990,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T4 | R9 | wilkinson-combiner.csv"
+			(at 495.3 495.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "05cd0f47-94a3-566a-9c0d-1ab13f1b7a59")
 		)
@@ -26401,6 +28059,15 @@
 				(hide yes)
 			)
 		)
+		(property "Trace" "T4 | R9 | wilkinson-combiner.csv"
+			(at 518.16 487.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "8c536b34-d03e-5113-83dc-a8debbf56dc9")
 		)
@@ -26452,6 +28119,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 558.8 477.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T4 | R9 | wilkinson-combiner.csv"
 			(at 558.8 477.52 0)
 			(effects
 				(font
@@ -26568,6 +28244,15 @@
 			)
 		)
 		(property "Datasheet" "~"
+			(at 558.8 497.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Trace" "T4 | R9 | wilkinson-combiner.csv"
 			(at 558.8 497.84 0)
 			(effects
 				(font

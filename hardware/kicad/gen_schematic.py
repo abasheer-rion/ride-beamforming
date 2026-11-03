@@ -66,6 +66,61 @@ s.text('5.8 GHz 2x2 receive board (board B)', X0, 17.78, 4.0, True)
 s.text('Antennas come in on the left, one combined and amplified signal goes out to the AD8318 on the right.\n'
        'Every line width and length comes from our sims. Requirements: hardware/requirements.md', X0, 27.94, 1.6)
 
+# ---------------------------------------------------------------- traceability
+# Every part gets a Trace field: tests, requirements, and the sim or report it came from.
+# The same table goes to hardware/traceability.csv.
+import re  # noqa: E402
+TRACE = [  # (ref pattern, group, tests, requirements, source)
+    (r'^J[1-4]01$', 'antenna input SMA', 'T7 T10', 'R20', 'midterm report, signal path'),
+    (r'^C[1-4]0[1-7]$', 'DC block, 100 pF', 'T3 T7', 'R7', 'SKY13587 data sheet: all RF pins DC blocked'),
+    (r'^U[1-4]0[1-4]$', 'SKY13587 SPDT switch', 'T3 T6 T10', 'R2 R5 R15', 'phase-shifter-states-matched.csv; hardware proposal'),
+    (r'^TL[1-4]0[1245]$', 'reference or delay line', 'T3 T10', 'R2 R3 R6', 'phase_shifter_matching.m; phase-shifter-states-matched.csv'),
+    (r'^TL[1-4]03$', 'joint between stages', 'T3', 'R6', 'phase_shifter_matching.m'),
+    (r'^TL[1-4]06$', 'equal feed to combiner', 'T7 T10', 'R8', 'calibration sims: ura-channel-errors-doa.csv'),
+    (r'^C[1-49]3[1-8]$', '33 pF control bypass', 'T6', 'R15 R17', 'SKY13587 evaluation board'),
+    (r'^(TL|R)80[1-8]$', 'Wilkinson combiner', 'T4 T7', 'R7 R9', 'wilkinson_combiner.m; wilkinson-combiner.csv'),
+    (r'^C70[1256]$|^J70[23]$', 'stage test link and SMA', 'T7 T8', 'R7 R13', 'test-plan.md'),
+    (r'^U701$|^L70[12]$|^C70[34]$|^R701$', 'PMA3-83LN+ amplifier and bias', 'T5 T8', 'R13 R14 R22', 'board_candidates.m; PMA3-83LN+ data sheet Fig. 1'),
+    (r'^FL701$', 'bandpass filter', 'T2 T10', 'R10 R11', 'bandpass_filter.m; bandpass-filter-em.csv'),
+    (r'^J704$|^J602$', 'detector connection', 'T9 T10', 'R12', 'AD8318 data sheet'),
+    (r'^J601$', 'control header to Nucleo', 'T6 T10', 'R15 R16', 'firmware/README.md'),
+    (r'^C501$|^D501$|^R501$|^TP50[12]$', 'power', 'T5', 'R22', 'PMA3-83LN+ data sheet'),
+    (r'^(J|C|U|TL)9[0-3][0-9]$', 'phase shifter coupon', 'T3', 'R2 R3 R5 R6', 'phase-shifter-states-matched.csv'),
+    (r'^(J91[12]|FL911)$', 'filter coupon', 'T2', 'R10 R11', 'bandpass-filter-em.csv'),
+    (r'^(J92[12]|TL921)$', 'thru line coupon', 'T1', 'R18 R20', 'phase-shifter-lines.csv'),
+    (r'^(J93[1-3]|TL93[12]|R931)$', 'Wilkinson coupon', 'T4', 'R9', 'wilkinson-combiner.csv'),
+]
+rows = []
+for p_ in s.parts:
+    if p_.ref.startswith('#'):
+        continue
+    hit = None
+    for pat, group, tests, reqs, src in TRACE:
+        if re.match(pat, p_.ref):
+            hit = (group, tests, reqs, src)
+    if hit is None and re.match(r'^(J9[1-3]|FL9|TL92|TL93|R93)', p_.ref) is None:
+        raise SystemExit('no trace for ' + p_.ref)
+    p_.fields['Trace'] = f'{hit[1]} | {hit[2]} | {hit[3]}'
+    rows.append((p_.ref, p_.value, hit[0], hit[1], hit[2], hit[3]))
+with open(os.path.join(REPO, 'hardware', 'traceability.csv'), 'w', newline='') as f:
+    w = csv.writer(f)
+    w.writerow(['ref', 'value', 'what', 'tests', 'requirements', 'source'])
+    w.writerows(sorted(rows))
+
+# visible tag under each section title
+TAGS = {'Channel': 'Tests T3 T6 T7 T10. Reqs R2 R3 R5 R6 R7 R15. Sims: phase_shifter_matching.m.',
+        'Test coupon 9': 'Test T3. Reqs R2 R3 R5 R6. Sims: phase-shifter-states-matched.csv.',
+        'Combiner': 'Tests T4 T7. Reqs R7 R9. Sims: wilkinson_combiner.m.',
+        'Amplifier': 'Tests T2 T5 T8. Reqs R10 to R14. Sims: board_candidates.m, bandpass_filter.m.',
+        'Control': 'Tests T6 T9 T10. Reqs R12 R15 R16. Firmware: firmware/README.md.',
+        'Power': 'Test T5. Req R22.',
+        'Test coupons': 'Tests T1 T2 T4. Reqs R9 R10 R11 R18 R20.'}
+for (txt, x, y, size, bold) in list(s.texts):
+    if bold and size == 2.0:
+        for k, tag in TAGS.items():
+            if txt.startswith(k):
+                s.text(tag + ' See hardware/test-plan.md.', x, y + 3.81, 1.0)
+
 out = os.path.join(HERE, 'receive-board.kicad_sch')
 s.write(out)
 print('wrote', out, len(s.parts), 'parts')
