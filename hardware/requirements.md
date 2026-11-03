@@ -50,13 +50,13 @@ or measure it.
 | R19 | Smallest feature | 0.29 mm gap | The filter end gaps. Has to suit whoever makes the board (lab mill or JLCPCB) | open |
 | R20 | RF connectors | 4 SMA in, 1 SMA or header out to the detector | Antennas come from the antenna group on RG316 cable | set |
 | R21 | Antenna spacing | 25.844 mm, held by the antenna mount | Spacing sets grating lobes. The board only needs equal cable lengths, and calibration removes what is left. `ura-spacing-tolerance.csv` | set |
-| R22 | Total cost | $100 or less with tax and shipping | Course limit. $64.38 typical case plus about $6 for one amplifier with its bias parts (price to check). `2x2-budget.xlsx` | set |
+| R22 | Total cost | $100 or less with tax and shipping | Course limit. $64.38 typical case plus $15.71 for the PMA3-83LN+ (Mini-Circuits, qty 1) and about $2 of bias parts: about $82. `2x2-budget.xlsx` | set |
 
 ## Conflicts we found, and how we settled them
 
 - **C1. Amplifiers.** The 36 m in the report assumed two PMA3-83LN+ that were
   not in the design. Settled: **one** amplifier after the combiner. It gives
-  17 m, works at the bench without saturating, and adds about $6.
+  17 m, works at the bench without saturating, and adds about $18.
   Two amplifiers reach 31 m but saturate inside 1.1 m.
 - **C2. Antenna gain.** The range math now uses the 6 dBi patch for receive and a
   2 dBi dipole for the beacon. With 2 dBi patches instead, one amplifier still
@@ -69,9 +69,9 @@ or measure it.
 | Board | Range | Closest usable | Cost |
 |---|---|---|---|
 | A: no amplifier, 10% filter | 2.3 m | 0.1 m | $64 |
-| **B: one amplifier, 10% filter** | **17 m** | **0.12 m** | **$70** |
-| C: one amplifier, 15% filter | 17 m | 0.13 m | $70 |
-| D: two amplifiers, 10% filter | 31 m | 1.1 m | $76 |
+| **B: one amplifier, 10% filter** | **17 m** | **0.12 m** | **$82** |
+| C: one amplifier, 15% filter | 17 m | 0.13 m | $82 |
+| D: two amplifiers, 10% filter | 31 m | 1.1 m | $100 |
 
 B and C are within 0.3 m of each other because the detector floor, not the
 filter, sets the range with one amplifier. B keeps the filter we already
@@ -85,4 +85,4 @@ Numbers from `matlab/board_candidates.m`, plot in `results/board_candidates.png`
 - R19: who makes the board, which decides whether the 0.29 mm filter gaps are possible.
 - EM checks of the matched phase shifter and the combiner.
 
-Next: the schematic for board B.
+Schematic for board B: `hardware/kicad/` (PDF in `hardware/kicad/build/receive-board.pdf`).
