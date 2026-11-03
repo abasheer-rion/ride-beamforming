@@ -436,6 +436,9 @@ place('J601', 10.0, hy, 90)
 place('J602', 10.0 + 2.54 * 10 + 4.0, hy, 90)
 px0 = 45.0
 place('C501', px0, hy - 1.0, 90)
+g = pad('C501', '2')
+track('GND', [g, (g[0] - 1.0, g[1])], 0.3)
+via(g[0] - 1.0, g[1])
 place('D501', px0 + 5.0, hy - 1.0, 0)
 place('R501', px0 + 8.0, hy - 1.0, 0)
 track('Net-(D501-K)', [pad('D501', '1'), pad('R501', '1')], 0.3) if pad('D501', '1')[0] > pad('R501', '1')[0] \
@@ -651,7 +654,9 @@ def silk_free(box, margin=0.15):
         for p_ in fp.Pads():
             if p_.GetBoundingBox().Intersects(r) and p_.HitTest(r, False, 0):
                 return False
-    for t in board.GetTracks():
+    for t in board.GetTracks():          # vias are tented, silk may cross them
+        if t.GetClass() == 'PCB_VIA':
+            continue
         if t.GetBoundingBox().Intersects(r) and t.HitTest(r, False, 0):
             return False
     return True
