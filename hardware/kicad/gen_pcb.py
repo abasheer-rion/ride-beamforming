@@ -240,7 +240,7 @@ def row(n, y, out_target=None):
     j = f'J{R}01'
     place(j, SMA_X, y, 180)
     c1 = f'C{R}01'
-    place(c1, 5.08 + 1.5 + 0.48, y, 0)
+    place(c1, 5.08 + 2.0 + 0.48, y, 0)
     track(PIN_NET[(j, '1')], [(4.3, y), pad(c1, '1')], 0.5)
     xa = pad(c1, '2')[0] + IO_FAN + 0.485
     xb = stage(R, 1, xa, y, LEN['ref'], LEN['d90'], (2, 3))
@@ -287,7 +287,7 @@ def row(n, y, out_target=None):
 
 def feed_end_x(y_row, y_target):
     """x where a channel's feed line ends, before the row is placed (same for every row)."""
-    xa = 5.08 + 1.5 + 0.96 + IO_FAN + 0.485
+    xa = 5.08 + 2.0 + 0.96 + IO_FAN + 0.485
     dx1 = fans(LEN['ref'], LEN['d90'])[0]
     dx2 = fans(LEN['ref'], LEN['d180'])[0]
     xb = xa + 0.97 + 2 * dx1 + CAP_SPAN + LEN['ref']
@@ -604,7 +604,7 @@ def zone(layer, clearance):
     z.SetNet(GND)
     ol = z.Outline()
     ol.NewOutline()
-    for px_, py_ in ((0, TT), (XR, TT), (XR, YB), (0, YB)):
+    for px_, py_ in ((0.4, TT + 0.4), (XR - 0.4, TT + 0.4), (XR - 0.4, YB - 0.4), (0.4, YB - 0.4)):
         ol.Append(mm(px_), mm(py_))
     z.SetLocalClearance(mm(clearance))
     z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
@@ -614,6 +614,20 @@ def zone(layer, clearance):
     return z
 
 
+for sx0, sy0, sx1, sy1 in SLOTS:          # no pour within 0.4 mm of a routed slot
+    k = pcbnew.ZONE(board)
+    k.SetIsRuleArea(True)
+    k.SetDoNotAllowZoneFills(True)
+    k.SetDoNotAllowVias(False)
+    k.SetDoNotAllowTracks(False)
+    k.SetDoNotAllowPads(False)
+    k.SetDoNotAllowFootprints(False)
+    k.SetLayerSet(pcbnew.LSET.AllCuMask())
+    ol = k.Outline()
+    ol.NewOutline()
+    for px_, py_ in ((sx0 - 0.4, sy0 - 0.4), (sx1 + 0.4, sy0 - 0.4), (sx1 + 0.4, sy1 + 0.4), (sx0 - 0.4, sy1 + 0.4)):
+        ol.Append(mm(px_), mm(py_))
+    board.Add(k)
 ZT = zone(pcbnew.F_Cu, 1.0)
 ZB = zone(pcbnew.B_Cu, 0.3)
 
