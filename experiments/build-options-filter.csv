@@ -1,0 +1,4 @@
+option,unloaded_q,ladder_il_db,ladder_rej_2440_db,il_5800_db,rej_2440_db,il_with_em_extra_db,noise_bw_mhz,smallest_feature_mm,feature,coupling_caps
+M4,51.5146381065715,2.67515580836809,70.5184935258706,2.67515580836809,70.5184935258706,4.92515580836809,777.648498777797,0.23392125,"coupled line gap, 0.29 mm scaled by board height",""
+M2,50.8013689579019,2.71227435182951,70.4815317811141,2.71227435182951,70.4815317811141,4.96227435182951,777.154522070638,0.145,"coupled line gap, 0.29 mm scaled by board height",""
+S,54.3789272375624,2.53579164567831,70.657273968952,2.8893353278944,99.1590402167136,5.1393353278944,779.567646184428,0.2,"CPW gap (series gaps between resonators need EM to size)","ends 0.1 pF 0402 (ideal 0.145), inner 0.092 pF centre strip gaps (J inverter 0.040), stubs 6.17 and 4.14 mm, worst S11 -13.9 dB"
