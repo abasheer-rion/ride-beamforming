@@ -83,6 +83,25 @@ What the layout does:
 Not done yet: the 16 control lines, +5 V and the detector line to J601 are left as
 ratsnest. Everything on the RF path is copper and connected.
 
+## What the as laid out sims say (Nov 3)
+
+`matlab/phase_shifter_as_laid_out.m` and `matlab/wilkinson_as_laid_out.m` model the board
+as drawn. Results are in `experiments/phase-shifter-as-laid-out.csv` and
+`experiments/wilkinson-as-laid-out.csv`.
+
+- Phase shifter as drawn (0.2 mm fans 3.8 and 4.6 mm long) fails badly: 53 deg error,
+  12 to 24 dB loss, S11 -0.8 dB. Tapering the same fans does not fix it (best -2.5 dB).
+- Two causes. The long narrow fans, and the 100 pF DC blocks: at 5.8 GHz an 0402 100 pF
+  part is a 14.6 ohm inductor. A 1.8 pF part resonates near 5.8 GHz.
+- Short 0.6 mm tapers at every pin with 1.8 pF blocks, re-tuned to a 3 mm reference and a
+  4 mm joint, meets R3 R5 R6: 0.4 deg error, 3.06 to 3.47 dB loss, 0.41 dB spread, S11 -10.9 dB.
+  But two 3.26 mm lines cannot both end within 0.6 mm of switch pins 0.35 mm apart. That
+  needs narrower 50 ohm lines: a thinner board or grounded coplanar lines. This is a
+  stackup decision and is not on the board yet.
+- Combiner as drawn: 0.96 dB over the ideal split, 13.8 dB isolation (fails R9's 20 dB).
+  Bending the arms so their ends sit 2.6 mm apart, resistor on 0.3 mm traces, keeps the
+  20.96 mm links and gives 0.69 dB and 22.7 dB. Not on the board yet.
+
 ## Still open
 
 - Re-run the phase shifter sim with the switch fans (about 3.8 and 4.6 mm of 0.2 mm trace
