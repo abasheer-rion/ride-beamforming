@@ -1,0 +1,6 @@
+build/*
+!build/receive-board.pdf
+*-backups/
+fp-info-cache
+*.kicad_prl
+__pycache__/

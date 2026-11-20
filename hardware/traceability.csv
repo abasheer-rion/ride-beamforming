@@ -1,0 +1,176 @@
+ref,value,what,tests,requirements,source
+C101,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C102,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C103,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C104,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C105,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C106,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C107,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C131,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C132,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C133,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C134,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C135,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C136,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C137,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C138,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C201,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C202,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C203,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C204,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C205,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C206,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C207,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C231,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C232,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C233,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C234,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C235,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C236,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C237,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C238,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C301,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C302,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C303,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C304,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C305,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C306,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C307,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C331,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C332,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C333,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C334,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C335,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C336,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C337,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C338,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C401,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C402,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C403,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C404,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C405,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C406,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C407,100p,"DC block, 100 pF",T3 T7,R7,SKY13587 data sheet: all RF pins DC blocked
+C431,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C432,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C433,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C434,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C435,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C436,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C437,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C438,33p,33 pF control bypass,T6,R15 R17,SKY13587 evaluation board
+C501,10u,power,T5,R22,PMA3-83LN+ data sheet
+C701,100p,stage test link and SMA,T7 T8,R7 R13,test-plan.md
+C702,100p,stage test link and SMA,T7 T8,R7 R13,test-plan.md
+C703,10p,PMA3-83LN+ amplifier and bias,T5 T8,R13 R14 R22,board_candidates.m; PMA3-83LN+ data sheet Fig. 1
+C704,10n,PMA3-83LN+ amplifier and bias,T5 T8,R13 R14 R22,board_candidates.m; PMA3-83LN+ data sheet Fig. 1
+C705,100p,stage test link and SMA,T7 T8,R7 R13,test-plan.md
+C706,100p,stage test link and SMA,T7 T8,R7 R13,test-plan.md
+C901,100p,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+C902,100p,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+C903,100p,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+C904,100p,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+C905,100p,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+C906,100p,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+C907,100p,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+C931,33p,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+C932,33p,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+C933,33p,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+C934,33p,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+C935,33p,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+C936,33p,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+C937,33p,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+C938,33p,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+D501,green,power,T5,R22,PMA3-83LN+ data sheet
+FL701,5.8 GHz 10%,bandpass filter,T2 T10,R10 R11,bandpass_filter.m; bandpass-filter-em.csv
+FL911,5.8 GHz 10%,filter coupon,T2,R10 R11,bandpass-filter-em.csv
+J101,SMA,antenna input SMA,T7 T10,R20,"midterm report, signal path"
+J201,SMA,antenna input SMA,T7 T10,R20,"midterm report, signal path"
+J301,SMA,antenna input SMA,T7 T10,R20,"midterm report, signal path"
+J401,SMA,antenna input SMA,T7 T10,R20,"midterm report, signal path"
+J601,to Nucleo,control header to Nucleo,T6 T10,R15 R16,firmware/README.md
+J602,from AD8318,detector connection,T9 T10,R12,AD8318 data sheet
+J702,SMA test,stage test link and SMA,T7 T8,R7 R13,test-plan.md
+J703,SMA test,stage test link and SMA,T7 T8,R7 R13,test-plan.md
+J704,SMA to AD8318,detector connection,T9 T10,R12,AD8318 data sheet
+J901,SMA,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+J902,SMA,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+J903,control,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+J911,SMA,filter coupon,T2,R10 R11,bandpass-filter-em.csv
+J912,SMA,filter coupon,T2,R10 R11,bandpass-filter-em.csv
+J921,SMA,thru line coupon,T1,R18 R20,phase-shifter-lines.csv
+J922,SMA,thru line coupon,T1,R18 R20,phase-shifter-lines.csv
+J931,SMA,Wilkinson coupon,T4,R9,wilkinson-combiner.csv
+J932,SMA,Wilkinson coupon,T4,R9,wilkinson-combiner.csv
+J933,SMA,Wilkinson coupon,T4,R9,wilkinson-combiner.csv
+L701,18n,PMA3-83LN+ amplifier and bias,T5 T8,R13 R14 R22,board_candidates.m; PMA3-83LN+ data sheet Fig. 1
+L702,39n,PMA3-83LN+ amplifier and bias,T5 T8,R13 R14 R22,board_candidates.m; PMA3-83LN+ data sheet Fig. 1
+R501,1k,power,T5,R22,PMA3-83LN+ data sheet
+R701,0,PMA3-83LN+ amplifier and bias,T5 T8,R13 R14 R22,board_candidates.m; PMA3-83LN+ data sheet Fig. 1
+R801,100,Wilkinson combiner,T4 T7,R7 R9,wilkinson_combiner.m; wilkinson-combiner.csv
+R803,100,Wilkinson combiner,T4 T7,R7 R9,wilkinson_combiner.m; wilkinson-combiner.csv
+R807,100,Wilkinson combiner,T4 T7,R7 R9,wilkinson_combiner.m; wilkinson-combiner.csv
+R931,100,Wilkinson coupon,T4,R9,wilkinson-combiner.csv
+TL101,W3.26 L3.00,reference or delay line,T3 T10,R2 R3 R6,phase_shifter_matching.m; phase-shifter-states-matched.csv
+TL102,W3.26 L9.90,reference or delay line,T3 T10,R2 R3 R6,phase_shifter_matching.m; phase-shifter-states-matched.csv
+TL103,W3.26 L5.00,joint between stages,T3,R6,phase_shifter_matching.m
+TL104,W3.26 L3.00,reference or delay line,T3 T10,R2 R3 R6,phase_shifter_matching.m; phase-shifter-states-matched.csv
+TL105,W3.26 L16.80,reference or delay line,T3 T10,R2 R3 R6,phase_shifter_matching.m; phase-shifter-states-matched.csv
+TL106,W3.26 L12.00,equal feed to combiner,T7 T10,R8,calibration sims: ura-channel-errors-doa.csv
+TL201,W3.26 L3.00,reference or delay line,T3 T10,R2 R3 R6,phase_shifter_matching.m; phase-shifter-states-matched.csv
+TL202,W3.26 L9.90,reference or delay line,T3 T10,R2 R3 R6,phase_shifter_matching.m; phase-shifter-states-matched.csv
+TL203,W3.26 L5.00,joint between stages,T3,R6,phase_shifter_matching.m
+TL204,W3.26 L3.00,reference or delay line,T3 T10,R2 R3 R6,phase_shifter_matching.m; phase-shifter-states-matched.csv
+TL205,W3.26 L16.80,reference or delay line,T3 T10,R2 R3 R6,phase_shifter_matching.m; phase-shifter-states-matched.csv
+TL206,W3.26 L12.00,equal feed to combiner,T7 T10,R8,calibration sims: ura-channel-errors-doa.csv
+TL301,W3.26 L3.00,reference or delay line,T3 T10,R2 R3 R6,phase_shifter_matching.m; phase-shifter-states-matched.csv
+TL302,W3.26 L9.90,reference or delay line,T3 T10,R2 R3 R6,phase_shifter_matching.m; phase-shifter-states-matched.csv
+TL303,W3.26 L5.00,joint between stages,T3,R6,phase_shifter_matching.m
+TL304,W3.26 L3.00,reference or delay line,T3 T10,R2 R3 R6,phase_shifter_matching.m; phase-shifter-states-matched.csv
+TL305,W3.26 L16.80,reference or delay line,T3 T10,R2 R3 R6,phase_shifter_matching.m; phase-shifter-states-matched.csv
+TL306,W3.26 L12.00,equal feed to combiner,T7 T10,R8,calibration sims: ura-channel-errors-doa.csv
+TL401,W3.26 L3.00,reference or delay line,T3 T10,R2 R3 R6,phase_shifter_matching.m; phase-shifter-states-matched.csv
+TL402,W3.26 L9.90,reference or delay line,T3 T10,R2 R3 R6,phase_shifter_matching.m; phase-shifter-states-matched.csv
+TL403,W3.26 L5.00,joint between stages,T3,R6,phase_shifter_matching.m
+TL404,W3.26 L3.00,reference or delay line,T3 T10,R2 R3 R6,phase_shifter_matching.m; phase-shifter-states-matched.csv
+TL405,W3.26 L16.80,reference or delay line,T3 T10,R2 R3 R6,phase_shifter_matching.m; phase-shifter-states-matched.csv
+TL406,W3.26 L12.00,equal feed to combiner,T7 T10,R8,calibration sims: ura-channel-errors-doa.csv
+TL801,W1.67 L6.74,Wilkinson combiner,T4 T7,R7 R9,wilkinson_combiner.m; wilkinson-combiner.csv
+TL802,W1.67 L6.74,Wilkinson combiner,T4 T7,R7 R9,wilkinson_combiner.m; wilkinson-combiner.csv
+TL803,W1.67 L6.74,Wilkinson combiner,T4 T7,R7 R9,wilkinson_combiner.m; wilkinson-combiner.csv
+TL804,W1.67 L6.74,Wilkinson combiner,T4 T7,R7 R9,wilkinson_combiner.m; wilkinson-combiner.csv
+TL805,W3.26 L10.00,Wilkinson combiner,T4 T7,R7 R9,wilkinson_combiner.m; wilkinson-combiner.csv
+TL806,W3.26 L10.00,Wilkinson combiner,T4 T7,R7 R9,wilkinson_combiner.m; wilkinson-combiner.csv
+TL807,W1.67 L6.74,Wilkinson combiner,T4 T7,R7 R9,wilkinson_combiner.m; wilkinson-combiner.csv
+TL808,W1.67 L6.74,Wilkinson combiner,T4 T7,R7 R9,wilkinson_combiner.m; wilkinson-combiner.csv
+TL901,W3.26 L3.00,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+TL902,W3.26 L9.90,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+TL903,W3.26 L5.00,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+TL904,W3.26 L3.00,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+TL905,W3.26 L16.80,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+TL921,W3.26 L25.00,thru line coupon,T1,R18 R20,phase-shifter-lines.csv
+TL931,W1.67 L6.74,Wilkinson coupon,T4,R9,wilkinson-combiner.csv
+TL932,W1.67 L6.74,Wilkinson coupon,T4,R9,wilkinson-combiner.csv
+TP501,+5V,power,T5,R22,PMA3-83LN+ data sheet
+TP502,GND,power,T5,R22,PMA3-83LN+ data sheet
+U101,SKY13587-378LF,SKY13587 SPDT switch,T3 T6 T10,R2 R5 R15,phase-shifter-states-matched.csv; hardware proposal
+U102,SKY13587-378LF,SKY13587 SPDT switch,T3 T6 T10,R2 R5 R15,phase-shifter-states-matched.csv; hardware proposal
+U103,SKY13587-378LF,SKY13587 SPDT switch,T3 T6 T10,R2 R5 R15,phase-shifter-states-matched.csv; hardware proposal
+U104,SKY13587-378LF,SKY13587 SPDT switch,T3 T6 T10,R2 R5 R15,phase-shifter-states-matched.csv; hardware proposal
+U201,SKY13587-378LF,SKY13587 SPDT switch,T3 T6 T10,R2 R5 R15,phase-shifter-states-matched.csv; hardware proposal
+U202,SKY13587-378LF,SKY13587 SPDT switch,T3 T6 T10,R2 R5 R15,phase-shifter-states-matched.csv; hardware proposal
+U203,SKY13587-378LF,SKY13587 SPDT switch,T3 T6 T10,R2 R5 R15,phase-shifter-states-matched.csv; hardware proposal
+U204,SKY13587-378LF,SKY13587 SPDT switch,T3 T6 T10,R2 R5 R15,phase-shifter-states-matched.csv; hardware proposal
+U301,SKY13587-378LF,SKY13587 SPDT switch,T3 T6 T10,R2 R5 R15,phase-shifter-states-matched.csv; hardware proposal
+U302,SKY13587-378LF,SKY13587 SPDT switch,T3 T6 T10,R2 R5 R15,phase-shifter-states-matched.csv; hardware proposal
+U303,SKY13587-378LF,SKY13587 SPDT switch,T3 T6 T10,R2 R5 R15,phase-shifter-states-matched.csv; hardware proposal
+U304,SKY13587-378LF,SKY13587 SPDT switch,T3 T6 T10,R2 R5 R15,phase-shifter-states-matched.csv; hardware proposal
+U401,SKY13587-378LF,SKY13587 SPDT switch,T3 T6 T10,R2 R5 R15,phase-shifter-states-matched.csv; hardware proposal
+U402,SKY13587-378LF,SKY13587 SPDT switch,T3 T6 T10,R2 R5 R15,phase-shifter-states-matched.csv; hardware proposal
+U403,SKY13587-378LF,SKY13587 SPDT switch,T3 T6 T10,R2 R5 R15,phase-shifter-states-matched.csv; hardware proposal
+U404,SKY13587-378LF,SKY13587 SPDT switch,T3 T6 T10,R2 R5 R15,phase-shifter-states-matched.csv; hardware proposal
+U701,PMA3-83LN+,PMA3-83LN+ amplifier and bias,T5 T8,R13 R14 R22,board_candidates.m; PMA3-83LN+ data sheet Fig. 1
+U901,SKY13587-378LF,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+U902,SKY13587-378LF,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+U903,SKY13587-378LF,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv
+U904,SKY13587-378LF,phase shifter coupon,T3,R2 R3 R5 R6,phase-shifter-states-matched.csv

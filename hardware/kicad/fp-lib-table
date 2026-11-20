@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "ride")(type "KiCad")(uri "${KIPRJMOD}/ride.pretty")(options "")(descr "RIDE board footprints: designed lines"))
+)

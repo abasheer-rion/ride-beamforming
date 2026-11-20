@@ -1,0 +1,12 @@
+(footprint "TL_W1.67_L6.74"
+	(version 20241229)
+	(generator "ride_gen")
+	(layer "F.Cu")
+	(descr "Microstrip line, width 1.67 mm, length 6.74 mm, pad edge to pad edge. Copper is the whole line.")
+	(attr smd exclude_from_pos_files exclude_from_bom)
+	(property "Reference" "REF**" (at 0 -2.035 0) (layer "F.SilkS") (effects (font (size 0.6 0.6) (thickness 0.1))))
+	(property "Value" "TL_W1.67_L6.74" (at 0 2.035 0) (layer "F.Fab") (effects (font (size 0.6 0.6) (thickness 0.1))))
+	(fp_rect (start -3.3700 -0.8350) (end 3.3700 0.8350) (stroke (width 0) (type solid)) (fill yes) (layer "F.Cu"))
+	(pad "1" smd rect (at -2.8700 0) (size 1.0000 1.6700) (layers "F.Cu"))
+	(pad "2" smd rect (at 2.8700 0) (size 1.0000 1.6700) (layers "F.Cu"))
+)
