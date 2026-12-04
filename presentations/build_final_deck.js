@@ -261,6 +261,69 @@ async function figSlide(title, file, alt, points, notes) {
     ].join('\n\n'));
   }
 
+  // ---------------------------------------------------------------- rebuilding R, then MUSIC
+  {
+    const s = slide('How one detector gets to MUSIC');
+    const box = (x, y, w, h, t, o = {}) => {
+      s.addShape(pres.ShapeType.rect, { x, y, w, h, fill: { color: o.fill || BOX }, line: { color: o.line || LINE, width: 1 } });
+      text(s, t, { x: x + 0.08, y, w: w - 0.16, h, fontSize: o.fontSize || 14, align: 'center', valign: 'middle', color: INK });
+    };
+    const arrow = (x1, x2, y) => s.addShape(pres.ShapeType.line, { x: x1, y, w: x2 - x1, h: 0, line: { color: GREY, width: 1.5, endArrowType: 'triangle' } });
+    const bw = 1.95, gap = 0.4, xs = [0, 1, 2, 3].map(i => 0.6 + i * (bw + gap));
+
+    // Step 1: rebuild R
+    text(s, '1. Rebuild R from power readings', { x: 0.6, y: 1.25, w: 8, h: 0.4, fontSize: 18, bold: true, color: UTD_GREEN });
+    const y1 = 1.8, h1 = 1.5;
+    const row1 = [
+      'Pick a switch setting w\n(phase of each shifter: 0°, 90°, 180° or 270°)',
+      'Detector reads one number\np = wᴴRw',
+      'Repeat for all 64 settings\n64 readings = 64 equations',
+      'Least squares\nsolve for R',
+    ];
+    row1.forEach((t, i) => { box(xs[i], y1, bw, h1, t); if (i) arrow(xs[i - 1] + bw, xs[i], y1 + h1 / 2); });
+    arrow(xs[3] + bw, 10.2, y1 + h1 / 2);
+
+    // R as a 4x4 grid: diagonal vs off-diagonal
+    const c = 0.42, mx = 10.3, my = 1.7;
+    text(s, 'R (4×4)', { x: mx, y: my - 0.05 - 0.35, w: 4 * c, h: 0.35, fontSize: 13, bold: true, align: 'center', color: INK });
+    for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++)
+      s.addShape(pres.ShapeType.rect, { x: mx + k * c, y: my + r * c, w: c, h: c,
+        fill: { color: r === k ? 'FDEBD9' : 'E3ECE7' }, line: { color: 'FFFFFF', width: 1.5 } });
+    const key = (y, fill, t) => {
+      s.addShape(pres.ShapeType.rect, { x: 9.75, y: y + 0.05, w: 0.22, h: 0.22, fill: { color: fill }, line: { color: LINE, width: 0.75 } });
+      text(s, t, { x: 10.05, y, w: 2.75, h: 0.55, fontSize: 11, color: INK });
+    };
+    key(3.5, 'FDEBD9', 'Diagonal: power at each antenna. Only their sum shows up (1 unknown).');
+    key(4.05, 'E3ECE7', 'Off-diagonal: phase between each pair of antennas. 6 pairs (12 unknowns).');
+
+    // Step 2: MUSIC on R
+    text(s, '2. MUSIC on the rebuilt R', { x: 0.6, y: 4.55, w: 8, h: 0.4, fontSize: 18, bold: true, color: UTD_GREEN });
+    const y2 = 5.05, h2 = 1.3;
+    const row2 = [
+      'Rebuilt R\n13 unknowns from 64 readings',
+      'Eigenvectors of R\n1 signal + 3 noise',
+      'Score every direction\n1 / |Eₙᴴa|²',
+      'Highest peak = direction\n(azimuth, elevation)',
+    ];
+    row2.forEach((t, i) => { box(xs[i], y2, bw, h2, t, i === 3 ? { fill: 'FDEBD9', line: UTD_ORANGE } : {}); if (i) arrow(xs[i - 1] + bw, xs[i], y2 + h2 / 2); });
+    text(s, 'a = steering vector for one direction. Eₙ = the 3 noise eigenvectors. At the true direction a is at right angles to the noise part, so the score spikes.',
+      { x: 9.75, y: 5.05, w: 3.0, h: 1.6, fontSize: 12, color: GREY });
+    text(s, 'The detector never measures phase directly. The phase differences between antennas end up in the off-diagonal entries of R, and MUSIC reads the direction from them.',
+      { x: 0.6, y: 6.6, w: 12.1, h: 0.6, fontSize: 15, color: INK });
+    s.addNotes([
+      'This slide is the core of the project, so we\'ll go through it slowly.',
+      'MUSIC normally needs a matrix called R, the covariance matrix. It\'s 4 by 4 because we have four antennas. A normal system with four receivers measures R directly. We only have one power detector, so we have to rebuild R a different way. That\'s the top row.',
+      'Step one: we pick a switch setting. w is just the list of phases the four shifters are set to.',
+      'Step two: the detector gives us one number, the power p. The math says p equals w-Hermitian times R times w. We chose w, so we know it. The only unknown is R. And that equation is linear in R, so each reading gives us one linear equation.',
+      'Step three: we do that for all 64 settings, so we get 64 equations.',
+      'Step four: we solve them with least squares and get R back.',
+      'On the right is what R looks like. The orange diagonal is the power at each antenna. Since every antenna always goes through the combiner, the detector only sees their total, so that\'s 1 unknown. The green off-diagonal entries are the important ones. They hold the phase difference between each pair of antennas, which is exactly what tells you the direction. There are 6 pairs, each a complex number, so 12 unknowns. That\'s 13 unknowns total, and we have 64 readings, so the system is well over-determined.',
+      'The bottom row is MUSIC, and it\'s the same as it would be with four receivers. We take the eigenvectors of R. With one source, one eigenvector belongs to the signal and the other three are noise.',
+      'Then for every direction we try, we build the steering vector a, which is the phase pattern a signal from that direction would make across the four antennas. At the true direction, a is at right angles to the three noise eigenvectors, so the score one over the length of E-n-Hermitian a squared blows up. That spike is the peak you saw on the MUSIC map earlier.',
+      'So the key point is in the bottom line. The detector never measures phase. But by changing the phase shifters and watching how the power changes, we recover the phase relationships inside R, and MUSIC takes it from there.',
+    ].join('\n\n'));
+  }
+
   // ---------------------------------------------------------------- one detector
   await figSlide('Direction finding with one power detector', 'power_only_snr.png',
     'Angle error versus SNR for four receivers and for one power detector, with a noise-like and a steady beacon',
