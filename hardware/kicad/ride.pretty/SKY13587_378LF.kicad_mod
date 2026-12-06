@@ -1,0 +1,235 @@
+(footprint "SKY13587_378LF"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "SKY13587-378LF, same MLPD 1x1 mm land pattern as SKY13351-378LF. Pad 2 includes the ground paddle strip (exposed soldering area, 0.13 mm right of centre) of the SKY13587 data sheet Fig. 12; it must be soldered to ground. From KiCad SKY13351-378LF, GaAS SPDT switch, MLPD-6, https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/401-500/SKY13351_378LF_201132I.pdf")
+	(tags "skyworks")
+	(property "Reference" "REF**"
+		(at 0 -1.3 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "32bd761a-40ea-4deb-a914-f8e8874a9b61")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SKY13587_378LF"
+		(at 0 2 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "83f1c290-60c8-41e2-91d3-96f3d935ef27")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c0bffb35-6c65-4755-9de0-f1c390ba9db4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "50821ac7-9da5-4a2f-b724-5550246223cf")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -0.5 -0.675)
+		(end -0.325 -0.675)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4d52eddb-edb8-4425-8679-5aaefb71758a")
+	)
+	(fp_line
+		(start -0.5 0.675)
+		(end -0.325 0.675)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f1d2b279-0f62-4446-9b17-5cbf282f6534")
+	)
+	(fp_line
+		(start 0.325 -0.675)
+		(end 0.5 -0.675)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6eaa70df-02b7-472f-a26f-22addea110c5")
+	)
+	(fp_line
+		(start 0.325 0.675)
+		(end 0.5 0.675)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "da89b370-cd05-4763-b471-24f67f8f98eb")
+	)
+	(fp_poly
+		(pts
+			(xy -0.9 -0.35) (xy -1.12 -0.19) (xy -1.12 -0.51)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "90f35ce5-c423-45b1-88cb-63e72aaa3c97")
+	)
+	(fp_rect
+		(start -0.9 -0.9)
+		(end 0.9 0.9)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "153f5b66-f80d-42b1-a0aa-29a44d8d14fb")
+	)
+	(fp_line
+		(start -0.5 -0.45)
+		(end -0.32 -0.35)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "6200a8e0-568b-4f74-87b6-e60bad7eec25")
+	)
+	(fp_line
+		(start -0.32 -0.35)
+		(end -0.49 -0.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1aeb6c65-bf29-465a-817b-16eb625f3847")
+	)
+	(fp_rect
+		(start -0.5 -0.5)
+		(end 0.5 0.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "44bef5f1-018a-47d4-a60c-3aec01ff2daf")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 3.5 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "bc92582f-db72-434b-980c-4289889d0ccf")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -0.485 -0.35)
+		(size 0.33 0.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "f2ab91b4-81ec-47bb-b811-edf88e5018f1")
+	)
+	(pad "2" smd custom
+		(at -0.485 0)
+		(size 0.33 0.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy 0.165 -0.075) (xy 0.25 -0.075) (xy 0.275 -0.1) (xy 0.385 -0.21) (xy 0.41 -0.235) (xy 0.41 -0.65)
+					(xy 0.56 -0.65) (xy 0.56 -0.235) (xy 0.585 -0.21) (xy 0.615 -0.18) (xy 0.615 0.18) (xy 0.585 0.21)
+					(xy 0.56 0.235) (xy 0.56 0.65) (xy 0.41 0.65) (xy 0.41 0.235) (xy 0.385 0.21) (xy 0.275 0.1) (xy 0.25 0.075)
+					(xy 0.165 0.075)
+				)
+				(width 0.001)
+				(fill yes)
+			)
+		)
+		(uuid "a01302ae-6e33-4aed-bbe3-766940de6eaf")
+	)
+	(pad "3" smd roundrect
+		(at -0.485 0.35)
+		(size 0.33 0.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "35e0a9da-7c81-4b30-8371-56af3f15986c")
+	)
+	(pad "4" smd roundrect
+		(at 0.485 0.35)
+		(size 0.33 0.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "d6bcec12-3309-4469-ad0d-cb53f81d9312")
+	)
+	(pad "5" smd roundrect
+		(at 0.485 0)
+		(size 0.33 0.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "521c63bb-5443-4541-bf92-d9606108f169")
+	)
+	(pad "6" smd roundrect
+		(at 0.485 -0.35)
+		(size 0.33 0.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "fe333dc1-6a9b-4540-8714-51c40c18a616")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/RF.3dshapes/Skyworks_SKY13351_378LF.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

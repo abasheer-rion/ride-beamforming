@@ -12,7 +12,7 @@ Part facts (data sheets checked Nov 3, 2026):
 
 # ---------------------------------------------------------------- switch
 SPDT_URL = 'https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/2201-2300/SKY13587_378LF_203489D.pdf'
-SPDT_FOOTPRINT = 'RF:Skyworks_SKY13351_378LF'
+SPDT_FOOTPRINT = 'ride:SKY13587_378LF'   # KiCad's SKY13351 land pattern, checked against Fig. 12
 #            num  name       x      y      angle type
 SPDT_PINS = [('5', 'INPUT', -10.16, 0, 0, 'passive'),
              ('1', 'OUTPUT1', 10.16, 10.16, 180, 'passive'),
@@ -24,11 +24,17 @@ SPDT_COMMON = '5'
 SPDT_REF = '1'      # OUTPUT1: reference line, picked when line b is high
 SPDT_DLY = '3'      # OUTPUT2: delay line, picked when line a is high (firmware: a = delay)
 SPDT_CTL = {'6': 'A', '4': 'B'}
+# The second switch of each stage sits turned round on the board. Two same handed switches joined
+# OUTPUT1 to OUTPUT1 and OUTPUT2 to OUTPUT2 would make the two lines cross, which a one layer RF
+# route cannot do. So on the second switch the reference line lands on OUTPUT2 and the delay line on
+# OUTPUT1, and its control pins swap too: line A high still picks the delay line on both switches.
+SPDT_SWAP = {'1': '3', '3': '1'}
+SPDT_CTL_2ND = {'6': 'B', '4': 'A'}
 SPDT_GND = ['2']
 
 # ---------------------------------------------------------------- amplifier
 LNA_URL = 'https://www.minicircuits.com/pdfs/PMA3-83LN+.pdf'
-LNA_FOOTPRINT = 'Package_DFN_QFN:QFN-12-1EP_3x3mm_P0.5mm_EP1.65x1.65mm'
+LNA_FOOTPRINT = 'ride:MiniCircuits_DQ1225'   # case DQ1225 land pattern, see ride.pretty
 # all ground pins stacked on one point, the two unused pins stacked on another
 LNA_PINS = [('2', 'RF_IN', -7.62, 0, 0, 'input'),
             ('8', 'RF_OUT', 7.62, 0, 180, 'output')] + \
@@ -75,12 +81,12 @@ def phase_shifter(s, x0, top, width, title, refs, nets, L, ctl_header=None):
     xs = [x0 + 53.34, x0 + 109.22, x0 + 165.1, x0 + 220.98]
     sw = []
     for k, x in enumerate(xs):
-        u = s.add('ride:SKY13587-378LF', f'U{R}0{k + 1}', 'SKY13587-378LF', x, yc, mirror='y' if k % 2 else None,
+        u = s.add('ride:SKY13587-378LF', f'U{R}0{k + 1}', 'SKY13587-378LF', x, yc, rot=180 if k % 2 else 0,
                   footprint=SPDT_FOOTPRINT, fields={'Datasheet': SPDT_URL,
                                                     'ref_at': (x, yc - 17.78), 'val_at': (x, yc - 15.24)})
         sw.append(u)
         stage = '90' if k < 2 else '180'
-        for pin_, line in SPDT_CTL.items():
+        for pin_, line in (SPDT_CTL_2ND if k % 2 else SPDT_CTL).items():
             s.label(u, pin_, f'{N}_{stage}{line}', stub=5.08)
         for g in SPDT_GND:
             s.gnd(u, g)
@@ -94,7 +100,7 @@ def phase_shifter(s, x0, top, width, title, refs, nets, L, ctl_header=None):
             t = _tl(s, f'TL{R}{n_c - 1:02d}', w, length, xs[a] + 36.83, y)
             s.join(sw[a], port, c, 1)
             s.join(c, 2, t, 1)
-            s.join(t, 2, sw[b], port)
+            s.join(t, 2, sw[b], SPDT_SWAP[port])
             n_c += 1
         if a == 0:   # joint between the stages
             c = _cap_h(s, f'C{R}{n_c:02d}', DC_BLOCK, xs[1] + 19.05, yc)
@@ -120,7 +126,7 @@ def phase_shifter(s, x0, top, width, title, refs, nets, L, ctl_header=None):
     for u_i, u in enumerate(sw):
         stage = '90' if u_i < 2 else '180'
         side_a = 1 if u.pin('6')[0][0] > u.x else -1     # VCTL1 side, flips on mirrored switches
-        for pin_, line in SPDT_CTL.items():
+        for pin_, line in (SPDT_CTL_2ND if u_i % 2 else SPDT_CTL).items():
             x = u.x + 12.7 * (side_a if line == 'A' else -side_a)
             c = _cap_v(s, f'C{R}{30 + k + 1}', '33p', x, yb + 3.81)
             s.label(c, 1, f'{N}_{stage}{line}')

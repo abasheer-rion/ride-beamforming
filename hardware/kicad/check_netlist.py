@@ -38,17 +38,17 @@ for ch in ['1', '2', '3', '4', '9']:
     T = lambda k: f'TL{ch}{k:02d}'
     same((f'J{ch}01', '1'), (C(1), '1'))
     same((C(1), '2'), (U[0], '5'))
-    # 90 stage: OUTPUT1 ref, OUTPUT2 delay, a cap then a line between the two switches
-    same((U[0], '1'), (C(2), '1')); same((C(2), '2'), (T(1), '1')); same((T(1), '2'), (U[1], '1'))
-    same((U[0], '3'), (C(3), '1')); same((C(3), '2'), (T(2), '1')); same((T(2), '2'), (U[1], '3'))
+    # 90 stage: OUTPUT1 ref, OUTPUT2 delay on the first switch, swapped on the second (parts.py)
+    same((U[0], '1'), (C(2), '1')); same((C(2), '2'), (T(1), '1')); same((T(1), '2'), (U[1], '3'))
+    same((U[0], '3'), (C(3), '1')); same((C(3), '2'), (T(2), '1')); same((T(2), '2'), (U[1], '1'))
     same((U[1], '5'), (C(4), '1')); same((C(4), '2'), (T(3), '1')); same((T(3), '2'), (U[2], '5'))
-    same((U[2], '1'), (C(5), '1')); same((C(5), '2'), (T(4), '1')); same((T(4), '2'), (U[3], '1'))
-    same((U[2], '3'), (C(6), '1')); same((C(6), '2'), (T(5), '1')); same((T(5), '2'), (U[3], '3'))
+    same((U[2], '1'), (C(5), '1')); same((C(5), '2'), (T(4), '1')); same((T(4), '2'), (U[3], '3'))
+    same((U[2], '3'), (C(6), '1')); same((C(6), '2'), (T(5), '1')); same((T(5), '2'), (U[3], '1'))
     same((U[3], '5'), (C(7), '1'))
-    # both switches of a stage on the same control lines, VCTL1 = A, VCTL2 = B
+    # both switches of a stage on the same control lines: first VCTL1 = A, VCTL2 = B, second swapped
     for st, (a, b) in (('90', (0, 1)), ('180', (2, 3))):
-        same((U[a], '6'), (U[b], '6'))
-        same((U[a], '4'), (U[b], '4'))
+        same((U[a], '6'), (U[b], '4'))
+        same((U[a], '4'), (U[b], '6'))
         apart((U[a], '6'), (U[a], '4'))
         if where.get((U[a], '6')) != f'CPN9_{st}A' and where.get((U[a], '6')) != f'CH{ch}_{st}A':
             fails.append(('control net name', U[a], where.get((U[a], '6'))))
